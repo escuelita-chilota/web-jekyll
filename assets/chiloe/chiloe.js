@@ -1,4 +1,4 @@
-/* Draft of the five panels, drawn from window.DATA (scripts/04_sketch_data.py).
+/* The six panels, drawn from window.DATA (scripts/04_sketch_data.py).
    No number is typed in this file: every value comes from the bundle, which in
    turn comes from data/source/ or data/derived/tables/. */
 
@@ -38,17 +38,53 @@ const STYLE = {
 const $ = (id) => document.getElementById(id);
 const widthOf = (id) => Math.max(260, Math.floor($(id).clientWidth));
 
+// A figure's title states what the chart shows (the finding, worked out from
+// the data); pass [finding, description] to keep the plain description under it.
 function put(id, title, node, legendNode) {
   const f = $(id);
   f.replaceChildren();
-  if (title) {
+  const [main, sub] = Array.isArray(title) ? title : [title, null];
+  if (main) {
     const h = document.createElement("h3");
-    h.textContent = title;
+    h.textContent = main;
     f.append(h);
+  }
+  if (sub) {
+    const s = document.createElement("p");
+    s.className = "sub";
+    s.textContent = sub;
+    f.append(s);
   }
   if (legendNode) f.append(legendNode);
   f.append(node);
 }
+
+// A legend whose items are buttons: picking one moves that category to the
+// base of a stacked chart, where it lines up and can be compared (colour
+// stays with the category). `redraw` draws the chart again with the new base.
+function baseLegend(items, base, onPick) {
+  const div = legend(items);
+  div.classList.add("pickable");
+  [...div.children].forEach((s, i) => {
+    s.setAttribute("role", "button");
+    s.tabIndex = 0;
+    s.setAttribute("aria-pressed", String(items[i].label === base));
+    const go = () => onPick(items[i].label);
+    s.addEventListener("click", go);
+    s.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
+    });
+  });
+  const hint = document.createElement("span");
+  hint.className = "hint";
+  hint.textContent = "clic en un color para llevarlo a la base";
+  div.append(hint);
+  return div;
+}
+// The base each pickable chart starts from (null = its default order), and
+// the comuna picked in panel 5 (null = all).
+const PICK = { budgetBase: null, comunaBase: null, comuna: null };
+const withBase = (order, base) => (base ? [base, ...order.filter((g) => g !== base)] : order);
 
 function legend(items) {
   const div = document.createElement("div");
@@ -177,31 +213,89 @@ function unitSwitch() {
 
 /* ---------------------------------------------------------------- coverage */
 
+// The map of the piece: one row per panel, in the colour of what it counts,
+// a band over the years it covers and a tick for every year with a figure.
+// The whole row links to its panel. Overview first; the panels are the zoom.
 function drawCoverage() {
+  const panelTitle = (id) => document.querySelector(`#${id} h2`)?.textContent ?? id;
+  const years = (...lists) => [...new Set(lists.flat().filter((y) => y != null))];
   const lanes = [
-    ["1 · Alerce", D.alerce.map((d) => d.year)],
-    ["2 · Cajas y tesorería", [...D.caja.map((d) => d.year), ...D.treasury_republic.map((d) => d.year)]],
-    ["3 · Inventario", D.exports_1828.length ? [1828, 1829] : []],
-    ["4 · Población", D.population.map((d) => d.year)],
-    ["5 · Concesiones", D.concessions.map((d) => d.year_granted)],
-  ];
-  const pts = lanes.flatMap(([lane, ys]) => [...new Set(ys)].map((year) => ({ lane, year })));
-  const node = Plot.plot({
-    width: widthOf("coverage"), height: 170, marginLeft: 140, style: STYLE,
-    x: { domain: [1550, 2030], tickFormat: yearFmt, label: null, grid: true },
-    y: { domain: lanes.map((l) => l[0]), label: null },
-    marks: [
-      // Neutral ink: this strip says where numbers exist, not what they count.
-      Plot.tickX(pts, { x: "year", y: "lane", stroke: C.ink2, strokeWidth: 2,
-        title: (d) => `${d.lane}: ${d.year}`, tip: true }),
-    ],
-  });
-  put("coverage", "Años con cifras, por panel", node);
+    { id: "p1", colour: C.madera, ys: years(D.alerce.map((d) => d.year), D.hams.map((d) => d.year)) },
+    { id: "p2", colour: C.estado, ys: years(D.caja.map((d) => d.year), D.treasury_republic.map((d) => d.year),
+      D.budget_republic.map((d) => d.year)) },
+    { id: "p3", colour: C.gente, ys: years(D.ages_1829.length ? [1829] : [], D.exports_1828.length ? [1828] : []) },
+    { id: "p4", colour: C.gente, ys: years(D.population_series.map((d) => d.year), D.emigration.map((d) => d.year)) },
+    { id: "p5", colour: C.salmon, ys: years(D.concessions.map((d) => d.year_granted)) },
+    { id: "p6", colour: C.other, ys: years(D.pigs.map((d) => d.year), D.unpaid_work.map((d) => d.reference_year),
+      D.production_1828.length ? [1828] : []) },
+  ].map((l, i) => ({ ...l, n: i + 1, title: panelTitle(l.id) }));
+  const W = widthOf("coverage"), narrow = W < 620;
+  const labelW = narrow ? 0 : Math.min(330, W * 0.34), rowH = narrow ? 44 : 30, top = 4;
+  // About 6.4 px a character at this size: trim what does not fit (the full
+  // title is in the row's tooltip).
+  const fit = (s, px) => (s.length * 6.4 <= px ? s : s.slice(0, Math.max(8, Math.floor(px / 6.4) - 1)) + "…");
+  const x = d3.scaleLinear().domain([1550, 2030]).range([labelW + 6, W - 8]);
+  const H = top + rowH * lanes.length + 24;
+  const svg = d3.create("svg").attr("width", W).attr("height", H).attr("role", "navigation")
+    .attr("aria-label", "Línea de tiempo de los seis paneles");
+  svg.append("g").attr("transform", `translate(0,${H - 22})`)
+    .call(d3.axisBottom(x).ticks(narrow ? 5 : 10, "d").tickSizeOuter(0))
+    .call((g) => g.selectAll("text").attr("fill", C.ink2))
+    .call((g) => g.selectAll("line,path").attr("stroke", C.other));
+  for (const l of lanes) {
+    const y = top + (l.n - 1) * rowH, mid = y + (narrow ? 28 : rowH / 2);
+    const a = svg.append("a").attr("href", `#${l.id}`).attr("class", "lane");
+    a.append("rect").attr("x", 0).attr("y", y).attr("width", W).attr("height", rowH).attr("fill", "transparent");
+    const [y0, y1] = d3.extent(l.ys);
+    a.append("rect").attr("x", x(y0) - 3).attr("y", mid - 8).attr("width", Math.max(6, x(y1) - x(y0) + 6))
+      .attr("height", 16).attr("rx", 4).attr("fill", l.colour).attr("fill-opacity", 0.16);
+    a.append("g").selectAll("line").data(l.ys).join("line")
+      .attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", mid - 7).attr("y2", mid + 7)
+      .attr("stroke", l.colour).attr("stroke-width", 2);
+    a.append("text").attr("x", narrow ? 0 : labelW).attr("y", narrow ? y + 12 : mid + 4)
+      .attr("text-anchor", narrow ? "start" : "end").attr("font-size", 12.5).attr("fill", C.ink)
+      .text(fit(`${l.n} · ${l.title}`, narrow ? W : labelW - 4));
+    a.append("title").text(`Ir al panel ${l.n}: ${l.title} (cifras de ${y0} a ${y1})`);
+  }
+  put("coverage", ["La pieza en el tiempo: dónde hay cifras de verdad",
+    "Cada fila es un panel, en el color de lo que cuenta; cada marca, un año con cifras. Clic para ir al panel."],
+    svg.node());
 }
 
 /* ---------------------------------------------------------------- panel 1 */
 
 const KIND = { reported: "Lo que informaban gobernadores y viajeros", recorded: "Registro contable o estadístico" };
+
+// Tooltips speak Spanish. The data files keep English working labels and
+// notes; these turn the short labels into Spanish, and anything not listed
+// (notes, which often carry figures) is left to the data tables, never shown
+// in English.
+const ES = {
+  measure: {
+    "embarked": "embarcadas", "annual estimate to Peru": "estimación anual de lo enviado al Perú",
+    "annual estimate to Lima and ports": "estimación anual de lo enviado a Lima y otros puertos",
+    "entered Lima": "entradas en Lima", "pieces counted": "piezas contadas",
+    "annual estimate": "estimación anual", "official customs record": "registro oficial de aduana",
+    "exported through San Carlos": "exportadas por San Carlos", "estimate": "estimación",
+    "exported": "exportadas", "one ship's cargo": "la carga de un barco",
+    "annual exports (1780s)": "exportación anual (década de 1780)", "sold": "vendidos",
+    "shipped to Chilean ports": "embarcados a puertos chilenos",
+  },
+  hamNote: {
+    "fragata Nuestra Señora de la Begoña": "fragata Nuestra Señora de la Begoña",
+    "La Pantomima; on account of the Real Hacienda": "La Pantomima, por cuenta de la Real Hacienda",
+    "decade figure, plotted at 1780": "cifra de la década, dibujada en 1780",
+    "only the coastal trade": "solo el cabotaje",
+  },
+  pigKind: {
+    "official count": "conteo oficial",
+    "needed for the ham trade (estimate)": "los necesarios para el comercio de jamones (estimación)",
+    "provincial estimate from tithes and reports": "estimación provincial a partir de diezmos e informes",
+    "census (declared)": "censo (lo declarado)",
+    "census enumerator's correction (+30%)": "corrección del propio censista",
+  },
+};
+const es_ = (dict, s) => (s == null ? "" : ES[dict][s] ?? "");
 
 function drawP1() {
   const rows = D.alerce;
@@ -216,7 +310,8 @@ function drawP1() {
   // are two marks.
   const labelRight = rows.filter((d) => [1641, 1828].includes(d.year) || d.year === 1789);
   const labelLeft = rows.filter((d) => d.year === lastYear);
-  const tip = (d) => `${d.year}: ${fmt(d.boards)} tablas\n${KIND[d.kind]}\n${d.measure}\nFuente: ${d.cited_source}`;
+  const tip = (d) => [`${d.year}: ${fmt(d.boards)} tablas`, KIND[d.kind], es_("measure", d.measure),
+    `Fuente: ${d.cited_source.replace("report of", "informe de")}`].filter(Boolean).join("\n");
 
   const node = Plot.plot({
     width: widthOf("p1-alerce"), height: 360, marginLeft: 70, marginRight: 30, style: STYLE,
@@ -241,7 +336,8 @@ function drawP1() {
         dx: -10, textAnchor: "end" }),
     ],
   });
-  put("p1-alerce", "Tablas de alerce que salían de Chiloé", node, legend([
+  put("p1-alerce", [`En 1789 los libros de la Caja anotan el ${pct(d3.min(y1789) / d3.max(y1789))} de las tablas que contaba Moraleda`,
+    "Tablas de alerce que salían de Chiloé, según quién contaba"], node, legend([
     { label: KIND.reported, color: C.madera, cls: "hollow" },
     { label: KIND.recorded, color: C.madera, cls: "round" },
   ]));
@@ -250,7 +346,8 @@ function drawP1() {
   // counts (one ship, only the coastal trade) hollow.
   const FULL = new Set(["annual exports (1780s)", "exported through San Carlos", "sold", "exported"]);
   const hamRows = D.hams.map((d) => ({ ...d, full: FULL.has(d.measure) }));
-  const hamTip = (d) => `${d.year}: ${fmt(d.hams)} jamones\n${d.measure}` + (d.note ? `\n${d.note}` : "");
+  const hamTip = (d) => [`${d.year}: ${fmt(d.hams)} jamones`, es_("measure", d.measure),
+    es_("hamNote", d.note)].filter(Boolean).join("\n");
   const nodeH = Plot.plot({
     width: widthOf("p1-hams"), height: 210, marginLeft: 70, marginRight: 30, style: STYLE,
     x: { domain: [1625, 1885], tickFormat: yearFmt, label: null },
@@ -271,7 +368,8 @@ function drawP1() {
       }), { x: "year", y: "hams", dy: -12, fill: C.ink, text: (d) => fmt(d.hams) }),
     ],
   });
-  put("p1-hams", "Jamones que salían de Chiloé", nodeH, legend([
+  put("p1-hams", [`El jamón, la otra moneda: hasta ${fmt(d3.max(hamRows.filter((d) => d.full), (d) => d.hams))} al año`,
+    "Jamones que salían de Chiloé"], nodeH, legend([
     { label: "Comercio de todo el año", color: C.jamon, cls: "round" },
     { label: "Conteo parcial (un barco, solo cabotaje)", color: C.jamon, cls: "hollow" }]));
 
@@ -363,25 +461,79 @@ function drawP2() {
       Plot.ruleY([0], { stroke: C.other }),
     ],
   });
-  put("p2-caja", `Ingresos de la Caja Real de San Carlos de Chiloé, ${cajaFrom}–${cajaTo}`, node,
+  put("p2-caja", [`La plata llegaba de afuera: en la mitad de los años, más del ${pct(d3.median(D.outside_share.filter((d) => d.period === "Colonia"), (d) => d.share))} de los ingresos`,
+    `Ingresos de la Caja Real de San Carlos de Chiloé, ${cajaFrom}–${cajaTo}`], node,
     legend([...CAJA_GROUPS.map(([label, color]) => ({ label, color })),
       { label: NO_ACCOUNT, color: C.band, cls: "band" }]));
 
-  // Where the colonial money went: one highlighted bar, the rest grey.
+  // The Caja as a flow: where the money came from, into the Caja, and what it
+  // was spent on, 1782-1817 totals on one scale. Sources and uses meet only in
+  // the Caja: the accounts do not pair an income with an outgoing, so no
+  // ribbon goes straight from one to the other.
   const out = d3.sort(D.caja_out, (d) => -d.pesos);
   const outTotal = d3.sum(out, (d) => d.pesos);
-  const node2 = Plot.plot({
-    width: widthOf("p2-out"), height: 34 * out.length + 30, marginLeft: 170, marginRight: 50, style: STYLE,
-    x: { axis: null }, y: { label: null, domain: out.map((d) => d.group) },
-    marks: [
-      Plot.barX(out, { y: "group", x: "pesos", insetTop: 6, insetBottom: 6, rx: 4,
-        fill: (d) => (d.group === "Tropa y defensa" ? C.estado : C.other),
-        title: (d) => `${d.group}: ${fmt(d.pesos)} pesos, 1782–1817`, tip: true }),
-      Plot.text(out, { y: "group", x: "pesos", dx: 6, textAnchor: "start", fill: C.ink,
-        text: (d) => pct(d.pesos / outTotal) }),
-    ],
-  });
-  put("p2-out", "En qué se gastaba, 1782–1817 (sin depósitos)", node2);
+  const ins = CAJA_GROUPS.map(([g, c]) => ({ group: g, colour: c,
+    pesos: d3.sum(D.caja.filter((d) => d.group === g), (d) => d.pesos) })).filter((d) => d.pesos > 0);
+  const inTotal = d3.sum(ins, (d) => d.pesos);
+  const outs = out.filter((d) => d.pesos > 0).map((d) => ({ ...d,
+    colour: d.group === "Tropa y defensa" ? C.estado : C.other }));
+  {
+    const W = widthOf("p2-out"), narrow = W < 520;
+    // On a phone the labels go inside, next to their bar, with short names.
+    const labelW = narrow ? 0 : 150, nodeW = 12, gap = 8, H = 300;
+    const k = (H - gap * (Math.max(ins.length, outs.length) - 1)) / Math.max(inTotal, outTotal);
+    const xL = labelW, xR = W - labelW - nodeW, xC = (W - nodeW) / 2;
+    const stack = (rows) => { let y = 0; return rows.map((d) => { const h = d.pesos * k, r = { ...d, y0: y, y1: y + h };
+      y += h + gap; return r; }); };
+    const L = stack(ins), R = stack(outs);
+    const cH = Math.max(inTotal, outTotal) * k, cY = (H - cH) / 2;
+    const svg = d3.create("svg").attr("width", W).attr("height", H + 10).attr("role", "img")
+      .attr("aria-label", "Flujo de la Caja Real: de dónde venía la plata y en qué se gastaba");
+    const ribbon = (xa, ya0, ya1, xb, yb0, yb1) => {
+      const m = (xa + xb) / 2;
+      return `M${xa},${ya0}C${m},${ya0} ${m},${yb0} ${xb},${yb0}L${xb},${yb1}C${m},${yb1} ${m},${ya1} ${xa},${ya1}Z`;
+    };
+    let cin = cY, cout = cY;
+    for (const d of L) {
+      const h = d.y1 - d.y0;
+      svg.append("path").attr("d", ribbon(xL + nodeW, d.y0, d.y1, xC, cin, cin + h))
+        .attr("fill", d.colour).attr("fill-opacity", 0.35)
+        .append("title").text(`${d.group}: ${fmt(d.pesos)} pesos, ${pct(d.pesos / inTotal)} de lo que entró`);
+      cin += h;
+    }
+    for (const d of R) {
+      const h = d.y1 - d.y0;
+      svg.append("path").attr("d", ribbon(xC + nodeW, cout, cout + h, xR, d.y0, d.y1))
+        .attr("fill", d.colour).attr("fill-opacity", 0.35)
+        .append("title").text(`${d.group}: ${fmt(d.pesos)} pesos, ${pct(d.pesos / outTotal)} de lo que salió`);
+      cout += h;
+    }
+    const nodes = [...L.map((d) => ({ ...d, x: xL })), ...R.map((d) => ({ ...d, x: xR }))];
+    svg.append("g").selectAll("rect").data(nodes).join("rect")
+      .attr("x", (d) => d.x).attr("y", (d) => d.y0).attr("width", nodeW)
+      .attr("height", (d) => Math.max(1, d.y1 - d.y0)).attr("fill", (d) => d.colour);
+    svg.append("rect").attr("x", xC).attr("y", cY).attr("width", nodeW).attr("height", cH).attr("fill", C.ink);
+    const lab = svg.append("g").attr("font-size", narrow ? 10.5 : 11.5).attr("fill", C.ink)
+      .attr("stroke", C.surface).attr("stroke-width", narrow ? 3 : 0).attr("paint-order", "stroke");
+    const SHORT = { "Enviado a Lima o España": "A Lima o España", "Situado sin desglose": "Situado s/ desglose",
+      "Tropa y defensa": "Tropa" };
+    const short = (g) => (narrow ? SHORT[g] ?? g : g).replace(/ \(.*\)$/, "");
+    for (const d of L) lab.append("text").attr("x", narrow ? xL + nodeW + 4 : xL - 6).attr("y", (d.y0 + d.y1) / 2 + 4)
+      .attr("text-anchor", narrow ? "start" : "end").text(`${short(d.group)} ${pct(d.pesos / inTotal)}`);
+    for (const d of R) lab.append("text").attr("x", narrow ? xR - 4 : xR + nodeW + 6).attr("y", (d.y0 + d.y1) / 2 + 4)
+      .attr("text-anchor", narrow ? "end" : "start").text(`${short(d.group)} ${pct(d.pesos / outTotal)}`);
+    lab.append("text").attr("x", xC + nodeW / 2).attr("y", H + 8).attr("text-anchor", "middle")
+      .attr("font-weight", 600).text("Caja");
+    const tropa = outs.find((d) => d.group === "Tropa y defensa");
+    const outside = ins.find((d) => d.group.startsWith("Transferencias"));
+    put("p2-out", [`${pct(outside.pesos / inTotal)} entraba desde afuera y ${pct(tropa.pesos / outTotal)} se iba en la tropa`,
+      `La Caja como flujo: de dónde venía la plata y en qué se gastaba, 1782–1817 (sin depósitos)`], svg.node());
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = `Entraron ${fmt(inTotal)} pesos y salieron ${fmt(outTotal)}. La cuenta no dice qué ` +
+      "ingreso pagó qué gasto: la plata se juntaba en la Caja y de ahí salía.";
+    $("p2-out").append(note);
+  }
 
   // The Republic's budget for the province, four groups of ministries.
   // The two ends of the story in the State's blue, dark for the troops (the
@@ -408,12 +560,19 @@ function drawP2() {
     color: { domain: BUDGET.map((b) => b[0]), range: BUDGET.map((b) => b[1]) },
     marks: [
       Plot.barY(bud, { x: "year", y: "pesos", fill: "group", offset: "normalize",
-        order: STACK,
+        order: withBase(STACK, PICK.budgetBase),
         title: (d) => `${d.year} · ${d.section}: ${fmt(d.pesos)} pesos`, tip: true }),
     ],
   });
-  put("p2-budget", "Presupuesto de la República para la provincia, 1845–1885", node3,
-    legend(BUDGET.map(([label, color]) => ({ label, color }))));
+  const budYears = d3.extent(bud, (d) => d.year);
+  const budShare = (g, y) => d3.sum(bud.filter((d) => d.group === g && d.year === y), (d) => d.pesos) /
+    d3.sum(bud.filter((d) => d.year === y), (d) => d.pesos);
+  put("p2-budget", [`Del soldado a la escuela: Guerra y Marina baja de ${pct(budShare("Guerra y Marina", budYears[0]))} a ` +
+    `${pct(budShare("Guerra y Marina", budYears[1]))}; Instrucción Pública sube de ${pct(budShare("Instrucción Pública", budYears[0]))} ` +
+    `a ${pct(budShare("Instrucción Pública", budYears[1]))}`,
+    `Presupuesto de la República para la provincia, ${budYears[0]}–${budYears[1]}`], node3,
+    baseLegend(BUDGET.map(([label, color]) => ({ label, color })), withBase(STACK, PICK.budgetBase)[0],
+      (g) => { PICK.budgetBase = g; drawP2(); }));
 
   tables("p2-table", [
     ["Caja Real, en qué se gastaba", out, [
@@ -501,7 +660,7 @@ function isotype(box, title, rows, spec, per, unit, aside = "") {
     const row = document.createElement("div");
     row.className = "row";
     const q = `${d.approx ? "≈ " : ""}${fmt(Math.round(d.quantity))}`;
-    row.title = `${s.label}: ${q} ${d.unit}` + (d.note ? `\n${d.note}` : "");
+    row.title = `${s.label}: ${q} ${d.unit}`;
     // The asterisk is the footnote under panel 3: barley and pigs share a figure.
     const star = /same figure/.test(d.note ?? "") ? " *" : "";
     row.innerHTML = `<div class="row-head"><b>${s.label}${star}</b> · ${q}</div>` +
@@ -540,7 +699,7 @@ function drawPartidos() {
     g.append("circle").attr("cx", cx).attr("cy", cy).attr("r", r)
       .attr("fill", C.gente).attr("fill-opacity", 0.32).attr("stroke", C.gente).attr("stroke-width", 1.4)
       .attr("stroke-dasharray", d.on_island ? null : "4 3")
-      .append("title").text(`${d.partido}: ${fmt(d.total)} habitantes` +
+      .append("title").text(`${d.partido.replace("Maullin", "Maullín")}: ${fmt(d.total)} habitantes` +
         (d.on_island ? "" : " (partido del continente)"));
   }
   // Labels on top of every circle, with a paper-coloured halo so they read
@@ -587,7 +746,9 @@ function drawPartidos() {
     "del archipiélago. Sobre la carta de Moraleda de 1796; el área de cada círculo es proporcional a la " +
     "gente. Cada círculo va en el pueblo cabecera: en Maullín y Calbuco, el fuerte que dibujó Moraleda; " +
     "en Quenao, la punta que lleva su nombre; en los demás, la posición de hoy llevada a la carta.";
-  put("p3-map", "Dónde vivían: los partidos en 1829", svg.node(), legend([
+  const top3 = d3.sort(P, (d) => -d.total).slice(0, 3).map((d) => d.partido.replace("Maullin", "Maullín"));
+  put("p3-map", [`${top3.slice(0, -1).join(", ")} y ${top3.at(-1)}: los partidos más poblados`,
+    "Dónde vivían: los partidos en 1829, sobre la carta de Moraleda"], svg.node(), legend([
     { label: "Partido del archipiélago", color: C.gente, cls: "hollow" },
     { label: "Partido del continente (Calbuco, Maullín)", color: C.gente, cls: "dashed" }]));
   box.append(note);
@@ -661,12 +822,12 @@ function drawP3() {
   });
   // The ages come only as a province total, so this one figure keeps the
   // mainland partidos; the title says so.
-  put("p3-ages", "Población por edad (años) y sexo, febrero de 1829 (toda la provincia, con Calbuco y Maullín)", node);
-
   // The register had two boxes per age band and nothing else. What its
   // imbalance between 15 and 50 says is who was away, not who people were.
   const working = D.ages_1829.filter((d) => d.age_from >= 15 && d.age_to != null && d.age_to <= 50);
   const ratio = d3.sum(working, (d) => d.women) / d3.sum(working, (d) => d.men) * 100;
+  put("p3-ages", [`Faltaban hombres: ${Math.round(ratio)} mujeres por cada 100 entre los 15 y los 50 años`,
+    "Población por edad y sexo, febrero de 1829 (toda la provincia, con Calbuco y Maullín)"], node);
   $("p3-ages-note").textContent =
     `El padrón tenía dos casillas por edad, así que va en celeste y rosado, como le habría gustado. ` +
     `Entre los 15 y los 50 años anota ${Math.round(ratio)} mujeres por cada 100 hombres: faltaban los ` +
@@ -767,7 +928,10 @@ function drawP4() {
         text: (d) => `${fmt(d.population)} (${d.year})` }),
     ],
   });
-  put("p4-pop", "Habitantes de las islas de Chiloé", node, legend([
+  const at = (y) => main.find((d) => d.year === y)?.population;
+  put("p4-pop", [at(1930) && at(1970)
+    ? `Medio siglo quieto: ${fmt(at(1930))} habitantes en las islas en 1930, ${fmt(at(1970))} en 1970`
+    : "Habitantes de las islas de Chiloé", "Habitantes de las islas de Chiloé, 1567–hoy"], node, legend([
     { label: "Censo", color: C.gente, cls: "round" },
     { label: "Estimación de historiadores", color: C.gente, cls: "hollow" },
     { label: "Proyección desde la provincia", color: C.gente, cls: "diamond" },
@@ -787,21 +951,43 @@ function drawP4() {
     $("p4-pop").append(note);
   }
 
-  const E = D.emigration.filter((d) => d.chilotes != null).map((d) => ({
-    ...d, label: `${d.year} · ${d.place}` }));
-  const node2 = Plot.plot({
-    width: widthOf("p4-emig"), height: 40 * E.length + 40, marginLeft: 10, marginRight: 60, style: STYLE,
-    x: { axis: null }, y: { axis: null, domain: E.map((d) => d.label) },
-    marks: [
-      Plot.barX(E, { y: "label", x: "chilotes", fill: C.gente, insetTop: 18, insetBottom: 4, rx: 4,
-        title: (d) => `${d.label}: ${fmt(d.chilotes)} chilotes` + (d.place_total ? ` de ${fmt(d.place_total)} habitantes` : ""),
-        tip: true }),
-      Plot.text(E, { y: "label", x: 0, text: "label", dy: -10, textAnchor: "start", fill: C.ink2 }),
-      Plot.text(E, { y: "label", x: "chilotes", text: (d) => fmt(d.chilotes), dx: 6, dy: 7,
-        textAnchor: "start", fill: C.ink }),
-    ],
-  });
-  put("p4-emig", "Chilotes viviendo en la Patagonia chilena", node2);
+  // The emigration as a flow: Chiloé at the top, each destination below in its
+  // north-south order, arrows as wide as the people who had gone. A sketch,
+  // not a map: the order is real, the distances are not.
+  const E = D.emigration.filter((d) => d.chilotes != null);
+  const dests = d3.groups(E, (d) => (d.place.includes("Aysén") ? "Aysén" : "Magallanes"))
+    .map(([name, rows]) => ({ name, rows, year: d3.max(rows, (d) => d.year), n: d3.sum(rows, (d) => d.chilotes) }));
+  dests.sort((a, b) => (a.name === "Aysén" ? -1 : 1));
+  {
+    const W = widthOf("p4-emig"), H = 360, cx = Math.min(W * 0.28, 90);
+    const wid = d3.scaleLinear().domain([0, d3.max(dests, (d) => d.n)]).range([0, Math.min(46, W / 7)]);
+    const svg = d3.create("svg").attr("width", W).attr("height", H).attr("role", "img")
+      .attr("aria-label", "Emigración de chilotes a la Patagonia, esquema");
+    const top = 26, ys = dests.map((_, i) => top + 120 + i * 150);
+    // The coast as a faint spine, to say "south" without drawing a map.
+    svg.append("line").attr("x1", cx).attr("x2", cx).attr("y1", top).attr("y2", H - 20)
+      .attr("stroke", C.grid).attr("stroke-width", 6).attr("stroke-linecap", "round");
+    const t = svg.append("g").attr("font-size", 12).attr("fill", C.ink);
+    svg.append("circle").attr("cx", cx).attr("cy", top).attr("r", 7).attr("fill", C.gente);
+    t.append("text").attr("x", cx + 14).attr("y", top + 4).attr("font-weight", 600).text("Chiloé");
+    dests.forEach((d, i) => {
+      const y = ys[i], w = wid(d.n);
+      svg.append("path").attr("d", `M${cx},${top + 8} C${cx + 70},${top + 40} ${cx + 70},${y - 40} ${cx},${y - 12}`)
+        .attr("fill", "none").attr("stroke", C.gente).attr("stroke-opacity", 0.45).attr("stroke-width", w)
+        .append("title").text(`${fmt(d.n)} chilotes en ${d.name} (${d.year})`);
+      svg.append("circle").attr("cx", cx).attr("cy", y).attr("r", 6).attr("fill", C.surface)
+        .attr("stroke", C.gente).attr("stroke-width", 2);
+      const x = cx + 14 + Math.max(0, w / 2);
+      t.append("text").attr("x", x).attr("y", y - 6).attr("font-weight", 600).text(`${d.name}, ${d.year}`);
+      t.append("text").attr("x", x).attr("y", y + 10).text(`${fmt(d.n)} chilotes`);
+      if (d.rows.length > 1) d.rows.forEach((r, j) => t.append("text").attr("x", x).attr("y", y + 26 + j * 14)
+        .attr("fill", C.ink2).attr("font-size", 11).text(`${fmt(r.chilotes)} en ${r.place.replace(/ \(.*\)$/, "")}`)
+        .append("title").text(`${fmt(r.chilotes)} en ${r.place}`));
+    });
+    const most = d3.greatest(dests, (d) => d.n);
+    put("p4-emig", [`En ${most.year}, ${fmt(most.n)} chilotes vivían en ${most.name}`,
+      "Hacia la Patagonia: esquema norte–sur, no a escala; el ancho de la flecha es la gente"], svg.node());
+  }
 
   tables("p4-table", [["Población", P, [
     { key: "year", label: "Año" }, { key: "population", label: "Habitantes", num: true, fmt },
@@ -854,12 +1040,29 @@ function drawMap() {
   if (!chart || !D.concession_points) { box.replaceChildren(); return; }
   const { svg, W, H } = chartBase("p5-map", "Concesiones de acuicultura sobre la carta de Moraleda de 1796");
   const r = Math.max(1.8, W / 170);
+  // Under the concessions, the people: each comuna's 2024 population as a
+  // ring at its seat, area proportional to the people. Rings, not a filled
+  // comuna, because it is people who are counted, not ground.
+  const seats = (D.comuna_seats ?? []).map((s) => ({ ...s, ...D.comunas.find((c) => c.comuna === s.comuna) }))
+    .filter((s) => s.pop_2024);
+  const ring = d3.scaleSqrt().domain([0, d3.max(seats, (s) => s.pop_2024)]).range([0, W / 11]);
+  const people = svg.append("g");
+  for (const s of d3.sort(seats, (s) => -s.pop_2024)) {
+    const on = !PICK.comuna || s.comuna === PICK.comuna;
+    people.append("circle").attr("cx", s.x * W).attr("cy", s.y * H).attr("r", ring(s.pop_2024))
+      .attr("fill", C.gente).attr("fill-opacity", on ? 0.1 : 0.03).attr("stroke", C.gente)
+      .attr("stroke-width", 1.3).attr("stroke-opacity", on ? 0.9 : 0.25)
+      .append("title").text(`${s.comuna}: ${fmt(s.pop_2024)} habitantes en 2024` +
+        (s.seat !== s.comuna ? ` (cabecera en ${s.seat})` : ""));
+  }
   const drawOrder = ["MOLUSCOS", "ABALONES o EQUINODERMOS", "ALGAS", "SALMONES"];
   const colour = Object.fromEntries(GROUPS.map(([k, , c]) => [k, c]));
-  const pts = d3.sort(D.concession_points, (d) => drawOrder.indexOf(d.group));
+  const pts = d3.sort(D.concession_points, (d) => drawOrder.indexOf(d.group) +
+    (PICK.comuna && (COMUNA_NAME[d.comuna] ?? d.comuna) === PICK.comuna ? 10 : 0));
   svg.append("g").selectAll("circle").data(pts).join("circle")
     .attr("cx", (d) => d.x * W).attr("cy", (d) => d.y * H).attr("r", r)
     .attr("fill", (d) => colour[d.group] ?? C.other).attr("stroke", C.surface).attr("stroke-width", 0.7)
+    .attr("opacity", (d) => (!PICK.comuna || (COMUNA_NAME[d.comuna] ?? d.comuna) === PICK.comuna ? 1 : 0.15))
     .append("title").text((d) => `${GROUP_NAME[d.group] ?? d.group} · ${COMUNA_NAME[d.comuna] ?? d.comuna}` +
       (d.year ? ` · otorgada en ${d.year}` : ""));
   const note = document.createElement("p");
@@ -868,9 +1071,36 @@ function drawMap() {
     `José de Moraleda levantó en 1796, con ${chart.control_points} puntos de control en islas y pueblos. ` +
     `Donde la carta se aparta de la costa real, por la precisión de la época o porque el terreno cambió ` +
     `(el terremoto de 1960 hundió parte de la costa), un punto puede quedar sobre tierra.`;
-  put("p5-map", "Dónde están, sobre la carta de Moraleda (1796)", svg.node(),
-    legend(GROUPS.map(([, label, c]) => ({ label, color: c, cls: "round" }))));
+  put("p5-map", ["Las concesiones llenan el mar interior; el salmón, más afuera",
+    "Dónde están, sobre la carta de Moraleda (1796)"], svg.node(),
+    legend([...GROUPS.map(([, label, c]) => ({ label, color: c, cls: "round" })),
+      { label: "Habitantes por comuna, 2024 (área del círculo)", color: C.gente, cls: "hollow" }]));
   box.append(note);
+}
+
+// "Ver una comuna": one comuna picked in panel 5 lights up in every chart of
+// the panel (map, waves, bars, population); the rest fades.
+function comunaPicker() {
+  const box = $("p5-pick");
+  if (!box) return;
+  box.replaceChildren();
+  const label = document.createElement("label");
+  label.textContent = "Ver una comuna: ";
+  const sel = document.createElement("select");
+  for (const c of ["", ...NORTH_TO_SOUTH]) {
+    const o = document.createElement("option");
+    o.value = c;
+    o.textContent = c || "todas";
+    if (c === (PICK.comuna ?? "")) o.selected = true;
+    sel.append(o);
+  }
+  sel.addEventListener("change", () => {
+    PICK.comuna = sel.value || null;
+    drawP5();
+    document.querySelector("#p5-pick select")?.focus();
+  });
+  label.append(sel);
+  box.append(label);
 }
 
 function drawP5() {
@@ -892,6 +1122,12 @@ function drawP5() {
   const meanYear = d3.rollup(rows, (v) => d3.sum(v, (d) => d.n * d.year_granted) / d3.sum(v, (d) => d.n),
     (d) => d.group);
   const waves = d3.sort(GROUPS.map((g) => g[1]).filter((g) => meanYear.has(g)), (g) => meanYear.get(g));
+  // One comuna picked: its share of each wave is outlined over the total.
+  const picked = (c) => !PICK.comuna || c === PICK.comuna;
+  const perYearComuna = PICK.comuna ? d3.flatRollup(rows.filter((d) => d.comuna === PICK.comuna),
+    (v) => d3.sum(v, (d) => d.n), (d) => d.year_granted, (d) => d.group)
+    .map(([year, group, n]) => ({ year, group, n })) : [];
+  comunaPicker();
   const node = Plot.plot({
     width: widthOf("p5-years"), height: 76 * waves.length + 40, marginLeft: 60, style: STYLE,
     x: { domain: [1979.5, 2026.5], tickFormat: yearFmt, label: null },
@@ -901,8 +1137,11 @@ function drawP5() {
     marks: [
       Plot.ruleX(events, { x: "year", stroke: C.muted }),
       Plot.rectY(perYear, { x: "year", interval: 1, y: "n", fill: "group", fy: "group",
-        insetLeft: 1, insetRight: 1,
+        insetLeft: 1, insetRight: 1, fillOpacity: PICK.comuna ? 0.35 : 1,
         title: (d) => `${d.year} · ${d.group}: ${d.n} concesiones, ${fmt(d.ha)} ha`, tip: true }),
+      Plot.rectY(perYearComuna, { x: "year", interval: 1, y: "n", fill: "group", fy: "group",
+        insetLeft: 1, insetRight: 1, stroke: C.ink, strokeWidth: 1,
+        title: (d) => `${d.year} · ${d.group} en ${PICK.comuna}: ${d.n} concesiones`, tip: true }),
       Plot.text(events.map((e) => ({ ...e, fy: waves[0] })), { x: "year", fy: "fy", text: "text",
         frameAnchor: "top", dx: 6, dy: 4, textAnchor: "start", fill: C.ink2 }),
       Plot.text(waves, { fy: (g) => g, text: (g) => g, frameAnchor: "top-left", dx: 6, dy: 4,
@@ -910,7 +1149,8 @@ function drawP5() {
       Plot.ruleY([0], { stroke: C.other }),
     ],
   });
-  put("p5-years", "Concesiones de acuicultura otorgadas por año, diez comunas de Chiloé", node);
+  put("p5-years", ["Tres olas: primero el salmón, después los choritos; lo que viene son algas",
+    "Concesiones de acuicultura otorgadas por año, diez comunas de Chiloé"], node);
 
   const byComuna = d3.flatRollup(rows, (v) => d3.sum(v, (d) => d.n), (d) => d.comuna, (d) => d.group)
     .map(([comuna, group, n]) => ({ comuna, group, n }));
@@ -919,12 +1159,19 @@ function drawP5() {
     y: { domain: NORTH_TO_SOUTH, label: null }, x: { grid: true, label: "Concesiones vigentes" },
     color,
     marks: [
-      Plot.barX(byComuna, { y: "comuna", x: "n", fill: "group", order: GROUPS.map((g) => g[1]),
+      Plot.barX(byComuna, { y: "comuna", x: "n", fill: "group",
+        order: withBase(GROUPS.map((g) => g[1]), PICK.comunaBase),
+        fillOpacity: (d) => (picked(d.comuna) ? 1 : 0.25),
         insetTop: 3, insetBottom: 3, title: (d) => `${d.comuna} · ${d.group}: ${d.n}`, tip: true }),
       Plot.ruleX([0], { stroke: C.other }),
     ],
   });
-  put("p5-comunas", "Por comuna, de norte a sur", node2, legend(GROUPS.map(([, label, c]) => ({ label, color: c }))));
+  const perComuna = d3.rollups(byComuna, (v) => d3.sum(v, (d) => d.n), (d) => d.comuna);
+  const [topComuna, topN] = d3.greatest(perComuna, (d) => d[1]);
+  put("p5-comunas", [`${topComuna} tiene el ${pct(topN / d3.sum(perComuna, (d) => d[1]))} de las concesiones`,
+    "Concesiones vigentes por comuna, de norte a sur"], node2,
+    baseLegend(GROUPS.map(([, label, c]) => ({ label, color: c })),
+      withBase(GROUPS.map((g) => g[1]), PICK.comunaBase)[0], (g) => { PICK.comunaBase = g; drawP5(); }));
   drawMap();
 
   const pop = D.comunas.map((d) => ({ ...d, comuna: d.comuna }));
@@ -933,15 +1180,20 @@ function drawP5() {
     y: { domain: NORTH_TO_SOUTH, label: null },
     x: { domain: [0, d3.max(pop, (d) => d.pop_2024) * 1.05], grid: true, tickFormat: fmt, label: "Habitantes" },
     marks: [
-      Plot.ruleY(pop, { y: "comuna", x1: "residentes_2017", x2: "pop_2024", stroke: C.gente, strokeWidth: 2 }),
-      Plot.dot(pop, { y: "comuna", x: "residentes_2017", r: 4, stroke: C.gente, strokeWidth: 2, fill: C.surface }),
+      Plot.ruleY(pop, { y: "comuna", x1: "residentes_2017", x2: "pop_2024", stroke: C.gente, strokeWidth: 2,
+        strokeOpacity: (d) => (picked(d.comuna) ? 1 : 0.25) }),
+      Plot.dot(pop, { y: "comuna", x: "residentes_2017", r: 4, stroke: C.gente, strokeWidth: 2, fill: C.surface,
+        strokeOpacity: (d) => (picked(d.comuna) ? 1 : 0.25) }),
       Plot.dot(pop, { y: "comuna", x: "pop_2024", r: 5, fill: C.gente, stroke: C.surface, strokeWidth: 2,
+        fillOpacity: (d) => (picked(d.comuna) ? 1 : 0.25),
         title: (d) => `${d.comuna}: ${fmt(d.pop_2024)} en 2024, ${fmt(d.residentes_2017)} residentes en 2017`, tip: true }),
       Plot.text(pop, { y: "comuna", x: (d) => Math.max(d.pop_2024, d.residentes_2017), dx: 10, textAnchor: "start",
         fill: C.ink, text: (d) => `${d.change_pct > 0 ? "+" : ""}${es.format(".1f")(d.change_pct)} %` }),
     ],
   });
-  put("p5-pop", "Habitantes por comuna, 2017 → 2024", node3, legend([
+  const lost = pop.filter((d) => d.change_pct < 0).map((d) => d.comuna);
+  put("p5-pop", [lost.length ? `Crecen ${pop.length - lost.length} de ${pop.length} comunas; pierden gente ${lost.join(" y ")}`
+    : "Crecen todas las comunas", "Habitantes por comuna, 2017 → 2024"], node3, legend([
     { label: "2017 (residentes habituales)", color: C.gente, cls: "hollow" },
     { label: "2024", color: C.gente, cls: "round" }]));
 
@@ -981,7 +1233,9 @@ function drawP5() {
         text: (d) => pct(d.share) }),
     ],
   });
-  put("p5-scale", "Salmones frente a moluscos, medidos de cuatro maneras", nodeShare, legend([
+  const shareOf = (label) => shares.find((d) => d.label.startsWith(label))?.share;
+  put("p5-scale", [`El salmón tiene el ${pct(shareOf("Dueños"))} de los dueños y el ${pct(shareOf("Exportaciones"))} de la plata`,
+    "Salmones frente a moluscos, medidos de cuatro maneras"], nodeShare, legend([
     { label: "Parte de los salmones", color: C.salmon },
     { label: "Parte de los moluscos (choritos y otros)", color: C.greyMid },
     { label: "La mitad", color: C.ink, cls: "dashed" }]));
@@ -1035,7 +1289,11 @@ function drawKept() {
   });
   const head = document.createElement("div");
   head.append(unitSwitch(), legend([{ label: "Cosechado", color: C.vegetalClaro }, { label: SHIPPED, color: C.vegetal }]));
-  put("p6-kept", `1828: lo que se cosechó y lo que salió por el puerto (${unit})`, node, head);
+  const papas = kept.filter((d) => d.item === "papas");
+  put("p6-kept", [papas[1].v === 0
+    ? `De ${show(papas[0])} ${unit} de papas cosechadas, ninguna salió registrada por el puerto`
+    : `De ${show(papas[0])} ${unit} de papas, salieron ${show(papas[1])}`,
+    `1828: lo que se cosechó y lo que salió por el puerto (${unit})`], node, head);
 }
 UNIT_VIEWS.push(drawKept);
 
@@ -1050,7 +1308,7 @@ function drawP6() {
   const years = [...new Set(P.map((d) => String(d.year)))];
   const links = declared.map((d) => ({ year: String(d.year), x1: d.pigs,
     x2: real.find((r) => r.year === d.year)?.pigs })).filter((d) => d.x2);
-  const tip = (d) => `${d.year}: ${fmt(d.pigs)} cerdos\n${d.kind}` + (d.note ? `\n${d.note}` : "");
+  const tip = (d) => [`${d.year}: ${fmt(d.pigs)} cerdos`, es_("pigKind", d.kind)].filter(Boolean).join("\n");
   const node2 = Plot.plot({
     width: widthOf("p6-pigs"), height: 200, marginLeft: 50, marginRight: 30, style: STYLE,
     x: { grid: true, tickFormat: fmt, label: "Cerdos", domain: [0, d3.max(P, (d) => d.pigs) * 1.1] },
@@ -1065,7 +1323,11 @@ function drawP6() {
         stroke: C.jamon, strokeWidth: 2, title: tip, tip: true }),
     ],
   });
-  put("p6-pigs", "Cerdos: los que se declaraban y los que había", node2, legend([
+  const d1854 = declared.find((d) => d.year === 1854), r1854 = real.find((d) => d.year === 1854);
+  put("p6-pigs", [d1854 && r1854
+    ? `En ${d1854.year} se declararon ${pct(1 - d1854.pigs / r1854.pigs)} menos cerdos de los que había`
+    : "Cerdos: los que se declaraban y los que había",
+    "Cerdos: los que se declaraban y los que había"], node2, legend([
     { label: "Declarados al Estado", color: C.jamon, cls: "round" },
     { label: "Los que había, según quien contaba", color: C.jamon, cls: "hollow" },
     { label: "Estimación provincial de 1828", color: C.other, cls: "round" }]));

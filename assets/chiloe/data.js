@@ -5791,6 +5791,68 @@ window.DATA = {
    "placed": "transformed"
   }
  ],
+ "comuna_seats": [
+  {
+   "comuna": "Ancud",
+   "seat": "Ancud",
+   "x": 0.2829,
+   "y": 0.1564
+  },
+  {
+   "comuna": "Quemchi",
+   "seat": "Quemchi",
+   "x": 0.5618,
+   "y": 0.3154
+  },
+  {
+   "comuna": "Dalcahue",
+   "seat": "Dalcahue",
+   "x": 0.4735,
+   "y": 0.4597
+  },
+  {
+   "comuna": "Castro",
+   "seat": "Castro",
+   "x": 0.392,
+   "y": 0.5084
+  },
+  {
+   "comuna": "Curaco de Vélez",
+   "seat": "Curaco de Vélez",
+   "x": 0.5173,
+   "y": 0.4926
+  },
+  {
+   "comuna": "Quinchao",
+   "seat": "Achao",
+   "x": 0.603,
+   "y": 0.5055
+  },
+  {
+   "comuna": "Puqueldón",
+   "seat": "Puqueldón",
+   "x": 0.4625,
+   "y": 0.5576
+  },
+  {
+   "comuna": "Chonchi",
+   "seat": "Chonchi",
+   "x": 0.4,
+   "y": 0.5666
+  },
+  {
+   "comuna": "Queilén",
+   "seat": "Queilén",
+   "x": 0.5967,
+   "y": 0.6966
+  },
+  {
+   "comuna": "Quellón",
+   "seat": "Quellón",
+   "x": 0.4776,
+   "y": 0.8271
+  }
+ ],
  "chart_1796": {
   "file": "moraleda-1796-chiloe.jpg",
   "aspect": 0.5016722408026756,

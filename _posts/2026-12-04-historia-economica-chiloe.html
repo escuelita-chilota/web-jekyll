@@ -3,28 +3,35 @@
 # Edit the sketch there and run `make blog`: edits here are overwritten.
 layout: "infografia"
 title: "Historia económica de Chiloé"
-description: "De las tablas de alerce a las concesiones salmoneras: seis paneles con lo que se puede contar de la economía de Chiloé, y con lo que nunca se contó. Borrador de trabajo, abierto a comentarios."
+description: "De las tablas de alerce a las concesiones salmoneras: seis paneles con lo que se puede contar de la economía de Chiloé, y con lo que nunca se contó."
 permalink: "/historia-economica-chiloe/"
-stylesheet: "/assets/chiloe/chiloe.css"
+stylesheet: "/assets/chiloe/chiloe.css?v=e70cd273"
 image: "/assets/chiloe/og-moraleda-1796.jpg"
 image_alt: "La Isla Grande de Chiloé en la Carta esférica de José de Moraleda, 1796 (Memoria Chilena, Biblioteca Nacional de Chile)"
 date: "2026-12-04 10:00 -0300"
 author: "Vera Sativa"
-excerpt: "De las tablas de alerce a las concesiones salmoneras: seis paneles con lo que se puede contar de la economía de Chiloé, y con lo que nunca se contó. Borrador de trabajo, abierto a comentarios."
+excerpt: "De las tablas de alerce a las concesiones salmoneras: seis paneles con lo que se puede contar de la economía de Chiloé, y con lo que nunca se contó."
 scripts:
-  - /assets/js/libs/d3-7.9.0.min.js
-  - /assets/js/libs/plot-0.6.16.umd.min.js
-  - /assets/chiloe/data.js
-  - /assets/chiloe/chiloe.js
+  - /assets/js/libs/d3-7.9.0.min.js?v=f2094bbf
+  - /assets/js/libs/plot-0.6.16.umd.min.js?v=ee8e9912
+  - /assets/chiloe/data.js?v=7601fa44
+  - /assets/chiloe/chiloe.js?v=d720ccfa
 ---
 <main class="viz-root">
 
 <header class="page-head">
-  <p class="kicker">Borrador de trabajo · datos al 4 de diciembre de 2026</p>
+  <p class="kicker">Seis paneles · datos al 4 de diciembre de 2026</p>
   <h1>Historia económica de Chiloé</h1>
-  <p class="lede">Seis paneles, cada uno con el dato más sólido de su época. Los datos son densos
-    hacia 1780–1830 y después de 1980, y escasos entre medio: la franja de abajo muestra
-    dónde hay cifras de verdad.</p>
+  <div class="scp">
+    <p><b>Lo que se cuenta.</b> La historia económica de Chiloé se escribe con cifras: tablas de
+      alerce embarcadas, tributos, situados, padrones, concesiones de salmón.</p>
+    <p><b>El problema.</b> Esas cifras las anotó quien quería cobrar, reclutar o vigilar. James C. Scott
+      lo llama legibilidad: el Estado ve lo que cabe en sus planillas, y lo demás —la papa, el trueque,
+      el tejido, los cerdos sin declarar, los hombres que estaban en el monte— queda fuera de la cuenta.</p>
+    <p><b>Lo que hacemos aquí.</b> Cada panel muestra el número más sólido de su época y, al lado, lo que
+      ese número no ve. La línea de tiempo de abajo es el mapa de la pieza: dónde hay cifras de verdad;
+      un clic lleva a cada panel.</p>
+  </div>
   <figure id="coverage" class="chart"></figure>
 </header>
 
@@ -136,6 +143,7 @@ scripts:
     es al revés, y la plata del salmón queda en pocas manos.</p>
   <figure id="p5-years" class="chart"></figure>
   <figure id="p5-scale" class="chart"></figure>
+  <div id="p5-pick" class="pick"></div>
   <div class="grid g-2">
     <figure id="p5-map" class="chart"></figure>
     <div>
