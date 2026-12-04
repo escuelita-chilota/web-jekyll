@@ -3,6 +3,9 @@
    turn comes from data/source/ or data/derived/tables/. */
 
 const D = window.DATA;
+// Files that travel with the script (the 1796 chart) are found relative to
+// it: sketch/ here, /assets/chiloe/ on the blog. Read while the script runs.
+const SCRIPT_URL = document.currentScript?.src || location.href;
 
 // Colours come from the CSS tokens (style.css), so the palette lives in one
 // place. The stylesheet is in <head> and this script at the end of <body>,
@@ -713,6 +716,41 @@ const COMUNA_NAME = {
 };
 const NORTH_TO_SOUTH = Object.values(COMUNA_NAME);
 
+// Every granted concession on Moraleda's 1796 chart. The positions are today's,
+// carried onto the chart's own drawing by scripts/lib/moraleda.py, so a dot
+// sits in the channel as Moraleda drew it. Salmon is drawn last, on top.
+function drawMap() {
+  const box = $("p5-map");
+  const chart = D.chart_1796;
+  if (!chart || !D.concession_points) { box.replaceChildren(); return; }
+  const maxH = 760;
+  let W = widthOf("p5-map"), H = W / chart.aspect;
+  if (H > maxH) { H = maxH; W = H * chart.aspect; }
+  const r = Math.max(1.8, W / 170);
+  const svg = d3.create("svg").attr("width", W).attr("height", H)
+    .attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+    .attr("aria-label", "Concesiones de acuicultura sobre la carta de Moraleda de 1796");
+  svg.append("image").attr("href", new URL(chart.file, SCRIPT_URL).href)
+    .attr("width", W).attr("height", H).attr("preserveAspectRatio", "none").attr("opacity", 0.85);
+  const drawOrder = ["MOLUSCOS", "ABALONES o EQUINODERMOS", "ALGAS", "SALMONES"];
+  const colour = Object.fromEntries(GROUPS.map(([k, , c]) => [k, c]));
+  const pts = d3.sort(D.concession_points, (d) => drawOrder.indexOf(d.group));
+  svg.append("g").selectAll("circle").data(pts).join("circle")
+    .attr("cx", (d) => d.x * W).attr("cy", (d) => d.y * H).attr("r", r)
+    .attr("fill", (d) => colour[d.group] ?? C.other).attr("stroke", C.surface).attr("stroke-width", 0.7)
+    .append("title").text((d) => `${GROUP_NAME[d.group] ?? d.group} · ${COMUNA_NAME[d.comuna] ?? d.comuna}` +
+      (d.year ? ` · otorgada en ${d.year}` : ""));
+  const note = document.createElement("p");
+  note.className = "note";
+  note.textContent = `Cada punto es una concesión vigente, en su lugar de hoy llevado a la carta que ` +
+    `José de Moraleda levantó en 1796, con ${chart.control_points} puntos de control en islas y pueblos. ` +
+    `Donde la carta se aparta de la costa real, por la precisión de la época o porque el terreno cambió ` +
+    `(el terremoto de 1960 hundió parte de la costa), un punto puede quedar sobre tierra.`;
+  put("p5-map", "Dónde están, sobre la carta de Moraleda (1796)", svg.node(),
+    legend(GROUPS.map(([, label, c]) => ({ label, color: c, cls: "round" }))));
+  box.append(note);
+}
+
 function drawP5() {
   const rows = D.concessions.map((d) => ({ ...d, group: GROUP_NAME[d.T_GRUPOESPECIE] ?? d.T_GRUPOESPECIE,
     comuna: COMUNA_NAME[d.COMUNA] ?? d.COMUNA }));
@@ -765,6 +803,7 @@ function drawP5() {
     ],
   });
   put("p5-comunas", "Por comuna, de norte a sur", node2, legend(GROUPS.map(([, label, c]) => ({ label, color: c }))));
+  drawMap();
 
   const pop = D.comunas.map((d) => ({ ...d, comuna: d.comuna }));
   const node3 = Plot.plot({
