@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}" />
+  <meta name="robots" content="{{ page.robots | default: 'index, follow' }}" />
+  <meta property="og:site_name" content="{{ site.title }}" />
+  <meta property="og:title" content="{{ page.title }}" />
+  <meta property="og:description" content="{{ page.description }}" />
+  <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url }}" />
+  <meta property="og:type" content="article" />
+  <link rel="canonical" href="{{ page.url | prepend: site.baseurl | prepend: site.url }}"/>
+  <link rel="shortcut icon" href="{{ "/assets/images/favicon.png" | prepend: site.baseurl }}" type="image/png"/>
+  <!-- A full-width page that brings its own stylesheet and scripts, for
+       infographics that do not fit the post column. Self-contained: no
+       external stylesheets, fonts or scripts. Chart libraries are served from
+       /assets/js/libs/, never from a CDN. -->
+  <link rel="stylesheet" type="text/css" href="{{ page.stylesheet | prepend: site.baseurl }}" />
+</head>
+<body>
+  {{ content }}
+  {% for script in page.scripts %}<script src="{{ script | prepend: site.baseurl }}"></script>
+  {% endfor %}
+</body>
+</html>
