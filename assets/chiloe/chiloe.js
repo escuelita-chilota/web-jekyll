@@ -523,7 +523,78 @@ function drawCrops() {
 }
 UNIT_VIEWS.push(drawCrops);
 
+// Where the people of the 1829 count lived: each partido as a circle of area
+// proportional to its people, on Moraleda's chart, at its head town. Panel 3
+// is the province as it was counted, so the two mainland partidos (Calbuco,
+// Maullín) are in, with a dashed edge: the province was wider than the
+// archipelago.
+function drawPartidos() {
+  const box = $("p3-map");
+  const P = D.partidos_map?.filter((d) => d.x != null);
+  if (!D.chart_1796 || !P?.length) { box.replaceChildren(); return; }
+  const { svg, W, H } = chartBase("p3-map", "Habitantes por partido en 1829 sobre la carta de Moraleda de 1796");
+  const rad = d3.scaleSqrt().domain([0, d3.max(P, (d) => d.total)]).range([0, W / 15]);
+  const g = svg.append("g");
+  for (const d of d3.sort(P, (d) => -d.total)) {
+    const cx = d.x * W, cy = d.y * H, r = rad(d.total);
+    g.append("circle").attr("cx", cx).attr("cy", cy).attr("r", r)
+      .attr("fill", C.gente).attr("fill-opacity", 0.32).attr("stroke", C.gente).attr("stroke-width", 1.4)
+      .attr("stroke-dasharray", d.on_island ? null : "4 3")
+      .append("title").text(`${d.partido}: ${fmt(d.total)} habitantes` +
+        (d.on_island ? "" : " (partido del continente)"));
+  }
+  // Labels on top of every circle, with a paper-coloured halo so they read
+  // over the chart's own lettering.
+  const t = svg.append("g").attr("font-size", 11.5).attr("fill", C.ink)
+    .attr("stroke", C.surface).attr("stroke-width", 3).attr("paint-order", "stroke");
+  // Each label tries the right of its circle, then the left, then below and
+  // above, and takes the first box that touches no other circle or label.
+  const circles = P.map((d) => ({ cx: d.x * W, cy: d.y * H, r: rad(d.total) }));
+  const placed = [];
+  const hits = (b) => placed.some((p) => b.x0 < p.x1 && b.x1 > p.x0 && b.y0 < p.y1 && b.y1 > p.y0) ||
+    circles.some((c) => {
+      const nx = Math.max(b.x0, Math.min(c.cx, b.x1)), ny = Math.max(b.y0, Math.min(c.cy, b.y1));
+      return Math.hypot(nx - c.cx, ny - c.cy) < c.r - 1;
+    });
+  for (const [i, d] of P.entries()) {
+    const { cx, cy, r } = circles[i];
+    const name = d.partido.replace("Maullin", "Maullín"), num = fmt(d.total);
+    const w = (name.length + num.length + 1) * 6.4, h = 13;
+    const options = [
+      { x: cx + r + 3, y: cy + 4, anchor: "start" },
+      { x: cx - r - 3, y: cy + 4, anchor: "end" },
+      { x: cx, y: cy + r + 13, anchor: "middle" },
+      { x: cx, y: cy - r - 5, anchor: "middle" },
+    ].map((o) => {
+      const x0 = o.anchor === "start" ? o.x : o.anchor === "end" ? o.x - w : o.x - w / 2;
+      return { ...o, box: { x0, x1: x0 + w, y0: o.y - h + 3, y1: o.y + 3 } };
+    });
+    // A label may cover its own circle's edge, not other circles.
+    const own = circles[i];
+    circles.splice(i, 1, { cx: -1e6, cy: -1e6, r: 0 });
+    const best = options.find((o) => !hits(o.box) && o.box.x0 >= 0 && o.box.x1 <= W) ?? options[0];
+    circles.splice(i, 1, own);
+    placed.push(best.box);
+    const text = t.append("text").attr("x", best.x).attr("y", best.y).attr("text-anchor", best.anchor);
+    text.append("tspan").attr("font-weight", 600).text(name);
+    text.append("tspan").text(` ${num}`);
+  }
+  const note = document.createElement("p");
+  note.className = "note";
+  const island = P.filter((d) => d.on_island);
+  note.textContent = `${fmt(d3.sum(P, (d) => d.total))} personas en los ${P.length} partidos de la ` +
+    `provincia según el padrón de 1829; ${fmt(d3.sum(island, (d) => d.total))} en los ${island.length} ` +
+    "del archipiélago. Sobre la carta de Moraleda de 1796; el área de cada círculo es proporcional a la " +
+    "gente. Cada círculo va en el pueblo cabecera: en Maullín y Calbuco, el fuerte que dibujó Moraleda; " +
+    "en Quenao, la punta que lleva su nombre; en los demás, la posición de hoy llevada a la carta.";
+  put("p3-map", "Dónde vivían: los partidos en 1829", svg.node(), legend([
+    { label: "Partido del archipiélago", color: C.gente, cls: "hollow" },
+    { label: "Partido del continente (Calbuco, Maullín)", color: C.gente, cls: "dashed" }]));
+  box.append(note);
+}
+
 function drawP3() {
+  drawPartidos();
   const ex = D.exports_1828;
   const people = d3.sum(D.partidos_1829, (d) => d.total);
   const boards = ex.find((d) => d.item === "tablas de alerce");
@@ -588,7 +659,9 @@ function drawP3() {
       Plot.text(["Mujeres"], { x: reach, y: OPEN_TO, text: (t) => t, dy: -14, fill: C.ink, textAnchor: "end" }),
     ],
   });
-  put("p3-ages", "Población por edad (años) y sexo, febrero de 1829", node);
+  // The ages come only as a province total, so this one figure keeps the
+  // mainland partidos; the title says so.
+  put("p3-ages", "Población por edad (años) y sexo, febrero de 1829 (toda la provincia, con Calbuco y Maullín)", node);
 
   // The register had two boxes per age band and nothing else. What its
   // imbalance between 15 and 50 says is who was away, not who people were.
@@ -618,26 +691,53 @@ function drawP3() {
 
 function drawP4() {
   const P = D.population;
-  // The main line keeps one scope at a time: the province as counted in each
-  // period. The island-only 1829 figure, the stray 1859 one and the wider 1952
-  // count are shown apart, in grey.
-  const aside = (d) => d.scope.startsWith("island") || d.kind === "other" || d.year === 1952;
-  const main = P.filter((d) => !aside(d));
-  const early = main.filter((d) => d.year <= 1920);
-  const late = main.filter((d) => d.year >= 2017);
-  const tip = (d) => `${d.year}: ${fmt(d.population)}\n${d.kind === "census" ? "Censo" : "Estimación"} · ${d.scope}` +
-    (d.note ? `\n${d.note}` : "");
-  const gapFrom = d3.max(early, (d) => d.year), gapTo = d3.min(late, (d) => d.year);
+  // The line is the islands alone, one figure a year, chosen in
+  // scripts/04_sketch_data.py (island_series): the island-only row where there
+  // is one, the province as counted where it was already the archipelago, and
+  // a projection where the only census figure still held mainland ground
+  // (before 1861, and 1960). Everything else is grey: the wider counts, the
+  // stray 1859 figure and the other non-census counts.
+  const main = D.population_series;
+  const asideRows = D.population_aside;
+  const projected = (d) => d.basis === "projected";
+  // The scope strings of population_chiloe.csv are English working notes;
+  // the tooltips say the same in Spanish. The full notes are in the table.
+  const SCOPE_ES = [
+    [/^indigenous population of the archipelago/, "solo población indígena del archipiélago"],
+    [/^indigenous population/, "solo población indígena"],
+    [/^total \(indigenous \+ mestizo\)/, "total (indígenas y mestizos)"],
+    [/^archipelago$/, "archipiélago"],
+    [/^province \(10 partidos, 82 capillas\)/, "provincia (10 partidos, 82 capillas)"],
+    [/^total$/, "total"],
+    [/^province incl\. mainland partidos/, "provincia con los partidos del continente (Calbuco y Maullín)"],
+    [/^island partidos only/, "solo los partidos de las islas"],
+    [/^province after the 1928 reform/, "provincia tras la reforma de 1928, con Llanquihue (Puerto Montt)"],
+    [/^island departments only/, "solo los departamentos de las islas"],
+    [/^island comunas only/, "solo las comunas de las islas"],
+    [/incl\. mainland comuna Yelcho/, "provincia con la comuna continental de Yelcho y las Guaitecas"],
+    [/probably still with the mainland/, "provincia sin detalle por comuna, probablemente aún con Yelcho y las Guaitecas"],
+    [/^province \(Ancud \+ Castro \+ Quinchao departments\)$/, "provincia (departamentos de Ancud, Castro y Quinchao)"],
+    [/^province \(10 comunas\)/, "provincia (las 10 comunas de hoy)"],
+    [/^province$/, "provincia"],
+    [/scope unclear/, "Chiloé (territorio incierto)"],
+  ];
+  const scopeEs = (s) => SCOPE_ES.find(([re]) => re.test(s))?.[1] ?? "";
+  const KIND_ES = { census: "Censo", estimate: "Estimación de historiadores", other: "Otra cifra" };
+  const tip = (d) => projected(d)
+    ? `${d.year}: ${fmt(d.population)} en las islas (proyección)\nprovincia con continente ${fmt(d.province)} × ` +
+      `${pct(d.share)}, la parte de las islas en ${d.share_year}`
+    : `${d.year}: ${fmt(d.population)} habitantes\n${KIND_ES[d.kind] ?? ""}` +
+      (scopeEs(d.scope) ? ` · ${scopeEs(d.scope)}` : "");
   // A line between two points says they are one series. It is drawn solid
   // only from census to census, dashed where either end is a historian's
   // estimate, and not at all where the count switches from the indigenous
   // population alone to everyone.
   const indigenousOnly = (d) => d.scope.startsWith("indigenous");
-  const links = [early, late]
-    .flatMap((s) => d3.pairs(d3.sort(s, (d) => d.year)))
+  const links = d3.pairs(d3.sort(main, (d) => d.year))
     .filter(([a, b]) => indigenousOnly(a) === indigenousOnly(b))
     .map(([a, b]) => ({ x1: a.year, y1: a.population, x2: b.year, y2: b.population,
-      solid: a.kind === "census" && b.kind === "census", indigenous: indigenousOnly(a) }));
+      solid: a.kind === "census" && b.kind === "census" && !projected(a) && !projected(b),
+      indigenous: indigenousOnly(a) }));
   const linkOpts = { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: C.gente, strokeWidth: 2 };
 
   const node = Plot.plot({
@@ -645,32 +745,47 @@ function drawP4() {
     x: { domain: [1550, 2035], tickFormat: yearFmt, label: null },
     y: { domain: [0, 200000], grid: true, tickFormat: fmt, label: "Habitantes" },
     marks: [
-      Plot.rect([{ x1: gapFrom, x2: gapTo }], { x1: "x1", x2: "x2", y1: 0, y2: 200000, fill: C.band,
-        insetLeft: 6, insetRight: 6 }),
-      Plot.text([{ x: (gapFrom + gapTo) / 2 }], { x: "x", y: 100000, fill: C.ink2, rotate: -90,
-        text: () => `Censos ${gapFrom}–${gapTo}: por transcribir` }),
       Plot.link(links.filter((l) => l.solid), linkOpts),
       Plot.link(links.filter((l) => !l.solid), { ...linkOpts, strokeDasharray: "5,4" }),
-      Plot.dot(P.filter(aside), { x: "year", y: "population", r: 4, fill: C.other, stroke: C.surface,
+      Plot.dot(asideRows, { x: "year", y: "population", r: 4, fill: C.other, stroke: C.surface,
         strokeWidth: 2, title: tip, tip: true }),
-      Plot.dot(main, { x: "year", y: "population", r: 5, strokeWidth: 2,
+      Plot.dot(main.filter((d) => !projected(d)), { x: "year", y: "population", r: 5, strokeWidth: 2,
         fill: (d) => (d.kind === "census" ? C.gente : C.surface), stroke: C.gente, title: tip, tip: true }),
+      Plot.dot(main.filter(projected), { x: "year", y: "population", r: 6, symbol: "diamond",
+        strokeWidth: 2, fill: C.surface, stroke: C.gente, title: tip, tip: true }),
       Plot.text(main.filter((d) => d.year === d3.min(main, (e) => e.year)), {
         x: "year", y: "population", dy: -8, dx: -4, textAnchor: "start", lineAnchor: "bottom", fill: C.ink,
         text: (d) => `${fmt(d.population)} (${d.year})` + (indigenousOnly(d) ? "\nsolo población indígena" : "") }),
-      Plot.text(main.filter((d) => [1684, 1784, 1920].includes(d.year)), {
+      Plot.text(main.filter((d) => [1684, 1784, 1920, 1970].includes(d.year)), {
         x: "year", y: "population", dy: -14, fill: C.ink, text: (d) => `${fmt(d.population)} (${d.year})` }),
+      // The one grey point far off the line: say what it is.
+      Plot.text(asideRows.filter((d) => d.year === 1930), {
+        x: "year", y: "population", dx: -8, textAnchor: "end", fill: C.ink2,
+        text: (d) => `${fmt(d.population)} (${d.year}): la provincia\nincluía Puerto Montt` }),
       Plot.text(main.filter((d) => d.year === d3.max(main, (e) => e.year)), {
         x: "year", y: "population", dx: -10, textAnchor: "end", fill: C.ink,
         text: (d) => `${fmt(d.population)} (${d.year})` }),
     ],
   });
-  put("p4-pop", "Habitantes de Chiloé", node, legend([
+  put("p4-pop", "Habitantes de las islas de Chiloé", node, legend([
     { label: "Censo", color: C.gente, cls: "round" },
     { label: "Estimación de historiadores", color: C.gente, cls: "hollow" },
-    { label: "Otro territorio o dudoso", color: C.other, cls: "round" },
+    { label: "Proyección desde la provincia", color: C.gente, cls: "diamond" },
+    { label: "Con territorio continental, u otro dudoso", color: C.other, cls: "round" },
     { label: "De censo a censo", color: C.gente, cls: "line" },
-    { label: "Tramo con una estimación", color: C.gente, cls: "dashed" }]));
+    { label: "Tramo con una estimación o proyección", color: C.gente, cls: "dashed" }]));
+  // Say how the projected points were made, from the data.
+  const proj = main.filter(projected);
+  if (proj.length) {
+    const byShare = d3.groups(proj, (d) => d.share_year);
+    const note = document.createElement("p");
+    note.className = "note";
+    note.textContent = "La línea sigue solo a las islas. Donde la única cifra es la de una provincia que " +
+      "todavía tenía tierra en el continente, la parte de las islas se proyecta con la proporción del " +
+      "conteo más cercano que da ambas: " + byShare.map(([y, ds]) =>
+        `${ds.map((d) => d.year).join(", ")} con el ${pct(ds[0].share)} de ${y}`).join("; ") + ".";
+    $("p4-pop").append(note);
+  }
 
   const E = D.emigration.filter((d) => d.chilotes != null).map((d) => ({
     ...d, label: `${d.year} · ${d.place}` }));
@@ -719,19 +834,26 @@ const NORTH_TO_SOUTH = Object.values(COMUNA_NAME);
 // Every granted concession on Moraleda's 1796 chart. The positions are today's,
 // carried onto the chart's own drawing by scripts/lib/moraleda.py, so a dot
 // sits in the channel as Moraleda drew it. Salmon is drawn last, on top.
+// The 1796 chart as an SVG background, sized to the figure: full width,
+// unless that makes it taller than maxH. Marks go on top in 0-1 coordinates
+// of the crop (x * W, y * H).
+function chartBase(id, label, maxH = 760) {
+  const chart = D.chart_1796;
+  let W = widthOf(id), H = W / chart.aspect;
+  if (H > maxH) { H = maxH; W = H * chart.aspect; }
+  const svg = d3.create("svg").attr("width", W).attr("height", H)
+    .attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", label);
+  svg.append("image").attr("href", new URL(chart.file, SCRIPT_URL).href)
+    .attr("width", W).attr("height", H).attr("preserveAspectRatio", "none").attr("opacity", 0.85);
+  return { svg, W, H };
+}
+
 function drawMap() {
   const box = $("p5-map");
   const chart = D.chart_1796;
   if (!chart || !D.concession_points) { box.replaceChildren(); return; }
-  const maxH = 760;
-  let W = widthOf("p5-map"), H = W / chart.aspect;
-  if (H > maxH) { H = maxH; W = H * chart.aspect; }
+  const { svg, W, H } = chartBase("p5-map", "Concesiones de acuicultura sobre la carta de Moraleda de 1796");
   const r = Math.max(1.8, W / 170);
-  const svg = d3.create("svg").attr("width", W).attr("height", H)
-    .attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
-    .attr("aria-label", "Concesiones de acuicultura sobre la carta de Moraleda de 1796");
-  svg.append("image").attr("href", new URL(chart.file, SCRIPT_URL).href)
-    .attr("width", W).attr("height", H).attr("preserveAspectRatio", "none").attr("opacity", 0.85);
   const drawOrder = ["MOLUSCOS", "ABALONES o EQUINODERMOS", "ALGAS", "SALMONES"];
   const colour = Object.fromEntries(GROUPS.map(([k, , c]) => [k, c]));
   const pts = d3.sort(D.concession_points, (d) => drawOrder.indexOf(d.group));
@@ -957,16 +1079,19 @@ function drawP6() {
   const pigs1854 = P.find((d) => d.kind.startsWith("census enumerator"));
   const facts = [
     `<b>Cerdos escondidos.</b> El censista de 1854 anotó que la gente declaraba menos chanchos de los que tenía ` +
-      `«para evitar cargas impositivas», y sumó un 30 % (${fmt(pigs1854.pigs)}).`,
+      `«para evitar cargas impositivas», y sumó un 30 % (${fmt(pigs1854.pigs)}). Es la evasión de la que ` +
+      `habla James C. Scott: lo que se declara de menos no existe para el fisco.`,
     `<b>Telares fuera de la cuenta.</b> Ponchos, carro, frazadas y bordillos los tejían las mujeres, a ` +
       `${perWoman} ponchos al año cada una. El informe de 1828 que copió Parker King dice que «ninguno se exporta, ` +
       `se hacen solo para su propio uso»: la industria de la provincia no aparece en ninguna serie.`,
     `<b>Papas sin registro.</b> El mismo informe no menciona papas exportadas. King anota que «deben haberse ` +
-      `exportado en cantidades considerables»: salían, pero nadie las contaba.`,
+      `exportado en cantidades considerables»: salían, pero nadie las contaba. Para Scott, los tubérculos ` +
+      `son «cultivos de escape»: quedan bajo tierra y se sacan de a poco, así que cuesta requisarlos o tasarlos.`,
     `<b>Un jamonero ganaba un tercio.</b> Cien jamones al año daban ${income} pesos; un jornalero ganaba ${wage}. ` +
       `La diferencia se cubría con la carne, la manteca y el trueque, que nadie anotaba.`,
     `<b>Nombres a medias.</b> El padrón de ${padron.year} (${fmt(padron.population)} personas) lista a cada jefe de hogar ` +
-      `con nombre y apellido y a su esposa solo con el nombre de pila.`,
+      `con nombre y apellido y a su esposa solo con el nombre de pila. Scott cuenta el apellido fijo entre ` +
+      `los inventos del Estado para encontrar, cobrar y reclutar a cada persona; la mujer apenas entra en la lista.`,
     `<b>Hoy.</b> El trabajo doméstico y de cuidados no remunerado vale ${es.format(".1f")(u2023.share_expanded_gdp)} % ` +
       `del PIB ampliado de Chile (${u2023.reference_year}), el sector más grande. En ${u2015.reference_year} era ` +
       `${es.format(".1f")(u2015.share_expanded_gdp)} %, contra ` +

@@ -2180,34 +2180,134 @@ window.DATA = {
    "note": null
   },
   {
-   "year": 1907,
-   "population": 87000,
-   "scope": "province",
+   "year": 1895,
+   "population": 77750,
+   "scope": "province (Ancud + Castro + Quinchao departments)",
    "kind": "census",
-   "cited_source": null,
-   "via": "mc-emigracion-castro",
-   "locator": "text line 1646",
-   "note": "round figure; 82,000 rural. The PDF is Urbina 2002, La vida en Chiloé en los tiempos del fogón"
+   "cited_source": "Censo 1895",
+   "via": "censo-1895-t4",
+   "locator": "PDF p. 334, table Población",
+   "note": "Ancud 25,040; Castro 37,495; Quinchao 15,215. 36,414 men, 41,336 women. The text on p. 332 gives the same as 73,420 + 4,330; censo-1920 cuadro 1 repeats it"
+  },
+  {
+   "year": 1907,
+   "population": 88619,
+   "scope": "province (Ancud + Castro + Quinchao departments)",
+   "kind": "census",
+   "cited_source": "Censo 1907",
+   "via": "censo-1907",
+   "locator": "PDF p. 1194, Resumen table 1",
+   "note": "Ancud 26,639; Castro 45,005; Quinchao 16,975. 40,367 men, 48,252 women. Urbina 2002 rounds it to 87,000 (mc-emigracion-castro, text line 1646)"
   },
   {
    "year": 1920,
    "population": 110348,
    "scope": "province (Ancud + Castro + Quinchao departments)",
    "kind": "census",
-   "cited_source": null,
-   "via": "mc-emigracion-castro",
-   "locator": "text line 1649",
-   "note": "Ancud 28,183; Castro 63,633; Quinchao 18,532"
+   "cited_source": "Censo 1920",
+   "via": "censo-1920",
+   "locator": "PDF p. 34, cuadro 1",
+   "note": "Ancud 28,183; Castro 63,633; Quinchao 18,532. Same in Urbina 2002 (mc-emigracion-castro, text line 1649). Castro grew 3.18 % a year 1907-1920 against 0.44 % in Ancud"
+  },
+  {
+   "year": 1930,
+   "population": 183499,
+   "scope": "province after the 1928 reform (Llanquihue + Ancud + Castro departments)",
+   "kind": "census",
+   "cited_source": "Censo 1930",
+   "via": "censo-1930",
+   "locator": "PDF p. 45 (departments), p. 40 (provinces)",
+   "note": "includes Puerto Montt: Llanquihue 92,528, Ancud 27,784, Castro 63,187. Not comparable with 1920 or 1940"
+  },
+  {
+   "year": 1930,
+   "population": 90971,
+   "scope": "island departments only (Ancud + Castro; Quinchao is inside Castro)",
+   "kind": "census",
+   "cited_source": "Censo 1930",
+   "via": "censo-1930",
+   "locator": "PDF p. 45",
+   "note": "sum of the printed department totals 27,784 + 63,187. Comunas: Ancud 12,244, Dalcahue 15,540, Castro 20,661, Chonchi 14,546, Queilén 6,495, Quellón 6,387, Quinchao 15,098"
+  },
+  {
+   "year": 1940,
+   "population": 101706,
+   "scope": "province (Ancud + Castro + Quinchao departments), incl. mainland comuna Yelcho and the Guaitecas",
+   "kind": "census",
+   "cited_source": "Censo 1940",
+   "via": "censo-1940-cepal",
+   "locator": "PDF pp. 125-126 (printed 113-114)",
+   "note": "Ancud 27,278; Castro 51,867; Quinchao 22,561. 12,675 urban"
+  },
+  {
+   "year": 1940,
+   "population": 99213,
+   "scope": "island comunas only (province without comuna Yelcho, 1,738, and distrito Melinka, 755)",
+   "kind": "census",
+   "cited_source": "Censo 1940",
+   "via": "censo-1940-cepal",
+   "locator": "PDF pp. 125-126 (printed 113-114)",
+   "note": "computed: 101,706 - 1,738 - 755. Comuna Achao also lists a distrito 'Yelcho o Futaleufú' (625), left in"
   },
   {
    "year": 1952,
    "population": 100687,
-   "scope": "Isla Grande, adjacent islands, Chiloé continental and Guaitecas",
+   "scope": "province (Ancud + Castro + Quinchao departments), incl. mainland comuna Yelcho and the Guaitecas",
    "kind": "census",
    "cited_source": "Censo 1952",
-   "via": "urbina-emigraciones",
-   "locator": "text line 632",
-   "note": "scope wider than today's province"
+   "via": "censo-1952-t1",
+   "locator": "PDF p. 113 (printed 126), cuadro 4",
+   "note": "Ancud 30,789; Castro 47,832; Quinchao 22,066. Same figure in Urbina (urbina-emigraciones, text line 632) and in censo-1960 cuadro 1"
+  },
+  {
+   "year": 1952,
+   "population": 97400,
+   "scope": "island comunas only (province without comuna Yelcho, 3,287; the Guaitecas are still inside Quellón)",
+   "kind": "census",
+   "cited_source": "Censo 1952",
+   "via": "censo-1952-t1",
+   "locator": "PDF p. 113 (printed 126), cuadro 4",
+   "note": "computed: 100,687 - 3,287"
+  },
+  {
+   "year": 1960,
+   "population": 99211,
+   "scope": "province (Ancud + Castro + Quinchao departments), no comuna breakdown; probably still with the mainland and the Guaitecas",
+   "kind": "census",
+   "cited_source": "Censo 1960",
+   "via": "censo-1960",
+   "locator": "PDF p. 7 (printed 1), cuadro 1",
+   "note": "44,125 men, 55,086 women (125 women per 100 men); 21,956 urban"
+  },
+  {
+   "year": 1970,
+   "population": 100078,
+   "scope": "province (10 comunas)",
+   "kind": "census",
+   "cited_source": "Censo 1970",
+   "via": "censo-1970-1982-t3",
+   "locator": "PDF p. 216 (printed 203), tabla 1",
+   "note": "1970 counted on the comunas of 1982 (INE comparative table). 46,044 men, 54,034 women. By comuna: population_comunas_1970_1992.csv"
+  },
+  {
+   "year": 1982,
+   "population": 112714,
+   "scope": "province (10 comunas)",
+   "kind": "census",
+   "cited_source": "Censo 1982",
+   "via": "censo-1970-1982-t3",
+   "locator": "PDF p. 216 (printed 203), tabla 1",
+   "note": "53,759 men, 58,955 women. By comuna: population_comunas_1970_1992.csv"
+  },
+  {
+   "year": 1992,
+   "population": 130389,
+   "scope": "province (10 comunas)",
+   "kind": "census",
+   "cited_source": "Censo 1992",
+   "via": "censo-1992",
+   "locator": "PDF p. 31",
+   "note": "63,977 men, 66,412 women; 61,708 urban. By comuna: population_comunas_1970_1992.csv"
   },
   {
    "year": 2017,
@@ -2228,6 +2328,407 @@ window.DATA = {
    "via": "censo2024-d1-sexo-edad",
    "locator": "sheet 2",
    "note": null
+  }
+ ],
+ "population_series": [
+  {
+   "year": 1567,
+   "population": 50000,
+   "scope": "indigenous population of the archipelago",
+   "kind": "estimate",
+   "cited_source": null,
+   "via": "urbina-emigraciones",
+   "locator": "text line 164",
+   "note": "about 13,000 of them tributaries",
+   "basis": "as counted"
+  },
+  {
+   "year": 1684,
+   "population": 5500,
+   "scope": "indigenous population",
+   "kind": "estimate",
+   "cited_source": null,
+   "via": "urbina-emigraciones",
+   "locator": "text line 190",
+   "note": "derived from 1,500 tributaries; the nadir",
+   "basis": "as counted"
+  },
+  {
+   "year": 1700,
+   "population": 10000,
+   "scope": "total (indigenous + mestizo)",
+   "kind": "estimate",
+   "cited_source": null,
+   "via": "urbina-emigraciones",
+   "locator": "text line 209",
+   "note": "'a fines de siglo' XVII, round figure",
+   "basis": "as counted"
+  },
+  {
+   "year": 1784,
+   "population": 26693,
+   "scope": "archipelago",
+   "kind": "census",
+   "cited_source": "Censo de Chiloé 1784",
+   "via": "mc-poblacion-colonial",
+   "locator": "timeline",
+   "note": "Memoria Chilena warns 18th c. counts are underestimates",
+   "basis": "as counted"
+  },
+  {
+   "year": 1789,
+   "population": 26689,
+   "scope": "province (10 partidos, 82 capillas)",
+   "kind": "census",
+   "cited_source": "Padrón general de Hurtado, ANS Fondo Antiguo vol. 26",
+   "via": "mansilla-hurtado",
+   "locator": "p. 172",
+   "note": "15,072 españoles and 11,617 indios; within 4 of the 1784 figure, possibly the same count (copies carry a wrong date). Wives listed by first name only",
+   "basis": "as counted"
+  },
+  {
+   "year": 1800,
+   "population": 26000,
+   "scope": "total",
+   "kind": "estimate",
+   "cited_source": null,
+   "via": "urbina-emigraciones",
+   "locator": "text line 424",
+   "note": "11,000 indigenous + 15,000 Spanish-mestizo, end of 18th c.",
+   "basis": "as counted"
+  },
+  {
+   "year": 1829,
+   "population": 35911,
+   "scope": "island partidos only",
+   "kind": "census",
+   "cited_source": "ANH Fondo Antiguo vol. 24 pieza 39a",
+   "via": "leon-1828",
+   "locator": "p. 306",
+   "note": "sum of printed totals without Calbuco and Maullín",
+   "basis": "islands"
+  },
+  {
+   "year": 1835,
+   "population": 36495,
+   "scope": "province",
+   "kind": "census",
+   "cited_source": "INE XII Censo 1952; Mamalakis; Vásquez de Acuña 1991",
+   "via": "catepillan-2017",
+   "locator": "footnote 62 (pdf p. 282)",
+   "note": null,
+   "basis": "projected",
+   "province": 43832,
+   "share": 0.8326,
+   "share_year": 1829
+  },
+  {
+   "year": 1843,
+   "population": 40724,
+   "scope": "province",
+   "kind": "census",
+   "cited_source": "INE XII Censo 1952; Mamalakis; Vásquez de Acuña 1991",
+   "via": "catepillan-2017",
+   "locator": "footnote 62 (pdf p. 282)",
+   "note": null,
+   "basis": "projected",
+   "province": 48912,
+   "share": 0.8326,
+   "share_year": 1829
+  },
+  {
+   "year": 1854,
+   "population": 41951,
+   "scope": "province",
+   "kind": "census",
+   "cited_source": "INE XII Censo 1952; Mamalakis; Vásquez de Acuña 1991",
+   "via": "catepillan-2017",
+   "locator": "footnote 62 (pdf p. 282)",
+   "note": null,
+   "basis": "projected",
+   "province": 50385,
+   "share": 0.8326,
+   "share_year": 1829
+  },
+  {
+   "year": 1865,
+   "population": 59022,
+   "scope": "province",
+   "kind": "census",
+   "cited_source": "INE XII Censo 1952; Mamalakis; Vásquez de Acuña 1991",
+   "via": "catepillan-2017",
+   "locator": "footnote 62 (pdf p. 282)",
+   "note": "Urbina 2002: Castro 26,614 + Ancud 21,008 + Quinchao 11,400 = 59,022",
+   "basis": "as counted"
+  },
+  {
+   "year": 1875,
+   "population": 64536,
+   "scope": "province",
+   "kind": "census",
+   "cited_source": "INE XII Censo 1952; Mamalakis; Vásquez de Acuña 1991",
+   "via": "catepillan-2017",
+   "locator": "footnote 62 (pdf p. 282)",
+   "note": null,
+   "basis": "as counted"
+  },
+  {
+   "year": 1885,
+   "population": 73420,
+   "scope": "province",
+   "kind": "census",
+   "cited_source": "INE XII Censo 1952; Mamalakis; Vásquez de Acuña 1991",
+   "via": "catepillan-2017",
+   "locator": "footnote 62 (pdf p. 282)",
+   "note": null,
+   "basis": "as counted"
+  },
+  {
+   "year": 1895,
+   "population": 77750,
+   "scope": "province (Ancud + Castro + Quinchao departments)",
+   "kind": "census",
+   "cited_source": "Censo 1895",
+   "via": "censo-1895-t4",
+   "locator": "PDF p. 334, table Población",
+   "note": "Ancud 25,040; Castro 37,495; Quinchao 15,215. 36,414 men, 41,336 women. The text on p. 332 gives the same as 73,420 + 4,330; censo-1920 cuadro 1 repeats it",
+   "basis": "as counted"
+  },
+  {
+   "year": 1907,
+   "population": 88619,
+   "scope": "province (Ancud + Castro + Quinchao departments)",
+   "kind": "census",
+   "cited_source": "Censo 1907",
+   "via": "censo-1907",
+   "locator": "PDF p. 1194, Resumen table 1",
+   "note": "Ancud 26,639; Castro 45,005; Quinchao 16,975. 40,367 men, 48,252 women. Urbina 2002 rounds it to 87,000 (mc-emigracion-castro, text line 1646)",
+   "basis": "as counted"
+  },
+  {
+   "year": 1920,
+   "population": 110348,
+   "scope": "province (Ancud + Castro + Quinchao departments)",
+   "kind": "census",
+   "cited_source": "Censo 1920",
+   "via": "censo-1920",
+   "locator": "PDF p. 34, cuadro 1",
+   "note": "Ancud 28,183; Castro 63,633; Quinchao 18,532. Same in Urbina 2002 (mc-emigracion-castro, text line 1649). Castro grew 3.18 % a year 1907-1920 against 0.44 % in Ancud",
+   "basis": "as counted"
+  },
+  {
+   "year": 1930,
+   "population": 90971,
+   "scope": "island departments only (Ancud + Castro; Quinchao is inside Castro)",
+   "kind": "census",
+   "cited_source": "Censo 1930",
+   "via": "censo-1930",
+   "locator": "PDF p. 45",
+   "note": "sum of the printed department totals 27,784 + 63,187. Comunas: Ancud 12,244, Dalcahue 15,540, Castro 20,661, Chonchi 14,546, Queilén 6,495, Quellón 6,387, Quinchao 15,098",
+   "basis": "islands"
+  },
+  {
+   "year": 1940,
+   "population": 99213,
+   "scope": "island comunas only (province without comuna Yelcho, 1,738, and distrito Melinka, 755)",
+   "kind": "census",
+   "cited_source": "Censo 1940",
+   "via": "censo-1940-cepal",
+   "locator": "PDF pp. 125-126 (printed 113-114)",
+   "note": "computed: 101,706 - 1,738 - 755. Comuna Achao also lists a distrito 'Yelcho o Futaleufú' (625), left in",
+   "basis": "islands"
+  },
+  {
+   "year": 1952,
+   "population": 97400,
+   "scope": "island comunas only (province without comuna Yelcho, 3,287; the Guaitecas are still inside Quellón)",
+   "kind": "census",
+   "cited_source": "Censo 1952",
+   "via": "censo-1952-t1",
+   "locator": "PDF p. 113 (printed 126), cuadro 4",
+   "note": "computed: 100,687 - 3,287",
+   "basis": "islands"
+  },
+  {
+   "year": 1960,
+   "population": 95972,
+   "scope": "province (Ancud + Castro + Quinchao departments), no comuna breakdown; probably still with the mainland and the Guaitecas",
+   "kind": "census",
+   "cited_source": "Censo 1960",
+   "via": "censo-1960",
+   "locator": "PDF p. 7 (printed 1), cuadro 1",
+   "note": "44,125 men, 55,086 women (125 women per 100 men); 21,956 urban",
+   "basis": "projected",
+   "province": 99211,
+   "share": 0.9674,
+   "share_year": 1952
+  },
+  {
+   "year": 1970,
+   "population": 100078,
+   "scope": "province (10 comunas)",
+   "kind": "census",
+   "cited_source": "Censo 1970",
+   "via": "censo-1970-1982-t3",
+   "locator": "PDF p. 216 (printed 203), tabla 1",
+   "note": "1970 counted on the comunas of 1982 (INE comparative table). 46,044 men, 54,034 women. By comuna: population_comunas_1970_1992.csv",
+   "basis": "as counted"
+  },
+  {
+   "year": 1982,
+   "population": 112714,
+   "scope": "province (10 comunas)",
+   "kind": "census",
+   "cited_source": "Censo 1982",
+   "via": "censo-1970-1982-t3",
+   "locator": "PDF p. 216 (printed 203), tabla 1",
+   "note": "53,759 men, 58,955 women. By comuna: population_comunas_1970_1992.csv",
+   "basis": "as counted"
+  },
+  {
+   "year": 1992,
+   "population": 130389,
+   "scope": "province (10 comunas)",
+   "kind": "census",
+   "cited_source": "Censo 1992",
+   "via": "censo-1992",
+   "locator": "PDF p. 31",
+   "note": "63,977 men, 66,412 women; 61,708 urban. By comuna: population_comunas_1970_1992.csv",
+   "basis": "as counted"
+  },
+  {
+   "year": 2017,
+   "population": 168185,
+   "scope": "province (10 comunas)",
+   "kind": "census",
+   "cited_source": "Censo 2017 (de hecho)",
+   "via": "censo2017-residentes",
+   "locator": "sheet 2",
+   "note": "165,346 habitual residents",
+   "basis": "as counted"
+  },
+  {
+   "year": 2024,
+   "population": 176865,
+   "scope": "province (10 comunas)",
+   "kind": "census",
+   "cited_source": "Censo 2024 (de derecho)",
+   "via": "censo2024-d1-sexo-edad",
+   "locator": "sheet 2",
+   "note": null,
+   "basis": "as counted"
+  }
+ ],
+ "population_aside": [
+  {
+   "year": 1783,
+   "population": 23447,
+   "scope": "province",
+   "kind": "other",
+   "cited_source": "González de Agüeros 1791",
+   "via": "king-1839-narrative-v1",
+   "locator": "note 149",
+   "note": "one year before the 1784 census (26,693)"
+  },
+  {
+   "year": 1829,
+   "population": 43131,
+   "scope": "province incl. mainland partidos (Calbuco Maullín)",
+   "kind": "census",
+   "cited_source": "ANH Fondo Antiguo vol. 24 pieza 39a",
+   "via": "leon-1828",
+   "locator": "p. 306",
+   "note": "printed partido totals do not all add up; see leon_1829_population_by_partido.csv"
+  },
+  {
+   "year": 1832,
+   "population": 43830,
+   "scope": "province",
+   "kind": "other",
+   "cited_source": null,
+   "via": "king-1839-narrative-v1",
+   "locator": "note 149",
+   "note": "between the 1829 count (43,131) and 1835 (43,832)"
+  },
+  {
+   "year": 1835,
+   "population": 43832,
+   "scope": "province",
+   "kind": "census",
+   "cited_source": "INE XII Censo 1952; Mamalakis; Vásquez de Acuña 1991",
+   "via": "catepillan-2017",
+   "locator": "footnote 62 (pdf p. 282)",
+   "note": null
+  },
+  {
+   "year": 1843,
+   "population": 48912,
+   "scope": "province",
+   "kind": "census",
+   "cited_source": "INE XII Censo 1952; Mamalakis; Vásquez de Acuña 1991",
+   "via": "catepillan-2017",
+   "locator": "footnote 62 (pdf p. 282)",
+   "note": null
+  },
+  {
+   "year": 1854,
+   "population": 50385,
+   "scope": "province",
+   "kind": "census",
+   "cited_source": "INE XII Censo 1952; Mamalakis; Vásquez de Acuña 1991",
+   "via": "catepillan-2017",
+   "locator": "footnote 62 (pdf p. 282)",
+   "note": null
+  },
+  {
+   "year": 1859,
+   "population": 39886,
+   "scope": "Chiloé (scope unclear)",
+   "kind": "other",
+   "cited_source": "Muñoz Rau (memoria UCV)",
+   "via": "urbina-emigraciones",
+   "locator": "footnote 25",
+   "note": "conflicts with 1854 and 1865; 4,263 landowners, one per nine people"
+  },
+  {
+   "year": 1930,
+   "population": 183499,
+   "scope": "province after the 1928 reform (Llanquihue + Ancud + Castro departments)",
+   "kind": "census",
+   "cited_source": "Censo 1930",
+   "via": "censo-1930",
+   "locator": "PDF p. 45 (departments), p. 40 (provinces)",
+   "note": "includes Puerto Montt: Llanquihue 92,528, Ancud 27,784, Castro 63,187. Not comparable with 1920 or 1940"
+  },
+  {
+   "year": 1940,
+   "population": 101706,
+   "scope": "province (Ancud + Castro + Quinchao departments), incl. mainland comuna Yelcho and the Guaitecas",
+   "kind": "census",
+   "cited_source": "Censo 1940",
+   "via": "censo-1940-cepal",
+   "locator": "PDF pp. 125-126 (printed 113-114)",
+   "note": "Ancud 27,278; Castro 51,867; Quinchao 22,561. 12,675 urban"
+  },
+  {
+   "year": 1952,
+   "population": 100687,
+   "scope": "province (Ancud + Castro + Quinchao departments), incl. mainland comuna Yelcho and the Guaitecas",
+   "kind": "census",
+   "cited_source": "Censo 1952",
+   "via": "censo-1952-t1",
+   "locator": "PDF p. 113 (printed 126), cuadro 4",
+   "note": "Ancud 30,789; Castro 47,832; Quinchao 22,066. Same figure in Urbina (urbina-emigraciones, text line 632) and in censo-1960 cuadro 1"
+  },
+  {
+   "year": 1960,
+   "population": 99211,
+   "scope": "province (Ancud + Castro + Quinchao departments), no comuna breakdown; probably still with the mainland and the Guaitecas",
+   "kind": "census",
+   "cited_source": "Censo 1960",
+   "via": "censo-1960",
+   "locator": "PDF p. 7 (printed 1), cuadro 1",
+   "note": "44,125 men, 55,086 women (125 women per 100 men); 21,956 urban"
   }
  ],
  "emigration": [
@@ -5208,7471 +5709,7553 @@ window.DATA = {
    "tonnes_2024": 755401
   }
  ],
+ "partidos_map": [
+  {
+   "partido": "San Carlos",
+   "total": 3717,
+   "on_island": true,
+   "x": 0.2829,
+   "y": 0.1564,
+   "placed": "transformed"
+  },
+  {
+   "partido": "Chacao",
+   "total": 1861,
+   "on_island": true,
+   "x": 0.5347,
+   "y": 0.1403,
+   "placed": "transformed"
+  },
+  {
+   "partido": "Maullin",
+   "total": 1437,
+   "on_island": false,
+   "x": 0.4143,
+   "y": 0.0236,
+   "placed": "read"
+  },
+  {
+   "partido": "Calbuco",
+   "total": 5783,
+   "on_island": false,
+   "x": 0.94,
+   "y": 0.089,
+   "placed": "read"
+  },
+  {
+   "partido": "Dalcahue",
+   "total": 3277,
+   "on_island": true,
+   "x": 0.4735,
+   "y": 0.4597,
+   "placed": "transformed"
+  },
+  {
+   "partido": "Quenao",
+   "total": 2951,
+   "on_island": true,
+   "x": 0.588,
+   "y": 0.2816,
+   "placed": "read"
+  },
+  {
+   "partido": "Quinchao",
+   "total": 6478,
+   "on_island": true,
+   "x": 0.603,
+   "y": 0.5055,
+   "placed": "transformed"
+  },
+  {
+   "partido": "Castro",
+   "total": 8442,
+   "on_island": true,
+   "x": 0.392,
+   "y": 0.5084,
+   "placed": "transformed"
+  },
+  {
+   "partido": "Chonchi",
+   "total": 4437,
+   "on_island": true,
+   "x": 0.4,
+   "y": 0.5666,
+   "placed": "transformed"
+  },
+  {
+   "partido": "Lemuy",
+   "total": 4748,
+   "on_island": true,
+   "x": 0.4857,
+   "y": 0.569,
+   "placed": "transformed"
+  }
+ ],
  "chart_1796": {
   "file": "moraleda-1796-chiloe.jpg",
-  "aspect": 0.5217391304347826,
+  "aspect": 0.5016722408026756,
   "control_points": 25,
   "outside": 0
  },
  "concession_points": [
   {
-   "x": 0.5506,
-   "y": 0.1671,
+   "x": 0.4986,
+   "y": 0.2052,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1989.0
   },
   {
-   "x": 0.4352,
-   "y": 0.8186,
+   "x": 0.4175,
+   "y": 0.8128,
    "group": "ALGAS",
    "comuna": "QUELLON",
    "year": 1991.0
   },
   {
-   "x": 0.4206,
-   "y": 0.6732,
+   "x": 0.4033,
+   "y": 0.6787,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 1989.0
   },
   {
-   "x": 0.4261,
-   "y": 0.6749,
+   "x": 0.4086,
+   "y": 0.6802,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2000.0
   },
   {
-   "x": 0.4288,
-   "y": 0.6758,
+   "x": 0.4112,
+   "y": 0.6811,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1988.0
   },
   {
-   "x": 0.6175,
-   "y": 0.2575,
+   "x": 0.5887,
+   "y": 0.2941,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1987.0
   },
   {
-   "x": 0.5466,
-   "y": 0.1695,
+   "x": 0.4952,
+   "y": 0.208,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2010.0
   },
   {
-   "x": 0.5487,
-   "y": 0.1767,
+   "x": 0.4996,
+   "y": 0.2155,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1987.0
   },
   {
-   "x": 0.3898,
-   "y": 0.5106,
+   "x": 0.3742,
+   "y": 0.5283,
    "group": "SALMONES",
    "comuna": "CHONCHI",
    "year": 1989.0
   },
   {
-   "x": 0.5205,
-   "y": 0.5049,
+   "x": 0.4999,
+   "y": 0.5224,
    "group": "ALGAS",
    "comuna": "CASTRO",
    "year": 1996.0
   },
   {
-   "x": 0.5211,
-   "y": 0.4364,
+   "x": 0.4994,
+   "y": 0.4608,
    "group": "SALMONES",
    "comuna": "CURACO DE VELEZ",
    "year": 1995.0
   },
   {
-   "x": 0.4075,
-   "y": 0.5166,
+   "x": 0.3914,
+   "y": 0.5335,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
    "year": 1990.0
   },
   {
-   "x": 0.4098,
-   "y": 0.5168,
+   "x": 0.3936,
+   "y": 0.5336,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
    "year": 1990.0
   },
   {
-   "x": 0.4815,
-   "y": 0.5254,
+   "x": 0.4626,
+   "y": 0.5413,
    "group": "SALMONES",
    "comuna": "CASTRO",
    "year": 1995.0
   },
   {
-   "x": 0.6037,
-   "y": 0.4653,
+   "x": 0.5795,
+   "y": 0.4864,
    "group": "SALMONES",
    "comuna": "CURACO DE VELEZ",
    "year": 1993.0
   },
   {
-   "x": 0.4741,
-   "y": 0.5717,
+   "x": 0.4551,
+   "y": 0.5845,
    "group": "SALMONES",
    "comuna": "CHONCHI",
    "year": 1989.0
   },
   {
-   "x": 0.62,
-   "y": 0.2579,
+   "x": 0.5913,
+   "y": 0.2944,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1993.0
   },
   {
-   "x": 0.5628,
-   "y": 0.1617,
+   "x": 0.5094,
+   "y": 0.1986,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 1997.0
   },
   {
-   "x": 0.6753,
-   "y": 0.5183,
+   "x": 0.6484,
+   "y": 0.5353,
    "group": "ALGAS",
    "comuna": "QUINCHAO",
    "year": 2005.0
   },
   {
-   "x": 0.2138,
-   "y": 0.0534,
+   "x": 0.1637,
+   "y": 0.1422,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2015.0
   },
   {
-   "x": 0.6141,
-   "y": 0.4985,
+   "x": 0.5896,
+   "y": 0.5169,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2011.0
   },
   {
-   "x": 0.5899,
-   "y": 0.1361,
+   "x": 0.5294,
+   "y": 0.1693,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1990.0
   },
   {
-   "x": 0.5769,
-   "y": 0.4473,
+   "x": 0.5534,
+   "y": 0.4701,
    "group": "ALGAS",
    "comuna": "CURACO DE VELEZ",
    "year": 1998.0
   },
   {
-   "x": 0.6081,
-   "y": 0.503,
+   "x": 0.5838,
+   "y": 0.5211,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 1995.0
   },
   {
-   "x": 0.6436,
-   "y": 0.4031,
+   "x": 0.618,
+   "y": 0.4293,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 1997.0
   },
   {
-   "x": 0.379,
-   "y": 0.1001,
+   "x": 0.3243,
+   "y": 0.1669,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2023.0
   },
   {
-   "x": 0.3766,
-   "y": 0.1022,
+   "x": 0.3225,
+   "y": 0.1693,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2013.0
   },
   {
-   "x": 0.2052,
-   "y": 0.048,
+   "x": 0.1547,
+   "y": 0.1375,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2012.0
   },
   {
-   "x": 0.6031,
-   "y": 0.1344,
+   "x": 0.5433,
+   "y": 0.1673,
    "group": "SALMONES",
    "comuna": "ANCUD",
    "year": 1992.0
   },
   {
-   "x": 0.369,
-   "y": 0.0935,
+   "x": 0.3145,
+   "y": 0.1627,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2016.0
   },
   {
-   "x": 0.4008,
-   "y": 0.1018,
+   "x": 0.3435,
+   "y": 0.164,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2022.0
   },
   {
-   "x": 0.2825,
-   "y": 0.0637,
+   "x": 0.2306,
+   "y": 0.1463,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2020.0
   },
   {
-   "x": 0.3744,
-   "y": 0.1009,
+   "x": 0.3204,
+   "y": 0.1686,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2015.0
   },
   {
-   "x": 0.613,
-   "y": 0.1239,
+   "x": 0.551,
+   "y": 0.156,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 1998.0
   },
   {
-   "x": 0.3799,
-   "y": 0.1033,
+   "x": 0.3256,
+   "y": 0.1697,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2021.0
   },
   {
-   "x": 0.3744,
-   "y": 0.0954,
+   "x": 0.3195,
+   "y": 0.1634,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2014.0
   },
   {
-   "x": 0.3975,
-   "y": 0.1106,
+   "x": 0.3423,
+   "y": 0.1731,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2015.0
   },
   {
-   "x": 0.6059,
-   "y": 0.149,
+   "x": 0.5511,
+   "y": 0.1832,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2012.0
   },
   {
-   "x": 0.292,
-   "y": 0.0254,
+   "x": 0.2317,
+   "y": 0.1056,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2021.0
   },
   {
-   "x": 0.2921,
-   "y": 0.0274,
+   "x": 0.2323,
+   "y": 0.1077,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2021.0
   },
   {
-   "x": 0.293,
-   "y": 0.0264,
+   "x": 0.2329,
+   "y": 0.1065,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2021.0
   },
   {
-   "x": 0.2122,
-   "y": 0.0642,
+   "x": 0.164,
+   "y": 0.1526,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2002.0
   },
   {
-   "x": 0.3933,
-   "y": 0.1052,
+   "x": 0.3376,
+   "y": 0.1688,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2014.0
   },
   {
-   "x": 0.2154,
-   "y": 0.0545,
+   "x": 0.1655,
+   "y": 0.1431,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2011.0
   },
   {
-   "x": 0.5138,
-   "y": 0.1012,
+   "x": 0.4412,
+   "y": 0.1379,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1990.0
   },
   {
-   "x": 0.3907,
-   "y": 0.1028,
+   "x": 0.335,
+   "y": 0.1671,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2020.0
   },
   {
-   "x": 0.2756,
-   "y": 0.0523,
+   "x": 0.2221,
+   "y": 0.1356,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2015.0
   },
   {
-   "x": 0.3935,
-   "y": 0.1023,
+   "x": 0.3373,
+   "y": 0.166,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2014.0
   },
   {
-   "x": 0.6,
-   "y": 0.1455,
+   "x": 0.5435,
+   "y": 0.1794,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2002.0
   },
   {
-   "x": 0.5984,
-   "y": 0.145,
+   "x": 0.5416,
+   "y": 0.1789,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 1998.0
   },
   {
-   "x": 0.5954,
-   "y": 0.1437,
+   "x": 0.5379,
+   "y": 0.1775,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 1995.0
   },
   {
-   "x": 0.6173,
-   "y": 0.1371,
+   "x": 0.5599,
+   "y": 0.1703,
    "group": "SALMONES",
    "comuna": "ANCUD",
    "year": 1999.0
   },
   {
-   "x": 0.6166,
-   "y": 0.1454,
+   "x": 0.5618,
+   "y": 0.1793,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2003.0
   },
   {
-   "x": 0.6105,
-   "y": 0.1481,
+   "x": 0.5558,
+   "y": 0.1822,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2002.0
   },
   {
-   "x": 0.6097,
-   "y": 0.1374,
+   "x": 0.5516,
+   "y": 0.1706,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2002.0
   },
   {
-   "x": 0.624,
-   "y": 0.1198,
+   "x": 0.5623,
+   "y": 0.1519,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1997.0
   },
   {
-   "x": 0.6002,
-   "y": 0.1447,
+   "x": 0.5435,
+   "y": 0.1785,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "ANCUD",
    "year": 1994.0
   },
   {
-   "x": 0.6174,
-   "y": 0.1492,
+   "x": 0.5638,
+   "y": 0.1834,
    "group": "SALMONES",
    "comuna": "ANCUD",
    "year": 1995.0
   },
   {
-   "x": 0.5866,
-   "y": 0.1443,
+   "x": 0.5285,
+   "y": 0.1784,
    "group": "SALMONES",
    "comuna": "ANCUD",
    "year": 1981.0
   },
   {
-   "x": 0.6145,
-   "y": 0.1223,
+   "x": 0.5522,
+   "y": 0.1543,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1998.0
   },
   {
-   "x": 0.5886,
-   "y": 0.1347,
+   "x": 0.5275,
+   "y": 0.1678,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1989.0
   },
   {
-   "x": 0.6039,
-   "y": 0.1363,
+   "x": 0.5448,
+   "y": 0.1694,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2001.0
   },
   {
-   "x": 0.6131,
-   "y": 0.125,
+   "x": 0.5514,
+   "y": 0.1571,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2002.0
   },
   {
-   "x": 0.6159,
-   "y": 0.1236,
+   "x": 0.5542,
+   "y": 0.1557,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2002.0
   },
   {
-   "x": 0.3701,
-   "y": 0.0979,
+   "x": 0.3162,
+   "y": 0.1665,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2008.0
   },
   {
-   "x": 0.3971,
-   "y": 0.1053,
+   "x": 0.341,
+   "y": 0.1682,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1996.0
   },
   {
-   "x": 0.375,
-   "y": 0.0984,
+   "x": 0.3206,
+   "y": 0.1661,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1998.0
   },
   {
-   "x": 0.39,
-   "y": 0.1038,
+   "x": 0.3346,
+   "y": 0.1682,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1987.0
   },
   {
-   "x": 0.391,
-   "y": 0.1217,
+   "x": 0.3385,
+   "y": 0.1846,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2008.0
   },
   {
-   "x": 0.2467,
-   "y": 0.0601,
+   "x": 0.1962,
+   "y": 0.1461,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2001.0
   },
   {
-   "x": 0.2715,
-   "y": 0.0733,
+   "x": 0.2219,
+   "y": 0.1566,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2001.0
   },
   {
-   "x": 0.2115,
-   "y": 0.0609,
+   "x": 0.1628,
+   "y": 0.1495,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2005.0
   },
   {
-   "x": 0.2872,
-   "y": 0.0293,
+   "x": 0.2282,
+   "y": 0.1104,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2015.0
   },
   {
-   "x": 0.2816,
-   "y": 0.0513,
+   "x": 0.2274,
+   "y": 0.134,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1998.0
   },
   {
-   "x": 0.3949,
+   "x": 0.3396,
+   "y": 0.1713,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2005.0
+  },
+  {
+   "x": 0.1653,
+   "y": 0.1276,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2000.0
+  },
+  {
+   "x": 0.2202,
+   "y": 0.1096,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2001.0
+  },
+  {
+   "x": 0.3357,
+   "y": 0.172,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 1989.0
+  },
+  {
+   "x": 0.2341,
+   "y": 0.1418,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 2004.0
+  },
+  {
+   "x": 0.1973,
+   "y": 0.1507,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 1989.0
+  },
+  {
+   "x": 0.216,
+   "y": 0.1552,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 1989.0
+  },
+  {
+   "x": 0.3275,
+   "y": 0.1686,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 1988.0
+  },
+  {
+   "x": 0.3204,
+   "y": 0.1678,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 1987.0
+  },
+  {
+   "x": 0.3345,
+   "y": 0.1765,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 1980.0
+  },
+  {
+   "x": 0.1808,
+   "y": 0.1414,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2004.0
+  },
+  {
+   "x": 0.2437,
+   "y": 0.1139,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2005.0
+  },
+  {
+   "x": 0.2077,
+   "y": 0.1423,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2004.0
+  },
+  {
+   "x": 0.2327,
+   "y": 0.1322,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 2003.0
+  },
+  {
+   "x": 0.2505,
+   "y": 0.1441,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 2002.0
+  },
+  {
+   "x": 0.2295,
+   "y": 0.1097,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2001.0
+  },
+  {
+   "x": 0.2054,
+   "y": 0.1449,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2005.0
+  },
+  {
+   "x": 0.3364,
+   "y": 0.1615,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 1999.0
+  },
+  {
+   "x": 0.2243,
    "y": 0.1082,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2005.0
   },
   {
-   "x": 0.218,
-   "y": 0.039,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2000.0
-  },
-  {
-   "x": 0.279,
-   "y": 0.0275,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2001.0
-  },
-  {
-   "x": 0.3905,
-   "y": 0.108,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 1989.0
-  },
-  {
-   "x": 0.287,
-   "y": 0.0596,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 2004.0
-  },
-  {
-   "x": 0.247,
-   "y": 0.065,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 1989.0
-  },
-  {
-   "x": 0.2656,
-   "y": 0.0713,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 1989.0
-  },
-  {
-   "x": 0.3821,
-   "y": 0.1025,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 1988.0
-  },
-  {
-   "x": 0.3745,
-   "y": 0.1002,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 1987.0
-  },
-  {
-   "x": 0.3883,
-   "y": 0.1124,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 1980.0
-  },
-  {
-   "x": 0.2315,
-   "y": 0.0541,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2004.0
-  },
-  {
-   "x": 0.3029,
-   "y": 0.0346,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2005.0
-  },
-  {
-   "x": 0.2593,
-   "y": 0.0574,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2004.0
-  },
-  {
-   "x": 0.2875,
-   "y": 0.0501,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 2003.0
-  },
-  {
-   "x": 0.3038,
-   "y": 0.0638,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 2002.0
-  },
-  {
-   "x": 0.2888,
-   "y": 0.0288,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2001.0
-  },
-  {
-   "x": 0.2564,
-   "y": 0.0598,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2005.0
-  },
-  {
-   "x": 0.3934,
-   "y": 0.0974,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 1999.0
-  },
-  {
-   "x": 0.2836,
-   "y": 0.0268,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2005.0
-  },
-  {
-   "x": 0.2877,
-   "y": 0.0499,
+   "x": 0.2329,
+   "y": 0.1319,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2005.0
   },
   {
-   "x": 0.5096,
-   "y": 0.8671,
+   "x": 0.4891,
+   "y": 0.8573,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1997.0
   },
   {
-   "x": 0.4848,
-   "y": 0.9027,
+   "x": 0.4655,
+   "y": 0.8901,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1999.0
   },
   {
-   "x": 0.3882,
-   "y": 0.9398,
+   "x": 0.3721,
+   "y": 0.9248,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1992.0
   },
   {
-   "x": 0.4675,
-   "y": 0.8629,
+   "x": 0.4488,
+   "y": 0.8534,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1998.0
   },
   {
-   "x": 0.4608,
-   "y": 0.8897,
+   "x": 0.4424,
+   "y": 0.8781,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1997.0
   },
   {
-   "x": 0.4503,
-   "y": 0.9374,
+   "x": 0.4323,
+   "y": 0.9221,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2000.0
   },
   {
-   "x": 0.434,
-   "y": 0.8544,
+   "x": 0.4165,
+   "y": 0.8457,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1996.0
   },
   {
-   "x": 0.3907,
-   "y": 0.9425,
+   "x": 0.3746,
+   "y": 0.9273,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1992.0
   },
   {
-   "x": 0.5355,
-   "y": 0.8792,
+   "x": 0.5141,
+   "y": 0.8684,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1998.0
   },
   {
-   "x": 0.4705,
-   "y": 0.9519,
+   "x": 0.452,
+   "y": 0.9354,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1999.0
   },
   {
-   "x": 0.4878,
-   "y": 0.9218,
+   "x": 0.4685,
+   "y": 0.9076,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2001.0
   },
   {
-   "x": 0.4528,
-   "y": 0.8846,
+   "x": 0.4347,
+   "y": 0.8734,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2011.0
   },
   {
-   "x": 0.522,
-   "y": 0.879,
+   "x": 0.501,
+   "y": 0.8682,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2007.0
   },
   {
-   "x": 0.5214,
-   "y": 0.8769,
+   "x": 0.5004,
+   "y": 0.8664,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2007.0
   },
   {
-   "x": 0.5208,
-   "y": 0.8749,
+   "x": 0.4999,
+   "y": 0.8645,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2007.0
   },
   {
-   "x": 0.4115,
-   "y": 0.9302,
+   "x": 0.3948,
+   "y": 0.9157,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2010.0
   },
   {
-   "x": 0.5531,
-   "y": 0.8729,
+   "x": 0.531,
+   "y": 0.8626,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2006.0
   },
   {
-   "x": 0.464,
-   "y": 0.9861,
+   "x": 0.4459,
+   "y": 0.9669,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2005.0
   },
   {
-   "x": 0.5272,
-   "y": 0.8782,
+   "x": 0.506,
+   "y": 0.8676,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "QUELLON",
    "year": 2003.0
   },
   {
-   "x": 0.5309,
-   "y": 0.8826,
+   "x": 0.5096,
+   "y": 0.8716,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "QUELLON",
    "year": 2003.0
   },
   {
-   "x": 0.4293,
-   "y": 0.8562,
+   "x": 0.412,
+   "y": 0.8474,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "QUELLON",
    "year": 2002.0
   },
   {
-   "x": 0.5301,
-   "y": 0.8809,
+   "x": 0.5088,
+   "y": 0.87,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "QUELLON",
    "year": 2003.0
   },
   {
-   "x": 0.5332,
-   "y": 0.8913,
+   "x": 0.512,
+   "y": 0.8796,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2004.0
   },
   {
-   "x": 0.4635,
-   "y": 0.8896,
+   "x": 0.445,
+   "y": 0.878,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2003.0
   },
   {
-   "x": 0.5533,
-   "y": 0.7533,
+   "x": 0.531,
+   "y": 0.7523,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2011.0
   },
   {
-   "x": 0.5479,
-   "y": 0.7333,
+   "x": 0.5258,
+   "y": 0.7338,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "QUEILEN",
    "year": 2011.0
   },
   {
-   "x": 0.5243,
-   "y": 0.6125,
+   "x": 0.5031,
+   "y": 0.6223,
    "group": "MOLUSCOS",
    "comuna": "QUEILEN",
    "year": 2025.0
   },
   {
-   "x": 0.5564,
-   "y": 0.6948,
+   "x": 0.5339,
+   "y": 0.6983,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1989.0
   },
   {
-   "x": 0.6129,
-   "y": 0.8174,
+   "x": 0.5884,
+   "y": 0.8114,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2004.0
   },
   {
-   "x": 0.5155,
-   "y": 0.711,
+   "x": 0.4946,
+   "y": 0.7132,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1996.0
   },
   {
-   "x": 0.5169,
-   "y": 0.7138,
+   "x": 0.4959,
+   "y": 0.7158,
    "group": "MOLUSCOS",
    "comuna": "QUEILEN",
    "year": 2014.0
   },
   {
-   "x": 0.5467,
-   "y": 0.7531,
+   "x": 0.5247,
+   "y": 0.7521,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1996.0
   },
   {
-   "x": 0.5551,
-   "y": 0.8661,
+   "x": 0.5329,
+   "y": 0.8563,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2008.0
   },
   {
-   "x": 0.5162,
-   "y": 0.7204,
+   "x": 0.4953,
+   "y": 0.7219,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1988.0
   },
   {
-   "x": 0.6509,
-   "y": 0.7804,
+   "x": 0.6249,
+   "y": 0.7773,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2004.0
   },
   {
-   "x": 0.5498,
-   "y": 0.8012,
+   "x": 0.5276,
+   "y": 0.7964,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1992.0
   },
   {
-   "x": 0.5414,
-   "y": 0.8399,
+   "x": 0.5196,
+   "y": 0.8322,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1991.0
   },
   {
-   "x": 0.4631,
-   "y": 0.8436,
+   "x": 0.4444,
+   "y": 0.8357,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1992.0
   },
   {
-   "x": 0.5602,
-   "y": 0.8452,
+   "x": 0.5377,
+   "y": 0.8371,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1992.0
   },
   {
-   "x": 0.5734,
-   "y": 0.7662,
+   "x": 0.5503,
+   "y": 0.7642,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2010.0
   },
   {
-   "x": 0.6249,
-   "y": 0.8277,
+   "x": 0.6,
+   "y": 0.8208,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2003.0
   },
   {
-   "x": 0.5823,
-   "y": 0.7844,
+   "x": 0.5588,
+   "y": 0.781,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1996.0
   },
   {
-   "x": 0.5076,
-   "y": 0.861,
+   "x": 0.4872,
+   "y": 0.8516,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2011.0
   },
   {
-   "x": 0.5064,
-   "y": 0.8576,
+   "x": 0.486,
+   "y": 0.8486,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2011.0
   },
   {
-   "x": 0.5802,
-   "y": 0.8651,
+   "x": 0.5571,
+   "y": 0.8554,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 1984.0
   },
   {
-   "x": 0.5742,
-   "y": 0.8683,
+   "x": 0.5513,
+   "y": 0.8584,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1987.0
   },
   {
-   "x": 0.5496,
-   "y": 0.865,
+   "x": 0.5276,
+   "y": 0.8553,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1997.0
   },
   {
-   "x": 0.4441,
-   "y": 0.8411,
+   "x": 0.4261,
+   "y": 0.8334,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 1999.0
   },
   {
-   "x": 0.6751,
-   "y": 0.8254,
+   "x": 0.6485,
+   "y": 0.8187,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 2010.0
   },
   {
-   "x": 0.642,
-   "y": 0.795,
+   "x": 0.6163,
+   "y": 0.7907,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1997.0
   },
   {
-   "x": 0.4198,
-   "y": 0.8263,
+   "x": 0.4026,
+   "y": 0.8199,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2011.0
   },
   {
-   "x": 0.6927,
-   "y": 0.2965,
+   "x": 0.668,
+   "y": 0.3306,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2011.0
   },
   {
-   "x": 0.6257,
-   "y": 0.2948,
+   "x": 0.5999,
+   "y": 0.3295,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2012.0
   },
   {
-   "x": 0.5626,
-   "y": 0.163,
+   "x": 0.5095,
+   "y": 0.1999,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2002.0
   },
   {
-   "x": 0.6835,
-   "y": 0.32,
+   "x": 0.6588,
+   "y": 0.3526,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2012.0
   },
   {
-   "x": 0.5224,
-   "y": 0.8642,
+   "x": 0.5014,
+   "y": 0.8546,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2011.0
   },
   {
-   "x": 0.5627,
-   "y": 0.8606,
+   "x": 0.5401,
+   "y": 0.8513,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2010.0
   },
   {
-   "x": 0.5634,
-   "y": 0.8568,
+   "x": 0.5408,
+   "y": 0.8478,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2010.0
   },
   {
-   "x": 0.4795,
-   "y": 0.7218,
+   "x": 0.46,
+   "y": 0.7233,
    "group": "ALGAS",
    "comuna": "QUELLON",
    "year": 2011.0
   },
   {
-   "x": 0.4223,
-   "y": 0.8284,
+   "x": 0.4051,
+   "y": 0.8218,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 1999.0
   },
   {
-   "x": 0.5105,
-   "y": 0.7881,
+   "x": 0.4897,
+   "y": 0.7845,
    "group": "ALGAS",
    "comuna": "QUELLON",
    "year": 1995.0
   },
   {
-   "x": 0.5006,
-   "y": 0.6949,
+   "x": 0.4803,
+   "y": 0.6984,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1989.0
   },
   {
-   "x": 0.5138,
-   "y": 0.7127,
+   "x": 0.493,
+   "y": 0.7148,
    "group": "MOLUSCOS",
    "comuna": "QUEILEN",
    "year": 2003.0
   },
   {
-   "x": 0.453,
-   "y": 0.6774,
+   "x": 0.4345,
+   "y": 0.6824,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1987.0
   },
   {
-   "x": 0.4589,
-   "y": 0.6801,
+   "x": 0.4402,
+   "y": 0.6849,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1993.0
   },
   {
-   "x": 0.4469,
-   "y": 0.6766,
+   "x": 0.4286,
+   "y": 0.6817,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1987.0
   },
   {
-   "x": 0.4805,
-   "y": 0.7021,
+   "x": 0.461,
+   "y": 0.7051,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 1987.0
   },
   {
-   "x": 0.4951,
-   "y": 0.588,
+   "x": 0.4751,
+   "y": 0.5997,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
    "year": 2015.0
   },
   {
-   "x": 0.5283,
-   "y": 0.6146,
+   "x": 0.507,
+   "y": 0.6242,
    "group": "MOLUSCOS",
    "comuna": "QUEILEN",
    "year": 2009.0
   },
   {
-   "x": 0.5237,
-   "y": 0.6855,
+   "x": 0.5025,
+   "y": 0.6897,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1993.0
   },
   {
-   "x": 0.4859,
-   "y": 0.7001,
+   "x": 0.4661,
+   "y": 0.7032,
    "group": "SALMONES",
    "comuna": "QUELLON",
    "year": 1989.0
   },
   {
-   "x": 0.4536,
-   "y": 0.6748,
+   "x": 0.4351,
+   "y": 0.68,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1988.0
   },
   {
-   "x": 0.4637,
-   "y": 0.676,
+   "x": 0.4448,
+   "y": 0.6811,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1988.0
   },
   {
-   "x": 0.4744,
-   "y": 0.6809,
+   "x": 0.4551,
+   "y": 0.6855,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1988.0
   },
   {
-   "x": 0.5418,
-   "y": 0.6156,
+   "x": 0.5199,
+   "y": 0.6251,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 2000.0
   },
   {
-   "x": 0.6626,
-   "y": 0.7177,
+   "x": 0.6361,
+   "y": 0.7193,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1999.0
   },
   {
-   "x": 0.6513,
-   "y": 0.7149,
+   "x": 0.6252,
+   "y": 0.7168,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1997.0
   },
   {
-   "x": 0.5476,
-   "y": 0.7288,
+   "x": 0.5255,
+   "y": 0.7296,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1997.0
   },
   {
-   "x": 0.6137,
-   "y": 0.686,
+   "x": 0.589,
+   "y": 0.6901,
    "group": "MOLUSCOS",
    "comuna": "QUEILEN",
    "year": 1989.0
   },
   {
-   "x": 0.5579,
-   "y": 0.7347,
+   "x": 0.5355,
+   "y": 0.7351,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "QUEILEN",
    "year": 2003.0
   },
   {
-   "x": 0.5187,
-   "y": 0.6017,
+   "x": 0.4978,
+   "y": 0.6123,
    "group": "SALMONES",
    "comuna": "CHONCHI",
    "year": 1995.0
   },
   {
-   "x": 0.483,
-   "y": 0.5803,
+   "x": 0.4636,
+   "y": 0.5926,
    "group": "SALMONES",
    "comuna": "CHONCHI",
    "year": 1986.0
   },
   {
-   "x": 0.5544,
-   "y": 0.5791,
+   "x": 0.5321,
+   "y": 0.5915,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 2009.0
   },
   {
-   "x": 0.4995,
-   "y": 0.5881,
+   "x": 0.4794,
+   "y": 0.5998,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
    "year": 2010.0
   },
   {
-   "x": 0.4436,
-   "y": 0.6735,
+   "x": 0.4255,
+   "y": 0.6789,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1988.0
   },
   {
-   "x": 0.4228,
-   "y": 0.6736,
+   "x": 0.4054,
+   "y": 0.6791,
    "group": "MOLUSCOS",
    "comuna": "QUEILEN",
    "year": 1991.0
   },
   {
-   "x": 0.8775,
-   "y": 0.3361,
+   "x": 0.8536,
+   "y": 0.3688,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2010.0
   },
   {
-   "x": 0.9118,
-   "y": 0.3431,
+   "x": 0.888,
+   "y": 0.3757,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2010.0
   },
   {
-   "x": 0.7991,
-   "y": 0.3548,
+   "x": 0.7737,
+   "y": 0.3851,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2009.0
   },
   {
-   "x": 0.6451,
-   "y": 0.3193,
+   "x": 0.6202,
+   "y": 0.3522,
    "group": "ALGAS",
    "comuna": "QUEMCHI",
    "year": 2002.0
   },
   {
-   "x": 0.763,
-   "y": 0.3452,
+   "x": 0.7379,
+   "y": 0.376,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2001.0
   },
   {
-   "x": 0.8299,
-   "y": 0.3566,
+   "x": 0.8046,
+   "y": 0.387,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1999.0
   },
   {
-   "x": 0.9311,
-   "y": 0.3545,
+   "x": 0.9069,
+   "y": 0.3863,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2003.0
   },
   {
-   "x": 0.5738,
-   "y": 0.1737,
+   "x": 0.5246,
+   "y": 0.2108,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2015.0
   },
   {
-   "x": 0.7094,
-   "y": 0.3563,
+   "x": 0.684,
+   "y": 0.3861,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1999.0
   },
   {
-   "x": 0.6345,
-   "y": 0.2637,
+   "x": 0.607,
+   "y": 0.2998,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1999.0
   },
   {
-   "x": 0.6409,
-   "y": 0.3064,
+   "x": 0.6157,
+   "y": 0.3402,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2013.0
   },
   {
-   "x": 0.6016,
-   "y": 0.2107,
+   "x": 0.5638,
+   "y": 0.2482,
    "group": "ALGAS",
    "comuna": "QUEMCHI",
    "year": 2022.0
   },
   {
-   "x": 0.5549,
-   "y": 0.1765,
+   "x": 0.5059,
+   "y": 0.2148,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": null
   },
   {
-   "x": 0.6627,
-   "y": 0.2545,
+   "x": 0.6352,
+   "y": 0.2908,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2005.0
   },
   {
-   "x": 0.5846,
-   "y": 0.2635,
+   "x": 0.5551,
+   "y": 0.3005,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2002.0
   },
   {
-   "x": 0.591,
-   "y": 0.2664,
+   "x": 0.5621,
+   "y": 0.3031,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "QUEMCHI",
    "year": 2001.0
   },
   {
-   "x": 0.5854,
-   "y": 0.2854,
+   "x": 0.558,
+   "y": 0.3213,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1998.0
   },
   {
-   "x": 0.5548,
-   "y": 0.172,
+   "x": 0.5044,
+   "y": 0.21,
    "group": "SALMONES",
    "comuna": "ANCUD",
    "year": 1989.0
   },
   {
-   "x": 0.5614,
-   "y": 0.1731,
+   "x": 0.5115,
+   "y": 0.2108,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2009.0
   },
   {
-   "x": 0.6334,
-   "y": 0.2894,
+   "x": 0.6077,
+   "y": 0.3243,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1989.0
   },
   {
-   "x": 0.6009,
-   "y": 0.2911,
+   "x": 0.5744,
+   "y": 0.3264,
    "group": "ALGAS",
    "comuna": "QUEMCHI",
    "year": 2004.0
   },
   {
-   "x": 0.5895,
-   "y": 0.2649,
+   "x": 0.5603,
+   "y": 0.3017,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1998.0
   },
   {
-   "x": 0.5978,
-   "y": 0.2894,
+   "x": 0.571,
+   "y": 0.3249,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1995.0
   },
   {
-   "x": 0.5848,
-   "y": 0.2817,
+   "x": 0.5571,
+   "y": 0.3179,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1985.0
   },
   {
-   "x": 0.6217,
-   "y": 0.2607,
+   "x": 0.5934,
+   "y": 0.2971,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1996.0
   },
   {
-   "x": 0.6016,
-   "y": 0.2895,
+   "x": 0.575,
+   "y": 0.3249,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2004.0
   },
   {
-   "x": 0.6938,
-   "y": 0.2907,
+   "x": 0.669,
+   "y": 0.3252,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2000.0
   },
   {
-   "x": 0.5938,
-   "y": 0.2702,
+   "x": 0.5654,
+   "y": 0.3067,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1993.0
   },
   {
-   "x": 0.5677,
-   "y": 0.1724,
+   "x": 0.5178,
+   "y": 0.2097,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "ANCUD",
    "year": 1998.0
   },
   {
-   "x": 0.5465,
-   "y": 0.1712,
+   "x": 0.4957,
+   "y": 0.2099,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 1995.0
   },
   {
-   "x": 0.5525,
-   "y": 0.1727,
+   "x": 0.5023,
+   "y": 0.211,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2002.0
   },
   {
-   "x": 0.659,
-   "y": 0.3178,
+   "x": 0.6341,
+   "y": 0.3506,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2010.0
   },
   {
-   "x": 0.5674,
-   "y": 0.1646,
+   "x": 0.5151,
+   "y": 0.2013,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2013.0
   },
   {
-   "x": 0.6462,
-   "y": 0.3182,
+   "x": 0.6212,
+   "y": 0.3511,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2005.0
   },
   {
-   "x": 0.6405,
-   "y": 0.3119,
+   "x": 0.6155,
+   "y": 0.3453,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2005.0
   },
   {
-   "x": 0.7409,
-   "y": 0.4976,
+   "x": 0.7112,
+   "y": 0.5162,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 1995.0
   },
   {
-   "x": 0.585,
-   "y": 0.2874,
+   "x": 0.5577,
+   "y": 0.3233,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2003.0
   },
   {
-   "x": 0.6165,
-   "y": 0.2949,
+   "x": 0.5905,
+   "y": 0.3297,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2003.0
   },
   {
-   "x": 0.6244,
-   "y": 0.2973,
+   "x": 0.5987,
+   "y": 0.3318,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2005.0
   },
   {
-   "x": 0.5902,
-   "y": 0.2643,
+   "x": 0.561,
+   "y": 0.3011,
    "group": "ALGAS",
    "comuna": "QUEMCHI",
    "year": 2000.0
   },
   {
-   "x": 0.6725,
-   "y": 0.2712,
+   "x": 0.6466,
+   "y": 0.3068,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1999.0
   },
   {
-   "x": 0.5904,
-   "y": 0.2722,
+   "x": 0.5621,
+   "y": 0.3087,
    "group": "ALGAS",
    "comuna": "QUEMCHI",
    "year": 1999.0
   },
   {
-   "x": 0.5891,
-   "y": 0.2883,
+   "x": 0.562,
+   "y": 0.324,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1998.0
   },
   {
-   "x": 0.586,
-   "y": 0.2636,
+   "x": 0.5566,
+   "y": 0.3006,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1998.0
   },
   {
-   "x": 0.6173,
-   "y": 0.2843,
+   "x": 0.5908,
+   "y": 0.3197,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1992.0
   },
   {
-   "x": 0.5927,
-   "y": 0.2679,
+   "x": 0.564,
+   "y": 0.3045,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2006.0
   },
   {
-   "x": 0.6191,
-   "y": 0.2576,
+   "x": 0.5903,
+   "y": 0.2941,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1992.0
   },
   {
-   "x": 0.55,
-   "y": 0.1747,
+   "x": 0.5003,
+   "y": 0.2132,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2002.0
   },
   {
-   "x": 0.5799,
-   "y": 0.1618,
+   "x": 0.5273,
+   "y": 0.1978,
    "group": "SALMONES",
    "comuna": "ANCUD",
    "year": 1995.0
   },
   {
-   "x": 0.6331,
-   "y": 0.3012,
+   "x": 0.6078,
+   "y": 0.3354,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2010.0
   },
   {
-   "x": 0.6521,
-   "y": 0.3026,
+   "x": 0.6271,
+   "y": 0.3365,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2005.0
   },
   {
-   "x": 0.5921,
-   "y": 0.288,
+   "x": 0.5651,
+   "y": 0.3237,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2005.0
   },
   {
-   "x": 0.6408,
-   "y": 0.2956,
+   "x": 0.6154,
+   "y": 0.33,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2005.0
   },
   {
-   "x": 0.6064,
-   "y": 0.2717,
+   "x": 0.5786,
+   "y": 0.3079,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2003.0
   },
   {
-   "x": 0.6055,
-   "y": 0.2662,
+   "x": 0.5771,
+   "y": 0.3027,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1999.0
   },
   {
-   "x": 0.5877,
-   "y": 0.2666,
+   "x": 0.5587,
+   "y": 0.3034,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1987.0
   },
   {
-   "x": 0.5868,
-   "y": 0.1601,
+   "x": 0.534,
+   "y": 0.1956,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2011.0
   },
   {
-   "x": 0.648,
-   "y": 0.2987,
+   "x": 0.6229,
+   "y": 0.3329,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2003.0
   },
   {
-   "x": 0.6282,
-   "y": 0.2682,
+   "x": 0.6009,
+   "y": 0.3042,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1999.0
   },
   {
-   "x": 0.6061,
-   "y": 0.2816,
+   "x": 0.5791,
+   "y": 0.3173,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 1999.0
   },
   {
-   "x": 0.5479,
-   "y": 0.1693,
+   "x": 0.4965,
+   "y": 0.2077,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2003.0
   },
   {
-   "x": 0.5485,
-   "y": 0.1721,
+   "x": 0.4979,
+   "y": 0.2106,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 2004.0
   },
   {
-   "x": 0.5705,
-   "y": 0.1587,
+   "x": 0.5164,
+   "y": 0.1948,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2000.0
   },
   {
-   "x": 0.5559,
-   "y": 0.1758,
+   "x": 0.5067,
+   "y": 0.214,
    "group": "MOLUSCOS",
    "comuna": "ANCUD",
    "year": 1997.0
   },
   {
-   "x": 0.5546,
-   "y": 0.1771,
+   "x": 0.5057,
+   "y": 0.2155,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 1993.0
   },
   {
-   "x": 0.658,
-   "y": 0.3222,
+   "x": 0.6332,
+   "y": 0.3548,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1989.0
   },
   {
-   "x": 0.6698,
-   "y": 0.4538,
+   "x": 0.643,
+   "y": 0.4757,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2012.0
   },
   {
-   "x": 0.6631,
-   "y": 0.4515,
+   "x": 0.6366,
+   "y": 0.4736,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2004.0
   },
   {
-   "x": 0.6617,
-   "y": 0.4536,
+   "x": 0.6352,
+   "y": 0.4755,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2004.0
   },
   {
-   "x": 0.8641,
-   "y": 0.385,
+   "x": 0.8374,
+   "y": 0.4135,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2023.0
   },
   {
-   "x": 0.7604,
-   "y": 0.4951,
+   "x": 0.7299,
+   "y": 0.5139,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2005.0
   },
   {
-   "x": 0.7766,
-   "y": 0.5631,
+   "x": 0.7455,
+   "y": 0.5766,
    "group": "ALGAS",
    "comuna": "QUINCHAO",
    "year": 2022.0
   },
   {
-   "x": 0.76,
-   "y": 0.482,
+   "x": 0.7295,
+   "y": 0.5017,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 2003.0
   },
   {
-   "x": 0.5215,
-   "y": 0.4294,
+   "x": 0.4996,
+   "y": 0.4545,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "DALCAHUE",
    "year": 2002.0
   },
   {
-   "x": 0.4266,
-   "y": 0.4989,
+   "x": 0.4098,
+   "y": 0.5169,
    "group": "ALGAS",
    "comuna": "CASTRO",
    "year": 2023.0
   },
   {
-   "x": 0.5639,
-   "y": 0.4202,
+   "x": 0.5405,
+   "y": 0.4457,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2024.0
   },
   {
-   "x": 0.8676,
-   "y": 0.3814,
+   "x": 0.8412,
+   "y": 0.4101,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2023.0
   },
   {
-   "x": 0.7782,
-   "y": 0.4698,
+   "x": 0.7473,
+   "y": 0.4906,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 2003.0
   },
   {
-   "x": 0.4211,
-   "y": 0.515,
+   "x": 0.4046,
+   "y": 0.5318,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2009.0
   },
   {
-   "x": 0.5314,
-   "y": 0.531,
+   "x": 0.5103,
+   "y": 0.5467,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 2013.0
   },
   {
-   "x": 0.8113,
-   "y": 0.4947,
+   "x": 0.7791,
+   "y": 0.5136,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 2010.0
   },
   {
-   "x": 0.7776,
-   "y": 0.5232,
+   "x": 0.7464,
+   "y": 0.5398,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 2011.0
   },
   {
-   "x": 0.4345,
-   "y": 0.5496,
+   "x": 0.4173,
+   "y": 0.5639,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 2011.0
   },
   {
-   "x": 0.7072,
-   "y": 0.5277,
+   "x": 0.6789,
+   "y": 0.544,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2015.0
   },
   {
-   "x": 0.6548,
-   "y": 0.5466,
+   "x": 0.6287,
+   "y": 0.5614,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2013.0
   },
   {
-   "x": 0.5026,
-   "y": 0.5245,
+   "x": 0.4828,
+   "y": 0.5405,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2005.0
   },
   {
-   "x": 0.6109,
-   "y": 0.5013,
+   "x": 0.5866,
+   "y": 0.5196,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2010.0
   },
   {
-   "x": 0.5909,
-   "y": 0.5019,
+   "x": 0.5673,
+   "y": 0.52,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2011.0
   },
   {
-   "x": 0.4895,
-   "y": 0.5238,
+   "x": 0.4703,
+   "y": 0.5398,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "CASTRO",
    "year": 2008.0
   },
   {
-   "x": 0.4307,
-   "y": 0.4962,
+   "x": 0.4137,
+   "y": 0.5145,
    "group": "ALGAS",
    "comuna": "CASTRO",
    "year": 2008.0
   },
   {
-   "x": 0.8898,
-   "y": 0.4295,
+   "x": 0.8607,
+   "y": 0.4544,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1998.0
   },
   {
-   "x": 0.5277,
-   "y": 0.5703,
+   "x": 0.5065,
+   "y": 0.5834,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 1999.0
   },
   {
-   "x": 0.4973,
-   "y": 0.5372,
+   "x": 0.4776,
+   "y": 0.5524,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 2011.0
   },
   {
-   "x": 0.5692,
-   "y": 0.4244,
+   "x": 0.5457,
+   "y": 0.4494,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2010.0
   },
   {
-   "x": 0.4958,
-   "y": 0.5349,
+   "x": 0.4762,
+   "y": 0.5503,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 2015.0
   },
   {
-   "x": 0.8062,
-   "y": 0.5043,
+   "x": 0.774,
+   "y": 0.5224,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2011.0
   },
   {
-   "x": 0.6673,
-   "y": 0.5343,
+   "x": 0.6406,
+   "y": 0.5501,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2013.0
   },
   {
-   "x": 0.4579,
-   "y": 0.5301,
+   "x": 0.4399,
+   "y": 0.5456,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2000.0
   },
   {
-   "x": 0.7499,
-   "y": 0.4952,
+   "x": 0.7199,
+   "y": 0.5139,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2006.0
   },
   {
-   "x": 0.8188,
-   "y": 0.4075,
+   "x": 0.7907,
+   "y": 0.4336,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2002.0
   },
   {
-   "x": 0.8639,
-   "y": 0.4026,
+   "x": 0.8362,
+   "y": 0.4295,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2002.0
   },
   {
-   "x": 0.761,
-   "y": 0.4928,
+   "x": 0.7305,
+   "y": 0.5117,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2010.0
   },
   {
-   "x": 0.7789,
-   "y": 0.4958,
+   "x": 0.7477,
+   "y": 0.5145,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2013.0
   },
   {
-   "x": 0.43,
-   "y": 0.4911,
+   "x": 0.413,
+   "y": 0.5099,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2011.0
   },
   {
-   "x": 0.8967,
-   "y": 0.4454,
+   "x": 0.8666,
+   "y": 0.4689,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2002.0
   },
   {
-   "x": 0.4183,
-   "y": 0.5382,
+   "x": 0.4017,
+   "y": 0.5535,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
    "year": 2010.0
   },
   {
-   "x": 0.6459,
-   "y": 0.4524,
+   "x": 0.62,
+   "y": 0.4745,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2012.0
   },
   {
-   "x": 0.6958,
-   "y": 0.5141,
+   "x": 0.668,
+   "y": 0.5314,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "QUINCHAO",
    "year": 2010.0
   },
   {
-   "x": 0.6264,
-   "y": 0.5073,
+   "x": 0.6014,
+   "y": 0.5251,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2009.0
   },
   {
-   "x": 0.6692,
-   "y": 0.5218,
+   "x": 0.6425,
+   "y": 0.5385,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2011.0
   },
   {
-   "x": 0.6618,
-   "y": 0.5323,
+   "x": 0.6354,
+   "y": 0.5482,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2011.0
   },
   {
-   "x": 0.5916,
-   "y": 0.4902,
+   "x": 0.568,
+   "y": 0.5093,
    "group": "ALGAS",
    "comuna": "CURACO DE VELEZ",
    "year": 2008.0
   },
   {
-   "x": 0.4983,
-   "y": 0.5628,
+   "x": 0.4784,
+   "y": 0.5764,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 2009.0
   },
   {
-   "x": 0.5051,
-   "y": 0.5633,
+   "x": 0.4849,
+   "y": 0.5769,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 2012.0
   },
   {
-   "x": 0.4925,
-   "y": 0.5616,
+   "x": 0.4728,
+   "y": 0.5753,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 2011.0
   },
   {
-   "x": 0.4134,
-   "y": 0.5373,
+   "x": 0.3969,
+   "y": 0.5527,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "CHONCHI",
    "year": 1996.0
   },
   {
-   "x": 0.6781,
-   "y": 0.5178,
+   "x": 0.651,
+   "y": 0.5348,
    "group": "ALGAS",
    "comuna": "QUINCHAO",
    "year": 2025.0
   },
   {
-   "x": 0.4936,
-   "y": 0.483,
+   "x": 0.4739,
+   "y": 0.5025,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2011.0
   },
   {
-   "x": 0.4283,
-   "y": 0.4938,
+   "x": 0.4113,
+   "y": 0.5123,
    "group": "ALGAS",
    "comuna": "CASTRO",
    "year": 2011.0
   },
   {
-   "x": 0.594,
-   "y": 0.4163,
+   "x": 0.5697,
+   "y": 0.4419,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2005.0
   },
   {
-   "x": 0.7525,
-   "y": 0.518,
+   "x": 0.7223,
+   "y": 0.535,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 1999.0
   },
   {
-   "x": 0.7408,
-   "y": 0.4575,
+   "x": 0.7113,
+   "y": 0.4792,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 2003.0
   },
   {
-   "x": 0.8492,
-   "y": 0.3878,
+   "x": 0.8223,
+   "y": 0.4158,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1997.0
   },
   {
-   "x": 0.8169,
-   "y": 0.3889,
+   "x": 0.7898,
+   "y": 0.4166,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1998.0
   },
   {
-   "x": 0.8666,
-   "y": 0.4481,
+   "x": 0.8362,
+   "y": 0.4711,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2000.0
   },
   {
-   "x": 0.5038,
-   "y": 0.5629,
+   "x": 0.4837,
+   "y": 0.5765,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 1999.0
   },
   {
-   "x": 0.4139,
-   "y": 0.5395,
+   "x": 0.3974,
+   "y": 0.5548,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
    "year": 2004.0
   },
   {
-   "x": 0.5747,
-   "y": 0.4147,
+   "x": 0.5509,
+   "y": 0.4406,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2005.0
   },
   {
-   "x": 0.5587,
-   "y": 0.4176,
+   "x": 0.5354,
+   "y": 0.4435,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2006.0
   },
   {
-   "x": 0.5787,
-   "y": 0.4146,
+   "x": 0.5547,
+   "y": 0.4404,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2006.0
   },
   {
-   "x": 0.5619,
-   "y": 0.4155,
+   "x": 0.5384,
+   "y": 0.4415,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "DALCAHUE",
    "year": 2006.0
   },
   {
-   "x": 0.5131,
-   "y": 0.4983,
+   "x": 0.4928,
+   "y": 0.5164,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2005.0
   },
   {
-   "x": 0.586,
-   "y": 0.5597,
+   "x": 0.5625,
+   "y": 0.5736,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "CASTRO",
    "year": 1995.0
   },
   {
-   "x": 0.526,
-   "y": 0.4362,
+   "x": 0.5041,
+   "y": 0.4605,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 2005.0
   },
   {
-   "x": 0.651,
-   "y": 0.5673,
+   "x": 0.6249,
+   "y": 0.5805,
    "group": "SALMONES",
    "comuna": "CASTRO",
    "year": 2000.0
   },
   {
-   "x": 0.6676,
-   "y": 0.4651,
+   "x": 0.6409,
+   "y": 0.4862,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 2003.0
   },
   {
-   "x": 0.6469,
-   "y": 0.4084,
+   "x": 0.6211,
+   "y": 0.4342,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2006.0
   },
   {
-   "x": 0.649,
-   "y": 0.4073,
+   "x": 0.6232,
+   "y": 0.4331,
    "group": "SALMONES",
    "comuna": "DALCAHUE",
    "year": 1993.0
   },
   {
-   "x": 0.5583,
-   "y": 0.5113,
+   "x": 0.5361,
+   "y": 0.5285,
    "group": "ALGAS",
    "comuna": "CASTRO",
    "year": 2005.0
   },
   {
-   "x": 0.4984,
-   "y": 0.524,
+   "x": 0.4788,
+   "y": 0.5399,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2006.0
   },
   {
-   "x": 0.5749,
-   "y": 0.4951,
+   "x": 0.552,
+   "y": 0.5137,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 2006.0
   },
   {
-   "x": 0.6666,
-   "y": 0.4501,
+   "x": 0.64,
+   "y": 0.4723,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 1993.0
   },
   {
-   "x": 0.5084,
-   "y": 0.4667,
+   "x": 0.4878,
+   "y": 0.4879,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "CASTRO",
    "year": 2000.0
   },
   {
-   "x": 0.5633,
-   "y": 0.4892,
+   "x": 0.5408,
+   "y": 0.5083,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 2005.0
   },
   {
-   "x": 0.546,
-   "y": 0.4903,
+   "x": 0.5242,
+   "y": 0.5092,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 2006.0
   },
   {
-   "x": 0.8621,
-   "y": 0.438,
+   "x": 0.8322,
+   "y": 0.4619,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 2006.0
   },
   {
-   "x": 0.5062,
-   "y": 0.4944,
+   "x": 0.4861,
+   "y": 0.5128,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2006.0
   },
   {
-   "x": 0.4998,
-   "y": 0.4922,
+   "x": 0.48,
+   "y": 0.5107,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2008.0
   },
   {
-   "x": 0.4913,
-   "y": 0.4915,
+   "x": 0.4719,
+   "y": 0.5101,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2005.0
   },
   {
-   "x": 0.5095,
-   "y": 0.4964,
+   "x": 0.4893,
+   "y": 0.5146,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2005.0
   },
   {
-   "x": 0.5069,
-   "y": 0.5243,
+   "x": 0.4869,
+   "y": 0.5403,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2005.0
   },
   {
-   "x": 0.8,
-   "y": 0.547,
+   "x": 0.7679,
+   "y": 0.5618,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 2006.0
   },
   {
-   "x": 0.5209,
-   "y": 0.5692,
+   "x": 0.4999,
+   "y": 0.5824,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "PUQUELDON",
    "year": 2005.0
   },
   {
-   "x": 0.4736,
-   "y": 0.5411,
+   "x": 0.4548,
+   "y": 0.556,
    "group": "ALGAS",
    "comuna": "PUQUELDON",
    "year": 2006.0
   },
   {
-   "x": 0.4741,
-   "y": 0.5408,
+   "x": 0.4554,
+   "y": 0.5557,
    "group": "ALGAS",
    "comuna": "PUQUELDON",
    "year": 2006.0
   },
   {
-   "x": 0.7024,
-   "y": 0.3822,
+   "x": 0.6762,
+   "y": 0.4099,
    "group": "SALMONES",
    "comuna": "QUEMCHI",
    "year": 1996.0
   },
   {
-   "x": 0.5795,
-   "y": 0.442,
+   "x": 0.5559,
+   "y": 0.4653,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 2004.0
   },
   {
-   "x": 0.8613,
-   "y": 0.3769,
+   "x": 0.8351,
+   "y": 0.406,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2005.0
   },
   {
-   "x": 0.8143,
-   "y": 0.4807,
+   "x": 0.7824,
+   "y": 0.5007,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 2004.0
   },
   {
-   "x": 0.6722,
-   "y": 0.5192,
+   "x": 0.6453,
+   "y": 0.5361,
    "group": "ALGAS",
    "comuna": "QUINCHAO",
    "year": 2006.0
   },
   {
-   "x": 0.7981,
-   "y": 0.5067,
+   "x": 0.7662,
+   "y": 0.5246,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 2006.0
   },
   {
-   "x": 0.8137,
-   "y": 0.3937,
+   "x": 0.7864,
+   "y": 0.421,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2005.0
   },
   {
-   "x": 0.5675,
-   "y": 0.4969,
+   "x": 0.545,
+   "y": 0.5154,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 2007.0
   },
   {
-   "x": 0.5968,
-   "y": 0.4986,
+   "x": 0.573,
+   "y": 0.517,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2006.0
   },
   {
-   "x": 0.5983,
-   "y": 0.5008,
+   "x": 0.5745,
+   "y": 0.519,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2006.0
   },
   {
-   "x": 0.478,
-   "y": 0.4901,
-   "group": "ALGAS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.3972,
+   "x": 0.459,
    "y": 0.5088,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.51,
-   "y": 0.472,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.4823,
-   "y": 0.4871,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.4959,
-   "y": 0.4595,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5442,
-   "y": 0.5044,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6523,
-   "y": 0.5487,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.4964,
-   "y": 0.5262,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.4598,
-   "y": 0.5279,
    "group": "ALGAS",
    "comuna": "CASTRO",
-   "year": 2006.0
+   "year": 2005.0
   },
   {
-   "x": 0.5724,
-   "y": 0.5165,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.4607,
-   "y": 0.5296,
+   "x": 0.3814,
+   "y": 0.5265,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2006.0
   },
   {
-   "x": 0.4819,
-   "y": 0.5248,
+   "x": 0.4895,
+   "y": 0.4926,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4632,
+   "y": 0.5062,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4756,
+   "y": 0.4816,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2005.0
-  },
-  {
-   "x": 0.6406,
-   "y": 0.523,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5203,
-   "y": 0.4998,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5264,
-   "y": 0.5002,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CASTRO",
-   "year": 2004.0
   },
   {
    "x": 0.5227,
-   "y": 0.4999,
+   "y": 0.522,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.6262,
+   "y": 0.5633,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4768,
+   "y": 0.542,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4417,
+   "y": 0.5435,
+   "group": "ALGAS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5497,
+   "y": 0.5334,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4426,
+   "y": 0.5452,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4629,
+   "y": 0.5407,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.615,
+   "y": 0.5396,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4997,
+   "y": 0.5177,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5055,
+   "y": 0.5182,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CASTRO",
+   "year": 2004.0
+  },
+  {
+   "x": 0.502,
+   "y": 0.5179,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "CASTRO",
    "year": 2006.0
   },
   {
-   "x": 0.4177,
-   "y": 0.5047,
+   "x": 0.4013,
+   "y": 0.5223,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2004.0
   },
   {
-   "x": 0.4796,
-   "y": 0.5264,
+   "x": 0.4607,
+   "y": 0.5422,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2005.0
   },
   {
-   "x": 0.6341,
-   "y": 0.5204,
+   "x": 0.6088,
+   "y": 0.5372,
    "group": "SALMONES",
    "comuna": "CASTRO",
    "year": 2005.0
   },
   {
-   "x": 0.638,
-   "y": 0.5456,
+   "x": 0.6125,
+   "y": 0.5605,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2006.0
   },
   {
-   "x": 0.6638,
-   "y": 0.5197,
+   "x": 0.6373,
+   "y": 0.5366,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2006.0
   },
   {
-   "x": 0.5786,
+   "x": 0.555,
+   "y": 0.4623,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2006.0
+  },
+  {
+   "x": 0.6404,
+   "y": 0.5375,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.639,
+   "y": 0.532,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5481,
+   "y": 0.4411,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.6824,
+   "y": 0.4279,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5779,
+   "y": 0.4435,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2006.0
+  },
+  {
+   "x": 0.6152,
+   "y": 0.4344,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5414,
+   "y": 0.4647,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5237,
+   "y": 0.4524,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.6064,
    "y": 0.4386,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2006.0
-  },
-  {
-   "x": 0.667,
-   "y": 0.5207,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6655,
-   "y": 0.5148,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5718,
-   "y": 0.4152,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
-  },
-  {
-   "x": 0.7094,
-   "y": 0.4018,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6024,
-   "y": 0.4183,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6408,
-   "y": 0.4087,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5645,
-   "y": 0.4412,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5464,
-   "y": 0.4274,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6318,
-   "y": 0.4132,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2007.0
   },
   {
-   "x": 0.6484,
-   "y": 0.4114,
+   "x": 0.6226,
+   "y": 0.4369,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2006.0
   },
   {
-   "x": 0.8298,
-   "y": 0.3947,
+   "x": 0.8024,
+   "y": 0.422,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2007.0
   },
   {
-   "x": 0.5237,
-   "y": 0.5,
+   "x": 0.503,
+   "y": 0.518,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "CASTRO",
    "year": 2004.0
   },
   {
-   "x": 0.5684,
-   "y": 0.4213,
+   "x": 0.5449,
+   "y": 0.4467,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2005.0
   },
   {
-   "x": 0.5411,
-   "y": 0.4267,
+   "x": 0.5185,
+   "y": 0.4519,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "DALCAHUE",
    "year": 2004.0
   },
   {
-   "x": 0.5484,
-   "y": 0.426,
+   "x": 0.5255,
+   "y": 0.4511,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "DALCAHUE",
    "year": 2005.0
   },
   {
-   "x": 0.43,
-   "y": 0.5295,
+   "x": 0.4131,
+   "y": 0.5452,
    "group": "SALMONES",
    "comuna": "CHONCHI",
    "year": 1986.0
   },
   {
-   "x": 0.6056,
-   "y": 0.5232,
+   "x": 0.5814,
+   "y": 0.5397,
    "group": "SALMONES",
    "comuna": "CASTRO",
    "year": 2001.0
   },
   {
-   "x": 0.4167,
-   "y": 0.5039,
+   "x": 0.4002,
+   "y": 0.5217,
    "group": "SALMONES",
    "comuna": "CASTRO",
    "year": 1990.0
   },
   {
-   "x": 0.4217,
-   "y": 0.5011,
+   "x": 0.405,
+   "y": 0.5189,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 1998.0
   },
   {
-   "x": 0.4287,
-   "y": 0.5233,
+   "x": 0.4119,
+   "y": 0.5395,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "CHONCHI",
    "year": 2004.0
   },
   {
-   "x": 0.7265,
-   "y": 0.4973,
+   "x": 0.6974,
+   "y": 0.5159,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2006.0
   },
   {
-   "x": 0.6542,
-   "y": 0.5122,
+   "x": 0.6281,
+   "y": 0.5297,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2006.0
   },
   {
-   "x": 0.6481,
-   "y": 0.511,
+   "x": 0.6223,
+   "y": 0.5286,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2007.0
   },
   {
-   "x": 0.4785,
-   "y": 0.5399,
+   "x": 0.4596,
+   "y": 0.5548,
    "group": "SALMONES",
    "comuna": "PUQUELDON",
    "year": 1992.0
   },
   {
-   "x": 0.4171,
-   "y": 0.5167,
-   "group": "SALMONES",
-   "comuna": "CHONCHI",
-   "year": 1988.0
-  },
-  {
-   "x": 0.4266,
-   "y": 0.5355,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2007.0
-  },
-  {
-   "x": 0.4153,
-   "y": 0.5427,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4168,
-   "y": 0.5411,
-   "group": "SALMONES",
-   "comuna": "CHONCHI",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4311,
-   "y": 0.516,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5692,
-   "y": 0.4919,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5841,
-   "y": 0.4995,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5545,
-   "y": 0.4938,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5308,
-   "y": 0.4904,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5798,
-   "y": 0.4436,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2003.0
-  },
-  {
-   "x": 0.6028,
-   "y": 0.4559,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5609,
-   "y": 0.5186,
-   "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1991.0
-  },
-  {
-   "x": 0.6557,
-   "y": 0.466,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1994.0
-  },
-  {
-   "x": 0.6456,
-   "y": 0.4446,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1994.0
-  },
-  {
-   "x": 0.7251,
-   "y": 0.4691,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1997.0
-  },
-  {
-   "x": 0.6743,
-   "y": 0.5353,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1997.0
-  },
-  {
-   "x": 0.7373,
-   "y": 0.3934,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5821,
-   "y": 0.4453,
-   "group": "ALGAS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 1996.0
-  },
-  {
-   "x": 0.4889,
-   "y": 0.5626,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5088,
-   "y": 0.5375,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "PUQUELDON",
-   "year": 2006.0
-  },
-  {
-   "x": 0.4536,
-   "y": 0.54,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "PUQUELDON",
-   "year": 2007.0
-  },
-  {
-   "x": 0.4342,
-   "y": 0.5532,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4769,
-   "y": 0.5648,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1989.0
-  },
-  {
-   "x": 0.7051,
-   "y": 0.3748,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 2004.0
-  },
-  {
-   "x": 0.7054,
-   "y": 0.3777,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 2004.0
-  },
-  {
-   "x": 0.8979,
-   "y": 0.4001,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6631,
-   "y": 0.5244,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1996.0
-  },
-  {
-   "x": 0.5132,
-   "y": 0.4308,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
-  },
-  {
-   "x": 0.567,
-   "y": 0.4154,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 2003.0
-  },
-  {
-   "x": 0.6157,
-   "y": 0.4769,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5285,
-   "y": 0.5353,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1989.0
-  },
-  {
-   "x": 0.7189,
-   "y": 0.4452,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4383,
-   "y": 0.5215,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2003.0
-  },
-  {
-   "x": 0.441,
-   "y": 0.548,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1995.0
-  },
-  {
-   "x": 0.5215,
-   "y": 0.466,
-   "group": "SALMONES",
-   "comuna": "CURACO DE VELEZ",
-   "year": 1996.0
-  },
-  {
-   "x": 0.5386,
-   "y": 0.5738,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.7979,
-   "y": 0.4817,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1995.0
-  },
-  {
-   "x": 0.8043,
-   "y": 0.483,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2003.0
-  },
-  {
-   "x": 0.6054,
-   "y": 0.4968,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.491,
-   "y": 0.5617,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "PUQUELDON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5164,
-   "y": 0.4631,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2015.0
-  },
-  {
-   "x": 0.5253,
-   "y": 0.5729,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.8455,
-   "y": 0.3833,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4852,
-   "y": 0.5625,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5022,
-   "y": 0.5639,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4657,
-   "y": 0.54,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5172,
-   "y": 0.438,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2003.0
-  },
-  {
-   "x": 0.6155,
-   "y": 0.4136,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1995.0
-  },
-  {
-   "x": 0.6159,
-   "y": 0.4143,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1991.0
-  },
-  {
-   "x": 0.6298,
-   "y": 0.4132,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1996.0
-  },
-  {
-   "x": 0.4895,
-   "y": 0.4848,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5176,
-   "y": 0.5202,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5017,
-   "y": 0.5626,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5319,
-   "y": 0.571,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.765,
-   "y": 0.4896,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1995.0
-  },
-  {
-   "x": 0.636,
-   "y": 0.4635,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 2001.0
-  },
-  {
-   "x": 0.4585,
-   "y": 0.5294,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CASTRO",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4353,
-   "y": 0.5177,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4218,
-   "y": 0.5145,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5106,
-   "y": 0.4396,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2003.0
-  },
-  {
-   "x": 0.57,
-   "y": 0.4418,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5672,
-   "y": 0.4426,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2002.0
-  },
-  {
-   "x": 0.57,
-   "y": 0.444,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2003.0
-  },
-  {
-   "x": 0.533,
-   "y": 0.5696,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4404,
-   "y": 0.5446,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5463,
-   "y": 0.5303,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5789,
-   "y": 0.4127,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1998.0
-  },
-  {
-   "x": 0.6468,
-   "y": 0.5094,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1992.0
-  },
-  {
-   "x": 0.6824,
-   "y": 0.4081,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 1991.0
-  },
-  {
-   "x": 0.8771,
-   "y": 0.4125,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 1991.0
-  },
-  {
-   "x": 0.4919,
-   "y": 0.5244,
-   "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1989.0
-  },
-  {
-   "x": 0.5642,
-   "y": 0.5358,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1993.0
-  },
-  {
-   "x": 0.5745,
-   "y": 0.4438,
-   "group": "SALMONES",
-   "comuna": "CURACO DE VELEZ",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5208,
-   "y": 0.4304,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4357,
-   "y": 0.5518,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 1991.0
-  },
-  {
-   "x": 0.5061,
-   "y": 0.4993,
-   "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1991.0
-  },
-  {
-   "x": 0.4766,
-   "y": 0.5422,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5178,
-   "y": 0.4337,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 1987.0
-  },
-  {
-   "x": 0.5256,
-   "y": 0.4313,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 1987.0
-  },
-  {
-   "x": 0.5647,
-   "y": 0.4921,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1995.0
-  },
-  {
-   "x": 0.5429,
-   "y": 0.5183,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4094,
-   "y": 0.5437,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1995.0
-  },
-  {
-   "x": 0.4117,
-   "y": 0.5437,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4852,
-   "y": 0.49,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5195,
-   "y": 0.4641,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5435,
-   "y": 0.5305,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1996.0
-  },
-  {
-   "x": 0.7042,
-   "y": 0.5357,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.787,
-   "y": 0.3783,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 1993.0
-  },
-  {
-   "x": 0.524,
-   "y": 0.4379,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2000.0
-  },
-  {
-   "x": 0.6587,
-   "y": 0.5109,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2002.0
-  },
-  {
-   "x": 0.6458,
-   "y": 0.4861,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.8035,
-   "y": 0.5331,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5575,
-   "y": 0.5093,
-   "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.7702,
-   "y": 0.5618,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 2001.0
-  },
-  {
-   "x": 0.7962,
-   "y": 0.5589,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1996.0
-  },
-  {
-   "x": 0.551,
-   "y": 0.4382,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2003.0
-  },
-  {
-   "x": 0.585,
-   "y": 0.4128,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1996.0
-  },
-  {
-   "x": 0.7642,
-   "y": 0.402,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 1991.0
-  },
-  {
-   "x": 0.5228,
-   "y": 0.4322,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 1987.0
-  },
-  {
-   "x": 0.5312,
-   "y": 0.4301,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 1987.0
-  },
-  {
-   "x": 0.7697,
-   "y": 0.4549,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4151,
-   "y": 0.5377,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1998.0
-  },
-  {
-   "x": 0.683,
-   "y": 0.5096,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.7508,
-   "y": 0.5504,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1995.0
-  },
-  {
-   "x": 0.444,
-   "y": 0.5425,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5884,
-   "y": 0.4134,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 1991.0
-  },
-  {
-   "x": 0.5073,
-   "y": 0.5655,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1989.0
-  },
-  {
-   "x": 0.4292,
-   "y": 0.5245,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1999.0
-  },
-  {
-   "x": 0.511,
-   "y": 0.5665,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5082,
-   "y": 0.5643,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5863,
-   "y": 0.5629,
-   "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1992.0
-  },
-  {
-   "x": 0.4866,
-   "y": 0.5611,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 1988.0
-  },
-  {
-   "x": 0.5054,
-   "y": 0.4325,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2004.0
-  },
-  {
-   "x": 0.4859,
-   "y": 0.5617,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5813,
-   "y": 0.4122,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5777,
-   "y": 0.492,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5244,
-   "y": 0.5683,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.488,
-   "y": 0.5615,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4831,
-   "y": 0.5618,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4495,
-   "y": 0.5623,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1993.0
-  },
-  {
-   "x": 0.5314,
+   "x": 0.4007,
    "y": 0.5334,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5598,
-   "y": 0.5574,
    "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1989.0
+   "comuna": "CHONCHI",
+   "year": 1988.0
   },
   {
-   "x": 0.5512,
-   "y": 0.5736,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": null
-  },
-  {
-   "x": 0.412,
-   "y": 0.5448,
+   "x": 0.4097,
+   "y": 0.5508,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
-   "year": 1996.0
+   "year": 2007.0
   },
   {
-   "x": 0.412,
-   "y": 0.5379,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CHONCHI",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4111,
-   "y": 0.5392,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CHONCHI",
-   "year": 1995.0
-  },
-  {
-   "x": 0.4183,
-   "y": 0.5344,
+   "x": 0.3988,
+   "y": 0.5577,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
-   "year": 1997.0
+   "year": 1999.0
   },
   {
-   "x": 0.6355,
-   "y": 0.5289,
+   "x": 0.4002,
+   "y": 0.5562,
    "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5201,
-   "y": 0.517,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1995.0
-  },
-  {
-   "x": 0.532,
-   "y": 0.5028,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4998,
-   "y": 0.4952,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5149,
-   "y": 0.5014,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5411,
-   "y": 0.4281,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 1992.0
-  },
-  {
-   "x": 0.5497,
-   "y": 0.4233,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5572,
-   "y": 0.4215,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5209,
-   "y": 0.4385,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2001.0
-  },
-  {
-   "x": 0.6014,
-   "y": 0.4606,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 1993.0
-  },
-  {
-   "x": 0.6364,
-   "y": 0.4664,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2003.0
-  },
-  {
-   "x": 0.6794,
-   "y": 0.5363,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5551,
-   "y": 0.4223,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5609,
-   "y": 0.4162,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5606,
-   "y": 0.4177,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5644,
-   "y": 0.4112,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5694,
-   "y": 0.411,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5854,
-   "y": 0.412,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1995.0
-  },
-  {
-   "x": 0.5954,
-   "y": 0.4137,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
-  },
-  {
-   "x": 0.6948,
-   "y": 0.5378,
-   "group": "ALGAS",
-   "comuna": "QUINCHAO",
-   "year": 2001.0
-  },
-  {
-   "x": 0.4256,
-   "y": 0.5336,
-   "group": "MOLUSCOS",
    "comuna": "CHONCHI",
    "year": 2003.0
   },
   {
-   "x": 0.5092,
-   "y": 0.4324,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2004.0
-  },
-  {
-   "x": 0.608,
-   "y": 0.4703,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2008.0
-  },
-  {
-   "x": 0.4882,
-   "y": 0.49,
+   "x": 0.4142,
+   "y": 0.5326,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
+   "year": 1997.0
+  },
+  {
+   "x": 0.5465,
+   "y": 0.5107,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5608,
+   "y": 0.5178,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
    "year": 2005.0
   },
   {
-   "x": 0.5099,
-   "y": 0.4997,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6789,
-   "y": 0.5196,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.6804,
-   "y": 0.5195,
-   "group": "ALGAS",
-   "comuna": "QUINCHAO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5851,
-   "y": 0.4925,
-   "group": "SALMONES",
+   "x": 0.5324,
+   "y": 0.5124,
+   "group": "ABALONES o EQUINODERMOS",
    "comuna": "CURACO DE VELEZ",
-   "year": 1998.0
+   "year": 2005.0
   },
   {
-   "x": 0.5395,
-   "y": 0.4907,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2000.0
-  },
-  {
-   "x": 0.515,
-   "y": 0.4605,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5419,
-   "y": 0.493,
+   "x": 0.5097,
+   "y": 0.5093,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 2006.0
   },
   {
-   "x": 0.5319,
-   "y": 0.4889,
+   "x": 0.5562,
+   "y": 0.4667,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
-   "year": 1999.0
-  },
-  {
-   "x": 0.7046,
-   "y": 0.3837,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6673,
-   "y": 0.5194,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.534,
-   "y": 0.4908,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4891,
-   "y": 0.5622,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
    "year": 2003.0
   },
   {
    "x": 0.5786,
-   "y": 0.4912,
+   "y": 0.4779,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5377,
-   "y": 0.4885,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5665,
-   "y": 0.4898,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2010.0
-  },
-  {
-   "x": 0.5506,
-   "y": 0.4875,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5668,
-   "y": 0.491,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2010.0
-  },
-  {
-   "x": 0.5098,
-   "y": 0.431,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2002.0
-  },
-  {
-   "x": 0.827,
-   "y": 0.4408,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5669,
-   "y": 0.4175,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5994,
-   "y": 0.416,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2004.0
-  },
-  {
-   "x": 0.6653,
-   "y": 0.4689,
-   "group": "ALGAS",
-   "comuna": "QUINCHAO",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5158,
-   "y": 0.4392,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2004.0
-  },
-  {
-   "x": 0.6673,
-   "y": 0.5167,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5011,
-   "y": 0.5398,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5207,
-   "y": 0.4311,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5306,
-   "y": 0.5731,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5672,
-   "y": 0.4111,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2002.0
-  },
-  {
-   "x": 0.445,
-   "y": 0.5268,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CASTRO",
-   "year": 1997.0
-  },
-  {
-   "x": 0.4463,
-   "y": 0.5284,
-   "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1989.0
-  },
-  {
-   "x": 0.5255,
-   "y": 0.4303,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5225,
-   "y": 0.4646,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2002.0
-  },
-  {
-   "x": 0.6856,
-   "y": 0.537,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5271,
-   "y": 0.4292,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4277,
-   "y": 0.5338,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5002,
-   "y": 0.4401,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5332,
-   "y": 0.5326,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.8711,
-   "y": 0.3673,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 2004.0
-  },
-  {
-   "x": 0.4374,
-   "y": 0.5197,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
    "year": 2006.0
   },
   {
-   "x": 0.4296,
-   "y": 0.5282,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5198,
-   "y": 0.4317,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2003.0
-  },
-  {
-   "x": 0.6439,
-   "y": 0.4095,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2004.0
-  },
-  {
-   "x": 0.6097,
-   "y": 0.4975,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5191,
-   "y": 0.5376,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4714,
-   "y": 0.5277,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5053,
-   "y": 0.5234,
+   "x": 0.5386,
+   "y": 0.5353,
    "group": "SALMONES",
    "comuna": "CASTRO",
-   "year": 1989.0
+   "year": 1991.0
   },
   {
-   "x": 0.5099,
-   "y": 0.5391,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 1999.0
+   "x": 0.6295,
+   "y": 0.487,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1994.0
   },
   {
-   "x": 0.4099,
-   "y": 0.5417,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
+   "x": 0.6197,
+   "y": 0.4673,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1994.0
+  },
+  {
+   "x": 0.696,
+   "y": 0.4898,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1997.0
+  },
+  {
+   "x": 0.6474,
+   "y": 0.551,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1997.0
+  },
+  {
+   "x": 0.7104,
+   "y": 0.4203,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 1997.0
+  },
+  {
+   "x": 0.5584,
+   "y": 0.4683,
+   "group": "ALGAS",
+   "comuna": "CURACO DE VELEZ",
    "year": 1996.0
   },
   {
-   "x": 0.4111,
-   "y": 0.5126,
-   "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1987.0
-  },
-  {
-   "x": 0.6362,
-   "y": 0.4068,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "DALCAHUE",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5538,
-   "y": 0.5108,
-   "group": "ALGAS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.564,
-   "y": 0.5131,
-   "group": "ALGAS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6696,
-   "y": 0.5513,
+   "x": 0.4693,
+   "y": 0.5762,
    "group": "MOLUSCOS",
-   "comuna": "CASTRO",
+   "comuna": "PUQUELDON",
    "year": 2006.0
   },
   {
-   "x": 0.4645,
-   "y": 0.5285,
+   "x": 0.4886,
+   "y": 0.5527,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "PUQUELDON",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4357,
+   "y": 0.5549,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "PUQUELDON",
+   "year": 2007.0
+  },
+  {
+   "x": 0.4169,
+   "y": 0.5673,
    "group": "SALMONES",
-   "comuna": "CASTRO",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4578,
+   "y": 0.5782,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
    "year": 1989.0
   },
   {
-   "x": 0.5709,
-   "y": 0.4127,
+   "x": 0.6792,
+   "y": 0.4031,
    "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
+   "comuna": "QUEMCHI",
+   "year": 2004.0
   },
   {
-   "x": 0.5761,
-   "y": 0.4118,
+   "x": 0.6794,
+   "y": 0.4058,
    "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
+   "comuna": "QUEMCHI",
+   "year": 2004.0
   },
   {
-   "x": 0.5929,
-   "y": 0.4143,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
+   "x": 0.8707,
+   "y": 0.4276,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 2006.0
   },
   {
-   "x": 0.5535,
-   "y": 0.4243,
+   "x": 0.6366,
+   "y": 0.5409,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1996.0
+  },
+  {
+   "x": 0.4915,
+   "y": 0.4559,
    "group": "ABALONES o EQUINODERMOS",
    "comuna": "DALCAHUE",
    "year": 2000.0
   },
   {
-   "x": 0.6823,
-   "y": 0.5525,
+   "x": 0.5434,
+   "y": 0.4414,
    "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1997.0
+   "comuna": "DALCAHUE",
+   "year": 2003.0
   },
   {
-   "x": 0.52,
-   "y": 0.5333,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2008.0
-  },
-  {
-   "x": 0.7862,
-   "y": 0.3947,
-   "group": "ALGAS",
+   "x": 0.5911,
+   "y": 0.4971,
+   "group": "SALMONES",
    "comuna": "QUEMCHI",
-   "year": 2009.0
+   "year": 1998.0
   },
   {
-   "x": 0.5597,
-   "y": 0.4198,
+   "x": 0.5075,
+   "y": 0.5508,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
+   "year": 1989.0
+  },
+  {
+   "x": 0.6904,
+   "y": 0.4678,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4211,
+   "y": 0.5376,
    "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2006.0
+   "comuna": "CASTRO",
+   "year": 2003.0
   },
   {
-   "x": 0.62,
-   "y": 0.4152,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
+   "x": 0.4235,
+   "y": 0.5624,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
+   "year": 1995.0
   },
   {
-   "x": 0.4775,
-   "y": 0.5418,
+   "x": 0.5004,
+   "y": 0.4873,
+   "group": "SALMONES",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1996.0
+  },
+  {
+   "x": 0.517,
+   "y": 0.5866,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
-   "year": 2004.0
+   "year": 2002.0
   },
   {
-   "x": 0.6987,
-   "y": 0.5417,
+   "x": 0.7662,
+   "y": 0.5016,
    "group": "SALMONES",
    "comuna": "QUINCHAO",
    "year": 1995.0
   },
   {
-   "x": 0.774,
-   "y": 0.4913,
+   "x": 0.7725,
+   "y": 0.5027,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
-   "year": 2005.0
+   "year": 2003.0
   },
   {
-   "x": 0.5254,
-   "y": 0.5706,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2012.0
-  },
-  {
-   "x": 0.5511,
-   "y": 0.4904,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6113,
-   "y": 0.5037,
+   "x": 0.5812,
+   "y": 0.5154,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
-   "year": 2008.0
+   "year": 1999.0
   },
   {
-   "x": 0.6022,
-   "y": 0.5447,
+   "x": 0.4713,
+   "y": 0.5753,
    "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CASTRO",
-   "year": 2008.0
-  },
-  {
-   "x": 0.4356,
-   "y": 0.5195,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5094,
-   "y": 0.5232,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2007.0
-  },
-  {
-   "x": 0.4864,
-   "y": 0.5251,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.661,
-   "y": 0.5485,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5609,
-   "y": 0.5322,
-   "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
-   "year": 2008.0
+   "year": 1999.0
   },
   {
-   "x": 0.5968,
-   "y": 0.4935,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5702,
-   "y": 0.4151,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5739,
-   "y": 0.4212,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2008.0
-  },
-  {
-   "x": 0.5803,
-   "y": 0.4205,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5869,
-   "y": 0.4191,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5621,
-   "y": 0.4231,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2008.0
-  },
-  {
-   "x": 0.5622,
-   "y": 0.4106,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2012.0
-  },
-  {
-   "x": 0.8397,
-   "y": 0.3768,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 2011.0
-  },
-  {
-   "x": 0.6567,
-   "y": 0.5283,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6395,
-   "y": 0.4848,
-   "group": "ALGAS",
-   "comuna": "QUINCHAO",
-   "year": 2010.0
-  },
-  {
-   "x": 0.5624,
-   "y": 0.4881,
+   "x": 0.4955,
+   "y": 0.4846,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5063,
-   "y": 0.5637,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2007.0
-  },
-  {
-   "x": 0.492,
-   "y": 0.5619,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2009.0
-  },
-  {
-   "x": 0.431,
-   "y": 0.5326,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6064,
-   "y": 0.493,
-   "group": "ALGAS",
-   "comuna": "QUINCHAO",
-   "year": 2007.0
-  },
-  {
-   "x": 0.6485,
-   "y": 0.5078,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2007.0
-  },
-  {
-   "x": 0.6174,
-   "y": 0.5043,
-   "group": "ALGAS",
-   "comuna": "QUINCHAO",
-   "year": 2008.0
-  },
-  {
-   "x": 0.4288,
-   "y": 0.5262,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5842,
-   "y": 0.4425,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.659,
-   "y": 0.5131,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6694,
-   "y": 0.5206,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.4269,
-   "y": 0.5004,
-   "group": "ALGAS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6021,
-   "y": 0.5451,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.4347,
-   "y": 0.5182,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.4799,
-   "y": 0.524,
-   "group": "ALGAS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.4962,
-   "y": 0.4801,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5215,
-   "y": 0.5017,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5684,
-   "y": 0.4127,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5665,
-   "y": 0.415,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "DALCAHUE",
-   "year": 2009.0
-  },
-  {
-   "x": 0.6668,
-   "y": 0.5239,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2008.0
-  },
-  {
-   "x": 0.6258,
-   "y": 0.557,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1988.0
-  },
-  {
-   "x": 0.7074,
-   "y": 0.5221,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 2012.0
-  },
-  {
-   "x": 0.5898,
-   "y": 0.4992,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2013.0
-  },
-  {
-   "x": 0.6606,
-   "y": 0.5136,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2009.0
-  },
-  {
-   "x": 0.6705,
-   "y": 0.5184,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
    "year": 2015.0
   },
   {
-   "x": 0.4283,
-   "y": 0.4982,
-   "group": "ALGAS",
-   "comuna": "CASTRO",
-   "year": 2014.0
+   "x": 0.5042,
+   "y": 0.5857,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
   },
   {
-   "x": 0.2296,
-   "y": 0.5582,
-   "group": "SALMONES",
-   "comuna": "CHONCHI",
+   "x": 0.8189,
+   "y": 0.4116,
+   "group": "MOLUSCOS",
+   "comuna": "QUEMCHI",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4658,
+   "y": 0.576,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.482,
+   "y": 0.5775,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4473,
+   "y": 0.555,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4956,
+   "y": 0.4622,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5905,
+   "y": 0.4392,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1995.0
+  },
+  {
+   "x": 0.591,
+   "y": 0.4397,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
    "year": 1991.0
   },
   {
-   "x": 0.2521,
-   "y": 0.5623,
-   "group": "SALMONES",
-   "comuna": "CHONCHI",
-   "year": 1991.0
-  },
-  {
-   "x": 0.3903,
-   "y": 0.6434,
-   "group": "SALMONES",
-   "comuna": "CHONCHI",
-   "year": 1992.0
-  },
-  {
-   "x": 0.6234,
-   "y": 0.1233,
-   "group": "SALMONES",
-   "comuna": "ANCUD",
-   "year": 1992.0
-  },
-  {
-   "x": 0.7774,
-   "y": 0.4029,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 1993.0
-  },
-  {
-   "x": 0.6679,
-   "y": 0.5271,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2007.0
-  },
-  {
-   "x": 0.5285,
-   "y": 0.5199,
-   "group": "SALMONES",
-   "comuna": "CASTRO",
-   "year": 1987.0
-  },
-  {
-   "x": 0.5482,
-   "y": 0.4232,
-   "group": "SALMONES",
-   "comuna": "DALCAHUE",
-   "year": 1992.0
-  },
-  {
-   "x": 0.5641,
-   "y": 0.1609,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5485,
-   "y": 0.1682,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "ANCUD",
-   "year": 1990.0
-  },
-  {
-   "x": 0.5491,
-   "y": 0.1676,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "ANCUD",
-   "year": 1990.0
-  },
-  {
-   "x": 0.563,
-   "y": 0.1646,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 1999.0
-  },
-  {
-   "x": 0.766,
-   "y": 0.5007,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2011.0
-  },
-  {
-   "x": 0.6911,
-   "y": 0.5095,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUINCHAO",
-   "year": 2011.0
-  },
-  {
-   "x": 0.6571,
-   "y": 0.5117,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6417,
-   "y": 0.4127,
+   "x": 0.6044,
+   "y": 0.4387,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
-   "year": 2006.0
+   "year": 1996.0
   },
   {
-   "x": 0.7887,
-   "y": 0.399,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 1993.0
-  },
-  {
-   "x": 0.8518,
-   "y": 0.3705,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 1993.0
-  },
-  {
-   "x": 0.531,
-   "y": 0.52,
-   "group": "SALMONES",
+   "x": 0.47,
+   "y": 0.504,
+   "group": "MOLUSCOS",
    "comuna": "CASTRO",
-   "year": 1987.0
+   "year": 2001.0
   },
   {
-   "x": 0.5311,
-   "y": 0.5193,
-   "group": "SALMONES",
+   "x": 0.4972,
+   "y": 0.5365,
+   "group": "MOLUSCOS",
    "comuna": "CASTRO",
-   "year": 1987.0
+   "year": 1999.0
   },
   {
-   "x": 0.2987,
-   "y": 0.0312,
-   "group": "SALMONES",
-   "comuna": "ANCUD",
-   "year": 2002.0
-  },
-  {
-   "x": 0.28,
-   "y": 0.0545,
+   "x": 0.4816,
+   "y": 0.5762,
    "group": "MOLUSCOS",
-   "comuna": "ANCUD",
+   "comuna": "PUQUELDON",
    "year": 2001.0
   },
   {
-   "x": 0.3779,
-   "y": 0.1029,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 2005.0
-  },
-  {
-   "x": 0.4349,
-   "y": 0.8755,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2004.0
-  },
-  {
-   "x": 0.4971,
-   "y": 0.8859,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.4589,
-   "y": 0.8864,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2004.0
-  },
-  {
-   "x": 0.3998,
-   "y": 0.9532,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.3944,
-   "y": 0.9296,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5047,
-   "y": 0.9041,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4732,
-   "y": 0.9011,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2006.0
-  },
-  {
-   "x": 0.4916,
-   "y": 0.8699,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.4931,
-   "y": 0.8637,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4699,
-   "y": 0.8987,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2004.0
-  },
-  {
-   "x": 0.4544,
-   "y": 0.8895,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4639,
-   "y": 0.8932,
+   "x": 0.5106,
+   "y": 0.584,
    "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2004.0
-  },
-  {
-   "x": 0.621,
-   "y": 0.8756,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5354,
-   "y": 0.8813,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
+   "comuna": "PUQUELDON",
    "year": 1999.0
   },
   {
-   "x": 0.433,
-   "y": 0.8319,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
+   "x": 0.7343,
+   "y": 0.5087,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1995.0
   },
   {
-   "x": 0.5617,
-   "y": 0.845,
+   "x": 0.6105,
+   "y": 0.4847,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 2001.0
+  },
+  {
+   "x": 0.4404,
+   "y": 0.545,
    "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5155,
-   "y": 0.738,
-   "group": "SALMONES",
-   "comuna": "QUEILEN",
-   "year": 1997.0
-  },
-  {
-   "x": 0.435,
-   "y": 0.8269,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4364,
-   "y": 0.8246,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4682,
-   "y": 0.8418,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.6541,
-   "y": 0.807,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5827,
-   "y": 0.6911,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5605,
-   "y": 0.803,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5708,
-   "y": 0.8054,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4797,
-   "y": 0.8435,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4608,
-   "y": 0.8424,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
+   "comuna": "CASTRO",
    "year": 2000.0
   },
   {
-   "x": 0.5231,
-   "y": 0.7873,
+   "x": 0.4182,
+   "y": 0.5341,
    "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5283,
-   "y": 0.8493,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.4342,
-   "y": 0.8323,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5473,
-   "y": 0.7509,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
+   "comuna": "CASTRO",
    "year": 2000.0
   },
   {
-   "x": 0.5208,
-   "y": 0.7894,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.4781,
-   "y": 0.8442,
+   "x": 0.4052,
+   "y": 0.5313,
    "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5704,
-   "y": 0.8721,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5089,
-   "y": 0.7372,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
+   "comuna": "CASTRO",
    "year": 1999.0
   },
   {
-   "x": 0.5487,
-   "y": 0.857,
+   "x": 0.4893,
+   "y": 0.4638,
    "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
+   "comuna": "CURACO DE VELEZ",
+   "year": 2003.0
   },
   {
-   "x": 0.5488,
-   "y": 0.859,
+   "x": 0.5468,
+   "y": 0.4652,
    "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
+   "comuna": "CURACO DE VELEZ",
+   "year": 2003.0
   },
   {
-   "x": 0.5486,
-   "y": 0.8548,
+   "x": 0.5441,
+   "y": 0.466,
    "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2004.0
-  },
-  {
-   "x": 0.4196,
-   "y": 0.8251,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4195,
-   "y": 0.8234,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4329,
-   "y": 0.8299,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4279,
-   "y": 0.8245,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5617,
-   "y": 0.8701,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4169,
-   "y": 0.826,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4365,
-   "y": 0.8278,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5241,
-   "y": 0.7849,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.4309,
-   "y": 0.8309,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4269,
-   "y": 0.8289,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4813,
-   "y": 0.8443,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
+   "comuna": "CURACO DE VELEZ",
    "year": 2002.0
   },
   {
    "x": 0.5467,
-   "y": 0.7556,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4359,
-   "y": 0.827,
+   "y": 0.4672,
    "group": "MOLUSCOS",
-   "comuna": "QUELLON",
+   "comuna": "CURACO DE VELEZ",
    "year": 2003.0
   },
   {
-   "x": 0.4326,
-   "y": 0.8238,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4239,
-   "y": 0.8285,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4184,
-   "y": 0.8281,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4221,
-   "y": 0.8415,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5984,
-   "y": 0.8596,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.4162,
-   "y": 0.8285,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2004.0
-  },
-  {
-   "x": 0.4215,
-   "y": 0.8264,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4258,
-   "y": 0.8244,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4217,
-   "y": 0.8245,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4153,
-   "y": 0.8356,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4413,
-   "y": 0.84,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4882,
-   "y": 0.8474,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5179,
-   "y": 0.7403,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5055,
-   "y": 0.7349,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5212,
-   "y": 0.8614,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5505,
-   "y": 0.8687,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2004.0
-  },
-  {
-   "x": 0.543,
-   "y": 0.8421,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5035,
-   "y": 0.7278,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.4209,
-   "y": 0.831,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4136,
-   "y": 0.8313,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.612,
-   "y": 0.6847,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4344,
-   "y": 0.8299,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5796,
-   "y": 0.8694,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4852,
-   "y": 0.8455,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4273,
-   "y": 0.8312,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5451,
-   "y": 0.7503,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5659,
-   "y": 0.87,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.6049,
-   "y": 0.6988,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.6101,
-   "y": 0.6927,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5445,
-   "y": 0.6933,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2008.0
-  },
-  {
-   "x": 0.6013,
-   "y": 0.6925,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2001.0
-  },
-  {
-   "x": 0.4328,
-   "y": 0.8258,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4706,
-   "y": 0.8412,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4772,
-   "y": 0.8423,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4739,
-   "y": 0.8418,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2000.0
-  },
-  {
-   "x": 0.435,
-   "y": 0.8239,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4353,
-   "y": 0.8254,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4204,
-   "y": 0.8283,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4738,
-   "y": 0.8434,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4684,
-   "y": 0.8431,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.4705,
-   "y": 0.8425,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5502,
-   "y": 0.8436,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5837,
-   "y": 0.6921,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.7361,
-   "y": 0.7717,
-   "group": "SALMONES",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.6534,
-   "y": 0.759,
-   "group": "SALMONES",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.5883,
-   "y": 0.6891,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5855,
-   "y": 0.6926,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5866,
-   "y": 0.6903,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5356,
-   "y": 0.693,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.5673,
-   "y": 0.6926,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.608,
-   "y": 0.7018,
-   "group": "SALMONES",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.6742,
-   "y": 0.7189,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.7688,
-   "y": 0.7839,
-   "group": "SALMONES",
-   "comuna": "QUEILEN",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5235,
-   "y": 0.7247,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4771,
-   "y": 0.5858,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4811,
-   "y": 0.5821,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4761,
-   "y": 0.5851,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CHONCHI",
-   "year": 2004.0
-  },
-  {
-   "x": 0.48,
-   "y": 0.5776,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2004.0
-  },
-  {
-   "x": 0.546,
-   "y": 0.5909,
+   "x": 0.5116,
+   "y": 0.5827,
    "group": "MOLUSCOS",
    "comuna": "PUQUELDON",
    "year": 2002.0
   },
   {
-   "x": 0.6532,
-   "y": 0.6973,
-   "group": "SALMONES",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.61,
-   "y": 0.6822,
-   "group": "ALGAS",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5181,
-   "y": 0.7222,
+   "x": 0.423,
+   "y": 0.5593,
    "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5246,
+   "y": 0.5461,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5549,
+   "y": 0.4387,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1998.0
+  },
+  {
+   "x": 0.621,
+   "y": 0.5271,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1992.0
+  },
+  {
+   "x": 0.6558,
+   "y": 0.4337,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 1991.0
+  },
+  {
+   "x": 0.8489,
+   "y": 0.4386,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 1991.0
+  },
+  {
+   "x": 0.4726,
+   "y": 0.5404,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1989.0
+  },
+  {
+   "x": 0.5417,
+   "y": 0.5513,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
+   "year": 1993.0
+  },
+  {
+   "x": 0.5511,
+   "y": 0.467,
+   "group": "SALMONES",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4989,
+   "y": 0.4554,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4183,
+   "y": 0.566,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 1991.0
+  },
+  {
+   "x": 0.4861,
+   "y": 0.5172,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1991.0
+  },
+  {
+   "x": 0.4577,
+   "y": 0.557,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4961,
+   "y": 0.4584,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 1987.0
+  },
+  {
+   "x": 0.5036,
+   "y": 0.4562,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 1987.0
+  },
+  {
+   "x": 0.5422,
+   "y": 0.5109,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1995.0
+  },
+  {
+   "x": 0.5214,
+   "y": 0.5349,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2000.0
+  },
+  {
+   "x": 0.393,
+   "y": 0.5588,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1995.0
+  },
+  {
+   "x": 0.3952,
+   "y": 0.5587,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2000.0
+  },
+  {
+   "x": 0.466,
+   "y": 0.5088,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
    "year": 1999.0
   },
   {
-   "x": 0.5274,
-   "y": 0.6077,
+   "x": 0.4984,
+   "y": 0.4856,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5219,
+   "y": 0.5463,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
+   "year": 1996.0
+  },
+  {
+   "x": 0.676,
+   "y": 0.5514,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1998.0
+  },
+  {
+   "x": 0.7605,
+   "y": 0.4066,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 1993.0
+  },
+  {
+   "x": 0.5022,
+   "y": 0.462,
    "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2006.0
+   "comuna": "CURACO DE VELEZ",
+   "year": 2000.0
+  },
+  {
+   "x": 0.6324,
+   "y": 0.5285,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2002.0
+  },
+  {
+   "x": 0.62,
+   "y": 0.5056,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1999.0
+  },
+  {
+   "x": 0.7714,
+   "y": 0.549,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1998.0
   },
   {
    "x": 0.5353,
-   "y": 0.6125,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5423,
-   "y": 0.7267,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUEILEN",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5261,
-   "y": 0.688,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5437,
-   "y": 0.5791,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5096,
-   "y": 0.594,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5092,
-   "y": 0.6005,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CHONCHI",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4755,
-   "y": 0.5862,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
+   "y": 0.5266,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
    "year": 1998.0
   },
   {
-   "x": 0.4813,
-   "y": 0.589,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
+   "x": 0.7394,
+   "y": 0.5755,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
    "year": 2001.0
   },
   {
-   "x": 0.4787,
-   "y": 0.584,
+   "x": 0.7643,
+   "y": 0.5728,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1996.0
+  },
+  {
+   "x": 0.5283,
+   "y": 0.4621,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5609,
+   "y": 0.4387,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1996.0
+  },
+  {
+   "x": 0.7366,
+   "y": 0.4282,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 1991.0
+  },
+  {
+   "x": 0.5009,
+   "y": 0.457,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 1987.0
+  },
+  {
+   "x": 0.509,
+   "y": 0.455,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 1987.0
+  },
+  {
+   "x": 0.7395,
+   "y": 0.4769,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1998.0
+  },
+  {
+   "x": 0.3986,
+   "y": 0.5531,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
    "year": 1998.0
   },
   {
-   "x": 0.4841,
-   "y": 0.5839,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2002.0
+   "x": 0.6558,
+   "y": 0.5273,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1998.0
   },
   {
-   "x": 0.4885,
-   "y": 0.5846,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2002.0
+   "x": 0.7208,
+   "y": 0.5649,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1995.0
   },
   {
-   "x": 0.5509,
-   "y": 0.5772,
-   "group": "MOLUSCOS",
+   "x": 0.4264,
+   "y": 0.5573,
+   "group": "SALMONES",
    "comuna": "PUQUELDON",
-   "year": 2005.0
+   "year": 1997.0
   },
   {
-   "x": 0.5605,
-   "y": 0.5795,
-   "group": "MOLUSCOS",
+   "x": 0.5642,
+   "y": 0.4393,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 1991.0
+  },
+  {
+   "x": 0.487,
+   "y": 0.5789,
+   "group": "SALMONES",
    "comuna": "PUQUELDON",
-   "year": 2003.0
+   "year": 1989.0
   },
   {
-   "x": 0.4914,
-   "y": 0.5899,
+   "x": 0.4123,
+   "y": 0.5405,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
    "year": 1999.0
   },
   {
-   "x": 0.4873,
-   "y": 0.5884,
+   "x": 0.4905,
+   "y": 0.5798,
    "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CHONCHI",
+   "comuna": "PUQUELDON",
    "year": 2003.0
   },
   {
-   "x": 0.4792,
-   "y": 0.5862,
+   "x": 0.4878,
+   "y": 0.5778,
    "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2000.0
+   "comuna": "PUQUELDON",
+   "year": 2003.0
   },
   {
-   "x": 0.4784,
-   "y": 0.587,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CHONCHI",
-   "year": 1996.0
+   "x": 0.5628,
+   "y": 0.5765,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1992.0
   },
   {
-   "x": 0.4804,
-   "y": 0.5875,
+   "x": 0.4671,
+   "y": 0.5747,
    "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
+   "comuna": "PUQUELDON",
+   "year": 1988.0
+  },
+  {
+   "x": 0.4841,
+   "y": 0.4575,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
    "year": 2004.0
   },
   {
-   "x": 0.5428,
-   "y": 0.5903,
+   "x": 0.4665,
+   "y": 0.5753,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5573,
+   "y": 0.4383,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5546,
+   "y": 0.5109,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5033,
+   "y": 0.5816,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.4684,
+   "y": 0.5752,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4638,
+   "y": 0.5755,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4315,
+   "y": 0.5759,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
+   "year": 1993.0
+  },
+  {
+   "x": 0.5103,
+   "y": 0.549,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5374,
+   "y": 0.5715,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
+   "year": 1989.0
+  },
+  {
+   "x": 0.5291,
+   "y": 0.5864,
    "group": "SALMONES",
    "comuna": "PUQUELDON",
    "year": null
   },
   {
-   "x": 0.545,
-   "y": 0.5905,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5466,
-   "y": 0.5899,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5458,
-   "y": 0.5861,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5457,
-   "y": 0.5821,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5397,
-   "y": 0.5766,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4881,
-   "y": 0.5803,
+   "x": 0.3955,
+   "y": 0.5597,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4843,
-   "y": 0.587,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4798,
-   "y": 0.5885,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CHONCHI",
-   "year": 2005.0
-  },
-  {
-   "x": 0.4765,
-   "y": 0.5818,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CHONCHI",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5405,
-   "y": 0.5831,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "PUQUELDON",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5673,
-   "y": 0.578,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5332,
-   "y": 0.5755,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5425,
-   "y": 0.5862,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.542,
-   "y": 0.5764,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5813,
-   "y": 0.5791,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.6079,
-   "y": 0.6916,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.6093,
-   "y": 0.6964,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
    "year": 1996.0
   },
   {
-   "x": 0.6074,
-   "y": 0.6924,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.6098,
-   "y": 0.6884,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5858,
-   "y": 0.6913,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5799,
-   "y": 0.692,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5818,
-   "y": 0.6894,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2000.0
-  },
-  {
-   "x": 0.6102,
-   "y": 0.6922,
+   "x": 0.3956,
+   "y": 0.5533,
    "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5894,
-   "y": 0.6904,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.483,
-   "y": 0.5884,
-   "group": "MOLUSCOS",
    "comuna": "CHONCHI",
-   "year": 2004.0
-  },
-  {
-   "x": 0.5581,
-   "y": 0.5797,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5405,
-   "y": 0.5794,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5272,
-   "y": 0.5751,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
    "year": 2002.0
   },
   {
-   "x": 0.5196,
-   "y": 0.6106,
+   "x": 0.3947,
+   "y": 0.5545,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CHONCHI",
+   "year": 1995.0
+  },
+  {
+   "x": 0.4017,
+   "y": 0.5499,
    "group": "MOLUSCOS",
    "comuna": "CHONCHI",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5091,
-   "y": 0.5976,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1998.0
-  },
-  {
-   "x": 0.51,
-   "y": 0.6036,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5489,
-   "y": 0.1735,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2010.0
-  },
-  {
-   "x": 0.564,
-   "y": 0.4363,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2010.0
-  },
-  {
-   "x": 0.5673,
-   "y": 0.174,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
    "year": 1997.0
   },
   {
-   "x": 0.5619,
-   "y": 0.1647,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "ANCUD",
-   "year": 2000.0
+   "x": 0.6101,
+   "y": 0.545,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1997.0
   },
   {
-   "x": 0.6399,
-   "y": 0.4062,
+   "x": 0.4995,
+   "y": 0.5335,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 1995.0
+  },
+  {
+   "x": 0.511,
+   "y": 0.5205,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4801,
+   "y": 0.5135,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4945,
+   "y": 0.5192,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 1997.0
+  },
+  {
+   "x": 0.5185,
+   "y": 0.4531,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 1992.0
+  },
+  {
+   "x": 0.5267,
+   "y": 0.4486,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 1998.0
   },
   {
-   "x": 0.4396,
-   "y": 0.5235,
+   "x": 0.534,
+   "y": 0.4469,
    "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1996.0
-  },
-  {
-   "x": 0.444,
-   "y": 0.526,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
+   "comuna": "DALCAHUE",
    "year": 2000.0
   },
   {
-   "x": 0.4106,
-   "y": 0.5436,
+   "x": 0.4992,
+   "y": 0.4627,
    "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1996.0
+   "comuna": "CURACO DE VELEZ",
+   "year": 2001.0
   },
   {
-   "x": 0.5109,
-   "y": 0.4315,
+   "x": 0.5772,
+   "y": 0.4821,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1993.0
+  },
+  {
+   "x": 0.6109,
+   "y": 0.4874,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2003.0
+  },
+  {
+   "x": 0.6522,
+   "y": 0.5519,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2004.0
+  },
+  {
+   "x": 0.532,
+   "y": 0.4477,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5375,
+   "y": 0.4421,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5373,
+   "y": 0.4435,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5408,
+   "y": 0.4375,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1997.0
+  },
+  {
+   "x": 0.5457,
+   "y": 0.4373,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2000.0
   },
   {
    "x": 0.5613,
-   "y": 0.413,
+   "y": 0.4381,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
-   "year": 1996.0
-  },
-  {
-   "x": 0.7839,
-   "y": 0.5005,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4488,
-   "y": 0.5294,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4291,
-   "y": 0.533,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5612,
-   "y": 0.4392,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2008.0
-  },
-  {
-   "x": 0.5166,
-   "y": 0.43,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5705,
-   "y": 0.4387,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5919,
-   "y": 0.1358,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2009.0
-  },
-  {
-   "x": 0.6133,
-   "y": 0.1352,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5934,
-   "y": 0.131,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 2006.0
-  },
-  {
-   "x": 0.589,
-   "y": 0.1324,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 2007.0
-  },
-  {
-   "x": 0.5914,
-   "y": 0.1315,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 2010.0
-  },
-  {
-   "x": 0.5171,
-   "y": 0.0994,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2003.0
-  },
-  {
-   "x": 0.2213,
-   "y": 0.0536,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 2023.0
-  },
-  {
-   "x": 0.6945,
-   "y": 0.3325,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5666,
-   "y": 0.4904,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2008.0
-  },
-  {
-   "x": 0.5885,
-   "y": 0.4967,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.555,
-   "y": 0.4897,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2010.0
-  },
-  {
-   "x": 0.5986,
-   "y": 0.496,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.1546,
-   "y": 0.9349,
-   "group": "ALGAS",
-   "comuna": "QUELLON",
-   "year": 1993.0
-  },
-  {
-   "x": 0.5878,
-   "y": 0.4936,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5318,
-   "y": 0.4881,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6625,
-   "y": 0.513,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.586,
-   "y": 0.4968,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6624,
-   "y": 0.5112,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6521,
-   "y": 0.5094,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5373,
-   "y": 0.4873,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2006.0
-  },
-  {
-   "x": 0.8846,
-   "y": 0.3704,
-   "group": "ALGAS",
-   "comuna": "QUEMCHI",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5908,
-   "y": 0.4937,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5946,
-   "y": 0.4954,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2006.0
-  },
-  {
-   "x": 0.8722,
-   "y": 0.3689,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
    "year": 1995.0
   },
   {
-   "x": 0.8713,
-   "y": 0.3782,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 1993.0
-  },
-  {
-   "x": 0.5474,
-   "y": 0.4914,
+   "x": 0.571,
+   "y": 0.4394,
    "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2007.0
-  },
-  {
-   "x": 0.6432,
-   "y": 0.5096,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6592,
-   "y": 0.5085,
-   "group": "ALGAS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5888,
-   "y": 0.4915,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6541,
-   "y": 0.511,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5884,
-   "y": 0.4951,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6364,
-   "y": 0.5093,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2008.0
-  },
-  {
-   "x": 0.7396,
-   "y": 0.5481,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1999.0
-  },
-  {
-   "x": 0.6241,
-   "y": 0.4154,
-   "group": "SALMONES",
    "comuna": "DALCAHUE",
    "year": 2000.0
   },
   {
-   "x": 0.5676,
-   "y": 0.5127,
+   "x": 0.667,
+   "y": 0.5533,
+   "group": "ALGAS",
+   "comuna": "QUINCHAO",
+   "year": 2001.0
+  },
+  {
+   "x": 0.4088,
+   "y": 0.5491,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4877,
+   "y": 0.4574,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5837,
+   "y": 0.491,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2008.0
+  },
+  {
+   "x": 0.4689,
+   "y": 0.5087,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4898,
+   "y": 0.5176,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2006.0
   },
   {
-   "x": 0.3031,
-   "y": 0.562,
+   "x": 0.6518,
+   "y": 0.5365,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 1999.0
+  },
+  {
+   "x": 0.6532,
+   "y": 0.5364,
+   "group": "ALGAS",
+   "comuna": "QUINCHAO",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5618,
+   "y": 0.5113,
+   "group": "SALMONES",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1998.0
+  },
+  {
+   "x": 0.518,
+   "y": 0.5095,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2000.0
+  },
+  {
+   "x": 0.494,
+   "y": 0.4823,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5204,
+   "y": 0.5117,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5107,
+   "y": 0.5078,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1999.0
+  },
+  {
+   "x": 0.6784,
+   "y": 0.4113,
+   "group": "MOLUSCOS",
+   "comuna": "QUEMCHI",
+   "year": 2006.0
+  },
+  {
+   "x": 0.6406,
+   "y": 0.5363,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5128,
+   "y": 0.5096,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4695,
+   "y": 0.5758,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5555,
+   "y": 0.5101,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5163,
+   "y": 0.5075,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5439,
+   "y": 0.5088,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2010.0
+  },
+  {
+   "x": 0.5286,
+   "y": 0.5066,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5442,
+   "y": 0.5099,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2010.0
+  },
+  {
+   "x": 0.4883,
+   "y": 0.4561,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2002.0
+  },
+  {
+   "x": 0.7969,
+   "y": 0.4642,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5434,
+   "y": 0.4432,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5749,
+   "y": 0.4415,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2004.0
+  },
+  {
+   "x": 0.6387,
+   "y": 0.4897,
+   "group": "ALGAS",
+   "comuna": "QUINCHAO",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4942,
+   "y": 0.4633,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2004.0
+  },
+  {
+   "x": 0.6406,
+   "y": 0.5338,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4812,
+   "y": 0.5548,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4988,
+   "y": 0.456,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5093,
+   "y": 0.5859,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5436,
+   "y": 0.4374,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4275,
+   "y": 0.5426,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CASTRO",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4288,
+   "y": 0.544,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1989.0
+  },
+  {
+   "x": 0.5035,
+   "y": 0.4552,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5013,
+   "y": 0.486,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2002.0
+  },
+  {
+   "x": 0.6582,
+   "y": 0.5525,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2001.0
+  },
+  {
+   "x": 0.5049,
+   "y": 0.4542,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4108,
+   "y": 0.5493,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4792,
+   "y": 0.4643,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2004.0
+  },
+  {
+   "x": 0.512,
+   "y": 0.5482,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.8455,
+   "y": 0.3973,
+   "group": "MOLUSCOS",
+   "comuna": "QUEMCHI",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4202,
+   "y": 0.536,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4126,
+   "y": 0.544,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2003.0
+  },
+  {
+   "x": 0.498,
+   "y": 0.4566,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2003.0
+  },
+  {
+   "x": 0.6182,
+   "y": 0.4352,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5853,
+   "y": 0.516,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4984,
+   "y": 0.5529,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4529,
+   "y": 0.5434,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4854,
+   "y": 0.5395,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1989.0
+  },
+  {
+   "x": 0.4896,
+   "y": 0.5543,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.3936,
+   "y": 0.5569,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1996.0
+  },
+  {
+   "x": 0.3949,
+   "y": 0.5297,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1987.0
+  },
+  {
+   "x": 0.6107,
+   "y": 0.4328,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "DALCAHUE",
+   "year": 2001.0
+  },
+  {
+   "x": 0.5318,
+   "y": 0.528,
+   "group": "ALGAS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5416,
+   "y": 0.5302,
+   "group": "ALGAS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.6429,
+   "y": 0.5657,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4462,
+   "y": 0.5441,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1989.0
+  },
+  {
+   "x": 0.5472,
+   "y": 0.4388,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5522,
+   "y": 0.438,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5686,
+   "y": 0.44,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5305,
+   "y": 0.4496,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.655,
+   "y": 0.5669,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4994,
+   "y": 0.5489,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2008.0
+  },
+  {
+   "x": 0.7588,
+   "y": 0.4217,
+   "group": "ALGAS",
+   "comuna": "QUEMCHI",
+   "year": 2009.0
+  },
+  {
+   "x": 0.5364,
+   "y": 0.4454,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5949,
+   "y": 0.4406,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4586,
+   "y": 0.5566,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.6708,
+   "y": 0.5569,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1995.0
+  },
+  {
+   "x": 0.743,
+   "y": 0.5103,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5043,
+   "y": 0.5836,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2012.0
+  },
+  {
+   "x": 0.5292,
+   "y": 0.5093,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5869,
+   "y": 0.5217,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2008.0
+  },
+  {
+   "x": 0.5781,
+   "y": 0.5596,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CASTRO",
+   "year": 2008.0
+  },
+  {
+   "x": 0.4185,
+   "y": 0.5358,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4894,
+   "y": 0.5393,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2007.0
+  },
+  {
+   "x": 0.4673,
+   "y": 0.541,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.6346,
+   "y": 0.5631,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5386,
+   "y": 0.5479,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2008.0
+  },
+  {
+   "x": 0.5729,
+   "y": 0.5123,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5465,
+   "y": 0.441,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5502,
+   "y": 0.4465,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2008.0
+  },
+  {
+   "x": 0.5564,
+   "y": 0.4458,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5628,
+   "y": 0.4445,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5387,
+   "y": 0.4483,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2008.0
+  },
+  {
+   "x": 0.5386,
+   "y": 0.437,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2012.0
+  },
+  {
+   "x": 0.8134,
+   "y": 0.4057,
+   "group": "MOLUSCOS",
+   "comuna": "QUEMCHI",
+   "year": 2011.0
+  },
+  {
+   "x": 0.6304,
+   "y": 0.5445,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.614,
+   "y": 0.5043,
+   "group": "ALGAS",
+   "comuna": "QUINCHAO",
+   "year": 2010.0
+  },
+  {
+   "x": 0.54,
+   "y": 0.5073,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.486,
+   "y": 0.5773,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2007.0
+  },
+  {
+   "x": 0.4723,
+   "y": 0.5755,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2009.0
+  },
+  {
+   "x": 0.414,
+   "y": 0.5481,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5822,
+   "y": 0.5118,
+   "group": "ALGAS",
+   "comuna": "QUINCHAO",
+   "year": 2007.0
+  },
+  {
+   "x": 0.6226,
+   "y": 0.5256,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2007.0
+  },
+  {
+   "x": 0.5927,
+   "y": 0.5223,
+   "group": "ALGAS",
+   "comuna": "QUINCHAO",
+   "year": 2008.0
+  },
+  {
+   "x": 0.4119,
+   "y": 0.5421,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5604,
+   "y": 0.4657,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.6327,
+   "y": 0.5305,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.6426,
+   "y": 0.5375,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4101,
+   "y": 0.5183,
+   "group": "ALGAS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5781,
+   "y": 0.5601,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4176,
+   "y": 0.5346,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4611,
+   "y": 0.5399,
+   "group": "ALGAS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4763,
+   "y": 0.4999,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5009,
+   "y": 0.5195,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5448,
+   "y": 0.4389,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5429,
+   "y": 0.441,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "DALCAHUE",
+   "year": 2009.0
+  },
+  {
+   "x": 0.6401,
+   "y": 0.5404,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2008.0
+  },
+  {
+   "x": 0.6007,
+   "y": 0.571,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 1988.0
+  },
+  {
+   "x": 0.6791,
+   "y": 0.5388,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 2012.0
+  },
+  {
+   "x": 0.5663,
+   "y": 0.5175,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2013.0
+  },
+  {
+   "x": 0.6343,
+   "y": 0.5309,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2009.0
+  },
+  {
+   "x": 0.6437,
+   "y": 0.5354,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2015.0
+  },
+  {
+   "x": 0.4114,
+   "y": 0.5162,
+   "group": "ALGAS",
+   "comuna": "CASTRO",
+   "year": 2014.0
+  },
+  {
+   "x": 0.2177,
+   "y": 0.5775,
    "group": "SALMONES",
    "comuna": "CHONCHI",
    "year": 1991.0
   },
   {
-   "x": 0.6068,
-   "y": 0.7525,
+   "x": 0.2398,
+   "y": 0.5803,
    "group": "SALMONES",
-   "comuna": "QUEILEN",
-   "year": 2006.0
+   "comuna": "CHONCHI",
+   "year": 1991.0
   },
   {
-   "x": 0.566,
-   "y": 0.4137,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
+   "x": 0.3741,
+   "y": 0.6515,
+   "group": "SALMONES",
+   "comuna": "CHONCHI",
+   "year": 1992.0
   },
   {
-   "x": 0.5724,
-   "y": 0.8744,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2011.0
+   "x": 0.5626,
+   "y": 0.1555,
+   "group": "SALMONES",
+   "comuna": "ANCUD",
+   "year": 1992.0
   },
   {
-   "x": 0.5549,
-   "y": 0.8698,
+   "x": 0.7497,
+   "y": 0.4291,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 1993.0
+  },
+  {
+   "x": 0.6412,
+   "y": 0.5434,
    "group": "MOLUSCOS",
-   "comuna": "QUELLON",
+   "comuna": "QUINCHAO",
    "year": 2007.0
   },
   {
-   "x": 0.6935,
-   "y": 0.762,
+   "x": 0.5076,
+   "y": 0.5363,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1987.0
+  },
+  {
+   "x": 0.5253,
+   "y": 0.4486,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 1992.0
+  },
+  {
+   "x": 0.5104,
+   "y": 0.1975,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4968,
+   "y": 0.2065,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "ANCUD",
+   "year": 1990.0
+  },
+  {
+   "x": 0.4972,
+   "y": 0.2058,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "ANCUD",
+   "year": 1990.0
+  },
+  {
+   "x": 0.5105,
+   "y": 0.2016,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 1999.0
+  },
+  {
+   "x": 0.7353,
+   "y": 0.519,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2011.0
+  },
+  {
+   "x": 0.6635,
+   "y": 0.5272,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUINCHAO",
+   "year": 2011.0
+  },
+  {
+   "x": 0.6309,
+   "y": 0.5292,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.616,
+   "y": 0.4381,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2006.0
+  },
+  {
+   "x": 0.7611,
+   "y": 0.4256,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 1993.0
+  },
+  {
+   "x": 0.8259,
+   "y": 0.4001,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 1993.0
+  },
+  {
+   "x": 0.51,
+   "y": 0.5364,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1987.0
+  },
+  {
+   "x": 0.5101,
+   "y": 0.5358,
+   "group": "SALMONES",
+   "comuna": "CASTRO",
+   "year": 1987.0
+  },
+  {
+   "x": 0.2391,
+   "y": 0.1109,
+   "group": "SALMONES",
+   "comuna": "ANCUD",
+   "year": 2002.0
+  },
+  {
+   "x": 0.2266,
+   "y": 0.1374,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2001.0
+  },
+  {
+   "x": 0.3238,
+   "y": 0.1698,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4174,
+   "y": 0.8651,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4772,
+   "y": 0.8746,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4406,
+   "y": 0.875,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.3834,
+   "y": 0.9371,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1997.0
+  },
+  {
+   "x": 0.3782,
+   "y": 0.9154,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4847,
+   "y": 0.8913,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4543,
+   "y": 0.8886,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4719,
+   "y": 0.8598,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4732,
+   "y": 0.8542,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4512,
+   "y": 0.8864,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4363,
+   "y": 0.878,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4454,
+   "y": 0.8813,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5966,
+   "y": 0.865,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.514,
+   "y": 0.8704,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4154,
+   "y": 0.825,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5391,
+   "y": 0.8368,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4947,
+   "y": 0.7382,
    "group": "SALMONES",
    "comuna": "QUEILEN",
    "year": 1997.0
   },
   {
-   "x": 0.4871,
-   "y": 0.5901,
-   "group": "SALMONES",
-   "comuna": "CHONCHI",
-   "year": 1989.0
-  },
-  {
-   "x": 0.4908,
-   "y": 0.5888,
+   "x": 0.4173,
+   "y": 0.8204,
    "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2002.0
-  },
-  {
-   "x": 0.6686,
-   "y": 0.3208,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 2007.0
-  },
-  {
-   "x": 0.5089,
-   "y": 0.5342,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2009.0
-  },
-  {
-   "x": 0.6002,
-   "y": 0.5031,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2007.0
-  },
-  {
-   "x": 0.5897,
-   "y": 0.4147,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6766,
-   "y": 0.5011,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5758,
-   "y": 0.4981,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2007.0
-  },
-  {
-   "x": 0.4897,
-   "y": 0.5617,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2006.0
-  },
-  {
-   "x": 0.6419,
-   "y": 0.4065,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
+   "comuna": "QUELLON",
    "year": 1999.0
   },
   {
-   "x": 0.4152,
-   "y": 0.5393,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4145,
-   "y": 0.5361,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2017.0
-  },
-  {
-   "x": 0.6455,
-   "y": 0.4559,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2010.0
-  },
-  {
-   "x": 0.5334,
-   "y": 0.5746,
-   "group": "SALMONES",
-   "comuna": "PUQUELDON",
-   "year": 1995.0
-  },
-  {
-   "x": 0.6447,
-   "y": 0.4018,
-   "group": "ALGAS",
-   "comuna": "DALCAHUE",
-   "year": 2008.0
-  },
-  {
-   "x": 0.538,
-   "y": 0.4897,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2007.0
-  },
-  {
-   "x": 0.6572,
-   "y": 0.5127,
-   "group": "MOLUSCOS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5165,
-   "y": 0.496,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2009.0
-  },
-  {
-   "x": 0.426,
-   "y": 0.497,
-   "group": "ALGAS",
-   "comuna": "CASTRO",
-   "year": 2026.0
-  },
-  {
-   "x": 0.4248,
-   "y": 0.4982,
-   "group": "ALGAS",
-   "comuna": "CASTRO",
-   "year": 2026.0
-  },
-  {
-   "x": 0.6495,
-   "y": 0.3151,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 2012.0
-  },
-  {
-   "x": 0.9668,
-   "y": 0.3485,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 2004.0
-  },
-  {
-   "x": 0.2569,
-   "y": 0.0534,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": null
-  },
-  {
-   "x": 0.2604,
-   "y": 0.074,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 1998.0
-  },
-  {
-   "x": 0.7078,
-   "y": 0.3959,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 2005.0
-  },
-  {
-   "x": 0.9144,
-   "y": 0.3879,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5742,
-   "y": 0.4906,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2007.0
-  },
-  {
-   "x": 0.5239,
-   "y": 0.4895,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2005.0
-  },
-  {
-   "x": 0.559,
-   "y": 0.4897,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2006.0
-  },
-  {
-   "x": 0.2699,
-   "y": 0.0725,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2012.0
-  },
-  {
-   "x": 0.3844,
-   "y": 0.1005,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 2003.0
-  },
-  {
-   "x": 0.2898,
-   "y": 0.0248,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2002.0
-  },
-  {
-   "x": 0.2922,
-   "y": 0.032,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 2004.0
-  },
-  {
-   "x": 0.2605,
-   "y": 0.0547,
-   "group": "MOLUSCOS",
-   "comuna": "ANCUD",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5683,
-   "y": 0.5825,
-   "group": "MOLUSCOS",
-   "comuna": "PUQUELDON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5124,
-   "y": 0.6052,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4229,
-   "y": 0.5378,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2013.0
-  },
-  {
-   "x": 0.5634,
-   "y": 0.4121,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "DALCAHUE",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5753,
-   "y": 0.4167,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2012.0
-  },
-  {
-   "x": 0.594,
-   "y": 0.4191,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2005.0
-  },
-  {
-   "x": 0.4285,
-   "y": 0.4995,
-   "group": "ALGAS",
-   "comuna": "CASTRO",
-   "year": 2013.0
-  },
-  {
-   "x": 0.4246,
-   "y": 0.83,
+   "x": 0.4186,
+   "y": 0.8183,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2002.0
   },
   {
-   "x": 0.5643,
+   "x": 0.4493,
+   "y": 0.834,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.628,
+   "y": 0.8017,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5592,
+   "y": 0.6948,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5379,
+   "y": 0.7981,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5477,
+   "y": 0.8003,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4603,
+   "y": 0.8355,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4422,
+   "y": 0.8346,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5019,
+   "y": 0.7837,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.5071,
+   "y": 0.8409,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4165,
+   "y": 0.8254,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5252,
+   "y": 0.7501,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4996,
+   "y": 0.7856,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.4588,
+   "y": 0.8362,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5476,
+   "y": 0.8618,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4882,
+   "y": 0.7374,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5267,
+   "y": 0.8479,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5268,
+   "y": 0.8498,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5266,
+   "y": 0.8459,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4024,
+   "y": 0.8188,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4024,
+   "y": 0.8173,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4153,
+   "y": 0.8232,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4104,
+   "y": 0.8182,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5393,
+   "y": 0.86,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.3999,
+   "y": 0.8197,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4188,
+   "y": 0.8212,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5028,
+   "y": 0.7815,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.4134,
+   "y": 0.8241,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4095,
+   "y": 0.8223,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4618,
+   "y": 0.8363,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5246,
+   "y": 0.7544,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4181,
+   "y": 0.8205,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.415,
+   "y": 0.8176,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4066,
+   "y": 0.822,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4013,
+   "y": 0.8216,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4049,
+   "y": 0.8339,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5746,
+   "y": 0.8503,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.3991,
+   "y": 0.822,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4043,
+   "y": 0.82,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4084,
+   "y": 0.8181,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4045,
+   "y": 0.8183,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.3983,
+   "y": 0.8285,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4234,
+   "y": 0.8324,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4685,
+   "y": 0.8391,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.497,
+   "y": 0.7403,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.485,
+   "y": 0.7354,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5002,
+   "y": 0.852,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5285,
+   "y": 0.8587,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5211,
+   "y": 0.8343,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4831,
+   "y": 0.7288,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4037,
+   "y": 0.8242,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.3967,
+   "y": 0.8246,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5874,
+   "y": 0.6889,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4167,
+   "y": 0.8232,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5565,
+   "y": 0.8594,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4656,
+   "y": 0.8374,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4099,
+   "y": 0.8244,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5231,
+   "y": 0.7494,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5433,
+   "y": 0.8599,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5806,
+   "y": 0.7019,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5855,
+   "y": 0.6963,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5225,
+   "y": 0.6969,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2008.0
+  },
+  {
+   "x": 0.577,
+   "y": 0.6961,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2001.0
+  },
+  {
+   "x": 0.4152,
+   "y": 0.8194,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4516,
+   "y": 0.8334,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4579,
+   "y": 0.8344,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4548,
+   "y": 0.834,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4173,
+   "y": 0.8176,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4175,
+   "y": 0.8191,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4032,
+   "y": 0.8218,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4547,
+   "y": 0.8354,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4495,
+   "y": 0.8352,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4515,
+   "y": 0.8346,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1997.0
+  },
+  {
+   "x": 0.5281,
+   "y": 0.8356,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1997.0
+  },
+  {
+   "x": 0.5602,
+   "y": 0.6957,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.7073,
+   "y": 0.7691,
+   "group": "SALMONES",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.6274,
+   "y": 0.7574,
+   "group": "SALMONES",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.5646,
    "y": 0.6929,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5619,
+   "y": 0.6962,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.563,
+   "y": 0.694,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5139,
+   "y": 0.6966,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.5444,
+   "y": 0.6962,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5835,
+   "y": 0.7047,
+   "group": "SALMONES",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.6473,
+   "y": 0.7204,
    "group": "MOLUSCOS",
    "comuna": "QUEILEN",
    "year": 2002.0
   },
   {
-   "x": 0.678,
-   "y": 0.5184,
+   "x": 0.7392,
+   "y": 0.7803,
+   "group": "SALMONES",
+   "comuna": "QUEILEN",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5023,
+   "y": 0.7259,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4579,
+   "y": 0.5977,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4617,
+   "y": 0.5943,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2003.0
+  },
+  {
+   "x": 0.457,
+   "y": 0.597,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CHONCHI",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4607,
+   "y": 0.5901,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2004.0
+  },
+  {
+   "x": 0.524,
+   "y": 0.6024,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.627,
+   "y": 0.7005,
+   "group": "SALMONES",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5855,
+   "y": 0.6866,
+   "group": "ALGAS",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4971,
+   "y": 0.7236,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5061,
+   "y": 0.6179,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5137,
+   "y": 0.6223,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5204,
+   "y": 0.7277,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUEILEN",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5048,
+   "y": 0.692,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5218,
+   "y": 0.5915,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.489,
+   "y": 0.6053,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4886,
+   "y": 0.6112,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CHONCHI",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4563,
+   "y": 0.598,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4619,
+   "y": 0.6006,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2001.0
+  },
+  {
+   "x": 0.4594,
+   "y": 0.596,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4646,
+   "y": 0.5959,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4688,
+   "y": 0.5966,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5287,
+   "y": 0.5897,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.538,
+   "y": 0.5919,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4716,
+   "y": 0.6014,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4676,
+   "y": 0.6001,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CHONCHI",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4599,
+   "y": 0.598,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4591,
+   "y": 0.5988,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CHONCHI",
+   "year": 1996.0
+  },
+  {
+   "x": 0.4611,
+   "y": 0.5992,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5209,
+   "y": 0.6018,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
+   "year": null
+  },
+  {
+   "x": 0.5231,
+   "y": 0.602,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5246,
+   "y": 0.6014,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.5239,
+   "y": 0.5979,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.5238,
+   "y": 0.5943,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.518,
+   "y": 0.5891,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4684,
+   "y": 0.5926,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4648,
+   "y": 0.5988,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4604,
+   "y": 0.6002,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CHONCHI",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4574,
+   "y": 0.5939,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CHONCHI",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5188,
+   "y": 0.5952,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "PUQUELDON",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5445,
+   "y": 0.5904,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5118,
+   "y": 0.5882,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5207,
+   "y": 0.5981,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5202,
+   "y": 0.589,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.558,
+   "y": 0.5914,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5834,
+   "y": 0.6953,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5848,
+   "y": 0.6997,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.583,
+   "y": 0.696,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.5853,
+   "y": 0.6923,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5622,
+   "y": 0.695,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5565,
+   "y": 0.6956,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5583,
+   "y": 0.6932,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5857,
+   "y": 0.6958,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5656,
+   "y": 0.6942,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4636,
+   "y": 0.6001,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2004.0
+  },
+  {
+   "x": 0.5357,
+   "y": 0.592,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5188,
+   "y": 0.5918,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.506,
+   "y": 0.5878,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4986,
+   "y": 0.6205,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4886,
+   "y": 0.6086,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4894,
+   "y": 0.6141,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4988,
+   "y": 0.2121,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2010.0
+  },
+  {
+   "x": 0.5409,
+   "y": 0.4602,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2010.0
+  },
+  {
+   "x": 0.5179,
+   "y": 0.2115,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 1997.0
+  },
+  {
+   "x": 0.5094,
+   "y": 0.2018,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "ANCUD",
+   "year": 2000.0
+  },
+  {
+   "x": 0.6144,
+   "y": 0.4322,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4223,
+   "y": 0.5395,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 1996.0
+  },
+  {
+   "x": 0.4266,
+   "y": 0.5418,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2000.0
+  },
+  {
+   "x": 0.3942,
+   "y": 0.5586,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1996.0
+  },
+  {
+   "x": 0.4893,
+   "y": 0.4565,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5379,
+   "y": 0.4392,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1996.0
+  },
+  {
+   "x": 0.7525,
+   "y": 0.5189,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4312,
+   "y": 0.545,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2000.0
+  },
+  {
+   "x": 0.4121,
+   "y": 0.5485,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5382,
+   "y": 0.4629,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2008.0
+  },
+  {
+   "x": 0.4949,
+   "y": 0.4551,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5471,
+   "y": 0.4624,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5314,
+   "y": 0.1689,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2009.0
+  },
+  {
+   "x": 0.5549,
+   "y": 0.1682,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5315,
+   "y": 0.1636,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5271,
+   "y": 0.1652,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 2007.0
+  },
+  {
+   "x": 0.5294,
+   "y": 0.1641,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 2010.0
+  },
+  {
+   "x": 0.4438,
+   "y": 0.1355,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2003.0
+  },
+  {
+   "x": 0.171,
+   "y": 0.1417,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 2023.0
+  },
+  {
+   "x": 0.6697,
+   "y": 0.3641,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 2003.0
+  },
+  {
+   "x": 0.544,
+   "y": 0.5093,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2008.0
+  },
+  {
+   "x": 0.565,
+   "y": 0.5152,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5329,
+   "y": 0.5087,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2010.0
+  },
+  {
+   "x": 0.5748,
+   "y": 0.5147,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.1444,
+   "y": 0.9241,
+   "group": "ALGAS",
+   "comuna": "QUELLON",
+   "year": 1993.0
+  },
+  {
+   "x": 0.5644,
+   "y": 0.5124,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5106,
+   "y": 0.5071,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.6361,
+   "y": 0.5304,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5627,
+   "y": 0.5153,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.6359,
+   "y": 0.5287,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.6261,
+   "y": 0.5271,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5159,
+   "y": 0.5064,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2006.0
+  },
+  {
+   "x": 0.859,
+   "y": 0.4003,
+   "group": "ALGAS",
+   "comuna": "QUEMCHI",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5672,
+   "y": 0.5125,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5709,
+   "y": 0.514,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2006.0
+  },
+  {
+   "x": 0.8465,
+   "y": 0.3987,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 1995.0
+  },
+  {
+   "x": 0.8451,
+   "y": 0.4072,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 1993.0
+  },
+  {
+   "x": 0.5256,
+   "y": 0.5102,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2007.0
+  },
+  {
+   "x": 0.6175,
+   "y": 0.5273,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.6329,
+   "y": 0.5263,
    "group": "ALGAS",
    "comuna": "QUINCHAO",
    "year": 2005.0
   },
   {
-   "x": 0.5648,
-   "y": 0.8739,
+   "x": 0.5653,
+   "y": 0.5105,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.628,
+   "y": 0.5285,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5649,
+   "y": 0.5138,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.611,
+   "y": 0.527,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2008.0
+  },
+  {
+   "x": 0.71,
+   "y": 0.5628,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5989,
+   "y": 0.4407,
+   "group": "SALMONES",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5451,
+   "y": 0.5299,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.2897,
+   "y": 0.5783,
+   "group": "SALMONES",
+   "comuna": "CHONCHI",
+   "year": 1991.0
+  },
+  {
+   "x": 0.5825,
+   "y": 0.7515,
+   "group": "SALMONES",
+   "comuna": "QUEILEN",
+   "year": 2006.0
+  },
+  {
+   "x": 0.5424,
+   "y": 0.4399,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5496,
+   "y": 0.8639,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2011.0
+  },
+  {
+   "x": 0.5327,
+   "y": 0.8598,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2007.0
+  },
+  {
+   "x": 0.6661,
+   "y": 0.7602,
+   "group": "SALMONES",
+   "comuna": "QUEILEN",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4675,
+   "y": 0.6017,
+   "group": "SALMONES",
+   "comuna": "CHONCHI",
+   "year": 1989.0
+  },
+  {
+   "x": 0.471,
+   "y": 0.6005,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2002.0
+  },
+  {
+   "x": 0.6438,
+   "y": 0.3534,
+   "group": "MOLUSCOS",
+   "comuna": "QUEMCHI",
+   "year": 2007.0
+  },
+  {
+   "x": 0.4887,
+   "y": 0.5496,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2009.0
+  },
+  {
+   "x": 0.5763,
+   "y": 0.5211,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2007.0
+  },
+  {
+   "x": 0.5655,
+   "y": 0.4405,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2006.0
+  },
+  {
+   "x": 0.6496,
+   "y": 0.5194,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5529,
+   "y": 0.5165,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2007.0
+  },
+  {
+   "x": 0.4701,
+   "y": 0.5753,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2006.0
+  },
+  {
+   "x": 0.6163,
+   "y": 0.4325,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1999.0
+  },
+  {
+   "x": 0.3987,
+   "y": 0.5545,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1999.0
+  },
+  {
+   "x": 0.3981,
+   "y": 0.5515,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2017.0
+  },
+  {
+   "x": 0.6196,
+   "y": 0.4777,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2010.0
+  },
+  {
+   "x": 0.512,
+   "y": 0.5873,
+   "group": "SALMONES",
+   "comuna": "PUQUELDON",
+   "year": 1995.0
+  },
+  {
+   "x": 0.619,
+   "y": 0.4282,
+   "group": "ALGAS",
+   "comuna": "DALCAHUE",
+   "year": 2008.0
+  },
+  {
+   "x": 0.5166,
+   "y": 0.5086,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2007.0
+  },
+  {
+   "x": 0.6309,
+   "y": 0.5302,
+   "group": "MOLUSCOS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.496,
+   "y": 0.5142,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2009.0
+  },
+  {
+   "x": 0.4092,
+   "y": 0.5152,
+   "group": "ALGAS",
+   "comuna": "CASTRO",
+   "year": 2026.0
+  },
+  {
+   "x": 0.408,
+   "y": 0.5163,
+   "group": "ALGAS",
+   "comuna": "CASTRO",
+   "year": 2026.0
+  },
+  {
+   "x": 0.6246,
+   "y": 0.3482,
+   "group": "MOLUSCOS",
+   "comuna": "QUEMCHI",
+   "year": 2012.0
+  },
+  {
+   "x": 0.9434,
+   "y": 0.3814,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 2004.0
+  },
+  {
+   "x": 0.2047,
+   "y": 0.1386,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": null
+  },
+  {
+   "x": 0.2115,
+   "y": 0.1582,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 1998.0
+  },
+  {
+   "x": 0.6811,
+   "y": 0.4225,
+   "group": "MOLUSCOS",
+   "comuna": "QUEMCHI",
+   "year": 2005.0
+  },
+  {
+   "x": 0.8881,
+   "y": 0.4166,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5513,
+   "y": 0.5095,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2007.0
+  },
+  {
+   "x": 0.5031,
+   "y": 0.5084,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5367,
+   "y": 0.5087,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2006.0
+  },
+  {
+   "x": 0.2202,
+   "y": 0.1559,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2012.0
+  },
+  {
+   "x": 0.3291,
+   "y": 0.1662,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 2003.0
+  },
+  {
+   "x": 0.2296,
+   "y": 0.1053,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2002.0
+  },
+  {
+   "x": 0.2333,
+   "y": 0.1126,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 2004.0
+  },
+  {
+   "x": 0.2083,
+   "y": 0.1396,
+   "group": "MOLUSCOS",
+   "comuna": "ANCUD",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5455,
+   "y": 0.5947,
+   "group": "MOLUSCOS",
+   "comuna": "PUQUELDON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4917,
+   "y": 0.6156,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4062,
+   "y": 0.5531,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2013.0
+  },
+  {
+   "x": 0.5398,
+   "y": 0.4384,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "DALCAHUE",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5515,
+   "y": 0.4424,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2012.0
+  },
+  {
+   "x": 0.5697,
+   "y": 0.4444,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2005.0
+  },
+  {
+   "x": 0.4116,
+   "y": 0.5174,
+   "group": "ALGAS",
+   "comuna": "CASTRO",
+   "year": 2013.0
+  },
+  {
+   "x": 0.4073,
+   "y": 0.8233,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5415,
+   "y": 0.6965,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.6509,
+   "y": 0.5354,
+   "group": "ALGAS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5423,
+   "y": 0.8635,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 1999.0
   },
   {
-   "x": 0.5598,
-   "y": 0.8737,
+   "x": 0.5374,
+   "y": 0.8633,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2002.0
   },
   {
-   "x": 0.4195,
-   "y": 0.8219,
+   "x": 0.4023,
+   "y": 0.8159,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2002.0
   },
   {
-   "x": 0.433,
+   "x": 0.4154,
+   "y": 0.8186,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5251,
+   "y": 0.8345,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.4128,
+   "y": 0.846,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5036,
+   "y": 0.4871,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5679,
+   "y": 0.5149,
+   "group": "MOLUSCOS",
+   "comuna": "CURACO DE VELEZ",
+   "year": 2011.0
+  },
+  {
+   "x": 0.2238,
+   "y": 0.9471,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 2006.0
+  },
+  {
+   "x": 0.0943,
+   "y": 0.982,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.0464,
+   "y": 0.9094,
+   "group": "SALMONES",
+   "comuna": "QUELLON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5547,
+   "y": 0.4422,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4618,
+   "y": 0.8881,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2006.0
+  },
+  {
+   "x": 0.4944,
+   "y": 0.4638,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1997.0
+  },
+  {
+   "x": 0.5005,
+   "y": 0.4614,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4245,
+   "y": 0.5409,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 1996.0
+  },
+  {
+   "x": 0.5034,
+   "y": 0.2038,
+   "group": "ALGAS",
+   "comuna": "ANCUD",
+   "year": 1991.0
+  },
+  {
+   "x": 0.6174,
+   "y": 0.4293,
+   "group": "MOLUSCOS",
+   "comuna": "DALCAHUE",
+   "year": 1997.0
+  },
+  {
+   "x": 0.3733,
+   "y": 0.5255,
+   "group": "SALMONES",
+   "comuna": "CHONCHI",
+   "year": 1989.0
+  },
+  {
+   "x": 0.3729,
+   "y": 0.5254,
+   "group": "SALMONES",
+   "comuna": "CHONCHI",
+   "year": 1989.0
+  },
+  {
+   "x": 0.6478,
+   "y": 0.5355,
+   "group": "ALGAS",
+   "comuna": "QUINCHAO",
+   "year": 2005.0
+  },
+  {
+   "x": 0.591,
+   "y": 0.2949,
+   "group": "MOLUSCOS",
+   "comuna": "QUEMCHI",
+   "year": 1993.0
+  },
+  {
+   "x": 0.4684,
+   "y": 0.5064,
+   "group": "MOLUSCOS",
+   "comuna": "CASTRO",
+   "year": 2023.0
+  },
+  {
+   "x": 0.5832,
+   "y": 0.3551,
+   "group": "SALMONES",
+   "comuna": "CURACO DE VELEZ",
+   "year": 1995.0
+  },
+  {
+   "x": 0.8695,
+   "y": 0.3892,
+   "group": "SALMONES",
+   "comuna": "QUEMCHI",
+   "year": 2001.0
+  },
+  {
+   "x": 0.527,
+   "y": 0.6963,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5711,
+   "y": 0.6959,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5573,
+   "y": 0.6902,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.529,
+   "y": 0.6964,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5624,
+   "y": 0.6911,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.5874,
+   "y": 0.6933,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.5403,
+   "y": 0.6962,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5388,
+   "y": 0.6963,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5878,
+   "y": 0.6919,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5572,
+   "y": 0.6918,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.5535,
+   "y": 0.693,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5603,
+   "y": 0.6932,
+   "group": "SALMONES",
+   "comuna": "QUEILEN",
+   "year": null
+  },
+  {
+   "x": 0.5869,
+   "y": 0.692,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5312,
+   "y": 0.6963,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5371,
+   "y": 0.6963,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5664,
+   "y": 0.6959,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5524,
+   "y": 0.6956,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5545,
+   "y": 0.6949,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5691,
+   "y": 0.6959,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5374,
+   "y": 0.6954,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5666,
+   "y": 0.6952,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUEILEN",
+   "year": 1997.0
+  },
+  {
+   "x": 0.535,
+   "y": 0.6946,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5559,
+   "y": 0.6934,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.5874,
+   "y": 0.6946,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5633,
+   "y": 0.6927,
+   "group": "MOLUSCOS",
+   "comuna": "QUEILEN",
+   "year": 1996.0
+  },
+  {
+   "x": 0.7968,
+   "y": 0.5769,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1998.0
+  },
+  {
+   "x": 0.784,
+   "y": 0.552,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1998.0
+  },
+  {
+   "x": 0.7255,
+   "y": 0.5499,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 2006.0
+  },
+  {
+   "x": 0.7029,
+   "y": 0.5448,
+   "group": "SALMONES",
+   "comuna": "QUINCHAO",
+   "year": 1998.0
+  },
+  {
+   "x": 0.3958,
+   "y": 0.5568,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2003.0
+  },
+  {
+   "x": 0.405,
+   "y": 0.5503,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4063,
+   "y": 0.5494,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1998.0
+  },
+  {
+   "x": 0.3987,
+   "y": 0.5504,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1997.0
+  },
+  {
+   "x": 0.3956,
+   "y": 0.5561,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "CHONCHI",
+   "year": 2000.0
+  },
+  {
+   "x": 0.3937,
+   "y": 0.5579,
+   "group": "MOLUSCOS",
+   "comuna": "CHONCHI",
+   "year": 1996.0
+  },
+  {
+   "x": 0.511,
+   "y": 0.7871,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4012,
+   "y": 0.8234,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5119,
+   "y": 0.7855,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 1997.0
+  },
+  {
+   "x": 0.4151,
+   "y": 0.8287,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4059,
+   "y": 0.8188,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4055,
+   "y": 0.8238,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4345,
+   "y": 0.8483,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2010.0
+  },
+  {
+   "x": 0.5088,
+   "y": 0.7862,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5085,
+   "y": 0.785,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5006,
+   "y": 0.7823,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5218,
+   "y": 0.7896,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4183,
+   "y": 0.8221,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4107,
+   "y": 0.8195,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.5057,
+   "y": 0.7856,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5135,
+   "y": 0.7885,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.5059,
+   "y": 0.7878,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2011.0
+  },
+  {
+   "x": 0.4034,
+   "y": 0.8159,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2005.0
+  },
+  {
+   "x": 0.5533,
+   "y": 0.8014,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2010.0
+  },
+  {
+   "x": 0.5077,
+   "y": 0.7787,
+   "group": "ALGAS",
+   "comuna": "QUELLON",
+   "year": 2007.0
+  },
+  {
+   "x": 0.5006,
+   "y": 0.7869,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2000.0
+  },
+  {
+   "x": 0.5054,
+   "y": 0.7843,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.5186,
+   "y": 0.7872,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.5148,
+   "y": 0.7851,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1998.0
+  },
+  {
+   "x": 0.4144,
+   "y": 0.8265,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4173,
+   "y": 0.8299,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2004.0
+  },
+  {
+   "x": 0.4129,
+   "y": 0.8181,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.3988,
+   "y": 0.8224,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.3971,
+   "y": 0.8252,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4082,
+   "y": 0.8249,
+   "group": "ABALONES o EQUINODERMOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4015,
+   "y": 0.8232,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2001.0
+  },
+  {
+   "x": 0.4114,
+   "y": 0.8191,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.4044,
+   "y": 0.8234,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.5062,
+   "y": 0.7814,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2003.0
+  },
+  {
+   "x": 0.4143,
+   "y": 0.8275,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 1999.0
+  },
+  {
+   "x": 0.4166,
+   "y": 0.8293,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2002.0
+  },
+  {
+   "x": 0.3967,
+   "y": 0.8268,
+   "group": "MOLUSCOS",
+   "comuna": "QUELLON",
+   "year": 2009.0
+  },
+  {
+   "x": 0.4067,
    "y": 0.8249,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2002.0
   },
   {
-   "x": 0.5472,
-   "y": 0.8424,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.4302,
-   "y": 0.8547,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5248,
-   "y": 0.4658,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 1998.0
-  },
-  {
-   "x": 0.5915,
-   "y": 0.4963,
-   "group": "MOLUSCOS",
-   "comuna": "CURACO DE VELEZ",
-   "year": 2011.0
-  },
-  {
-   "x": 0.2358,
-   "y": 0.9617,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 2006.0
-  },
-  {
-   "x": 0.1034,
-   "y": 0.9967,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.0547,
-   "y": 0.9163,
-   "group": "SALMONES",
-   "comuna": "QUELLON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5786,
-   "y": 0.4165,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 2004.0
-  },
-  {
-   "x": 0.481,
-   "y": 0.9006,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2006.0
-  },
-  {
-   "x": 0.5159,
-   "y": 0.4397,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5223,
-   "y": 0.4371,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1997.0
-  },
-  {
-   "x": 0.4418,
-   "y": 0.525,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 1996.0
-  },
-  {
-   "x": 0.5557,
-   "y": 0.1662,
-   "group": "ALGAS",
-   "comuna": "ANCUD",
-   "year": 1991.0
-  },
-  {
-   "x": 0.643,
-   "y": 0.403,
-   "group": "MOLUSCOS",
-   "comuna": "DALCAHUE",
-   "year": 1997.0
-  },
-  {
-   "x": 0.3889,
-   "y": 0.5075,
-   "group": "SALMONES",
-   "comuna": "CHONCHI",
-   "year": 1989.0
-  },
-  {
-   "x": 0.3885,
-   "y": 0.5074,
-   "group": "SALMONES",
-   "comuna": "CHONCHI",
-   "year": 1989.0
-  },
-  {
-   "x": 0.6747,
-   "y": 0.5185,
-   "group": "ALGAS",
-   "comuna": "QUINCHAO",
-   "year": 2005.0
-  },
-  {
-   "x": 0.6197,
-   "y": 0.2584,
-   "group": "MOLUSCOS",
-   "comuna": "QUEMCHI",
-   "year": 1993.0
-  },
-  {
-   "x": 0.4878,
-   "y": 0.4873,
-   "group": "MOLUSCOS",
-   "comuna": "CASTRO",
-   "year": 2023.0
-  },
-  {
-   "x": 0.6086,
-   "y": 0.3219,
-   "group": "SALMONES",
-   "comuna": "CURACO DE VELEZ",
-   "year": 1995.0
-  },
-  {
-   "x": 0.8944,
-   "y": 0.3582,
-   "group": "SALMONES",
-   "comuna": "QUEMCHI",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5492,
-   "y": 0.6927,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5951,
-   "y": 0.6923,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5808,
-   "y": 0.6862,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5513,
-   "y": 0.6927,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.586,
-   "y": 0.687,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.6121,
-   "y": 0.6894,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.5631,
-   "y": 0.6925,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5615,
-   "y": 0.6927,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.6125,
-   "y": 0.688,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5806,
-   "y": 0.6878,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.5768,
-   "y": 0.6891,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5839,
-   "y": 0.6894,
-   "group": "SALMONES",
-   "comuna": "QUEILEN",
-   "year": null
-  },
-  {
-   "x": 0.6116,
-   "y": 0.688,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5536,
-   "y": 0.6927,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5598,
-   "y": 0.6927,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5902,
-   "y": 0.6922,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5756,
-   "y": 0.6919,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5778,
-   "y": 0.6912,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2003.0
-  },
-  {
-   "x": 0.593,
-   "y": 0.6923,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.56,
-   "y": 0.6917,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5904,
-   "y": 0.6915,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUEILEN",
-   "year": 1997.0
-  },
-  {
-   "x": 0.5576,
-   "y": 0.6909,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5793,
-   "y": 0.6895,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.612,
-   "y": 0.6909,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1999.0
-  },
-  {
-   "x": 0.587,
-   "y": 0.6888,
-   "group": "MOLUSCOS",
-   "comuna": "QUEILEN",
-   "year": 1996.0
-  },
-  {
-   "x": 0.8295,
-   "y": 0.5633,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.8165,
-   "y": 0.5363,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.7558,
-   "y": 0.5341,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 2006.0
-  },
-  {
-   "x": 0.7322,
-   "y": 0.5286,
-   "group": "SALMONES",
-   "comuna": "QUINCHAO",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4122,
-   "y": 0.5416,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4217,
-   "y": 0.5349,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 2003.0
-  },
-  {
-   "x": 0.423,
-   "y": 0.5339,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4152,
-   "y": 0.5349,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1997.0
-  },
-  {
-   "x": 0.4121,
-   "y": 0.5409,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "CHONCHI",
-   "year": 2000.0
-  },
-  {
-   "x": 0.4101,
-   "y": 0.5428,
-   "group": "MOLUSCOS",
-   "comuna": "CHONCHI",
-   "year": 1996.0
-  },
-  {
-   "x": 0.5326,
-   "y": 0.791,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.4182,
-   "y": 0.8301,
+   "x": 0.4011,
+   "y": 0.8206,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2003.0
   },
   {
-   "x": 0.5336,
-   "y": 0.7893,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 1997.0
-  },
-  {
-   "x": 0.4326,
-   "y": 0.8359,
+   "x": 0.5158,
+   "y": 0.7882,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 1999.0
   },
   {
-   "x": 0.4232,
-   "y": 0.8251,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4228,
-   "y": 0.8305,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4527,
-   "y": 0.8574,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2010.0
-  },
-  {
-   "x": 0.5303,
-   "y": 0.79,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.53,
-   "y": 0.7887,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5218,
-   "y": 0.7858,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5438,
-   "y": 0.7937,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.436,
-   "y": 0.8287,
+   "x": 0.3999,
+   "y": 0.8308,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2002.0
   },
   {
-   "x": 0.4282,
-   "y": 0.8259,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5271,
-   "y": 0.7894,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5352,
-   "y": 0.7925,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.5273,
-   "y": 0.7918,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2011.0
-  },
-  {
-   "x": 0.4206,
-   "y": 0.822,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2005.0
-  },
-  {
-   "x": 0.5766,
-   "y": 0.8065,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2010.0
-  },
-  {
-   "x": 0.5291,
-   "y": 0.7819,
-   "group": "ALGAS",
-   "comuna": "QUELLON",
-   "year": 2007.0
-  },
-  {
-   "x": 0.5218,
-   "y": 0.7908,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2000.0
-  },
-  {
-   "x": 0.5267,
-   "y": 0.7879,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.5405,
-   "y": 0.7912,
+   "x": 0.5166,
+   "y": 0.7862,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 1998.0
   },
   {
-   "x": 0.5365,
-   "y": 0.7888,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.4319,
-   "y": 0.8335,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4349,
-   "y": 0.8373,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2004.0
-  },
-  {
-   "x": 0.4304,
-   "y": 0.8244,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4158,
-   "y": 0.829,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.414,
-   "y": 0.832,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4255,
-   "y": 0.8317,
-   "group": "ABALONES o EQUINODERMOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4186,
-   "y": 0.8299,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2001.0
-  },
-  {
-   "x": 0.4289,
-   "y": 0.8255,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4216,
-   "y": 0.8301,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5276,
-   "y": 0.7848,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.4319,
-   "y": 0.8346,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4343,
-   "y": 0.8365,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4136,
-   "y": 0.8337,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2009.0
-  },
-  {
-   "x": 0.424,
-   "y": 0.8317,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.4182,
-   "y": 0.8271,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2003.0
-  },
-  {
-   "x": 0.5376,
-   "y": 0.7922,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1999.0
-  },
-  {
-   "x": 0.4169,
-   "y": 0.8381,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 2002.0
-  },
-  {
-   "x": 0.5384,
-   "y": 0.79,
-   "group": "MOLUSCOS",
-   "comuna": "QUELLON",
-   "year": 1998.0
-  },
-  {
-   "x": 0.2811,
-   "y": 0.0282,
+   "x": 0.2223,
+   "y": 0.11,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2023.0
   },
   {
-   "x": 0.2824,
-   "y": 0.0278,
+   "x": 0.2234,
+   "y": 0.1095,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2023.0
   },
   {
-   "x": 0.2821,
-   "y": 0.0271,
+   "x": 0.223,
+   "y": 0.1088,
    "group": "ALGAS",
    "comuna": "ANCUD",
    "year": 2023.0
   },
   {
-   "x": 0.5681,
-   "y": 0.4458,
+   "x": 0.5449,
+   "y": 0.4689,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 1996.0
   },
   {
-   "x": 0.5694,
-   "y": 0.4466,
+   "x": 0.5462,
+   "y": 0.4695,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 1996.0
   },
   {
-   "x": 0.4418,
-   "y": 0.8407,
+   "x": 0.4239,
+   "y": 0.8331,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2002.0
   },
   {
-   "x": 0.6454,
-   "y": 0.3109,
+   "x": 0.6203,
+   "y": 0.3443,
    "group": "MOLUSCOS",
    "comuna": "QUEMCHI",
    "year": 2025.0
   },
   {
-   "x": 0.481,
-   "y": 0.5717,
+   "x": 0.4617,
+   "y": 0.5846,
    "group": "SALMONES",
    "comuna": "CHONCHI",
    "year": 1989.0
   },
   {
-   "x": 0.4841,
-   "y": 0.4852,
+   "x": 0.4648,
+   "y": 0.5044,
    "group": "MOLUSCOS",
    "comuna": "CASTRO",
    "year": 2022.0
   },
   {
-   "x": 0.5164,
-   "y": 0.4315,
+   "x": 0.4946,
+   "y": 0.4564,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2000.0
   },
   {
-   "x": 0.4333,
-   "y": 0.8335,
+   "x": 0.4157,
+   "y": 0.8264,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2002.0
   },
   {
-   "x": 0.5436,
-   "y": 0.4369,
+   "x": 0.5211,
+   "y": 0.461,
    "group": "MOLUSCOS",
    "comuna": "QUINCHAO",
    "year": 2003.0
   },
   {
-   "x": 0.6078,
-   "y": 0.4139,
+   "x": 0.5831,
+   "y": 0.4395,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2002.0
   },
   {
-   "x": 0.5469,
-   "y": 0.4374,
+   "x": 0.5243,
+   "y": 0.4614,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 2003.0
   },
   {
-   "x": 0.6117,
-   "y": 0.4147,
+   "x": 0.5869,
+   "y": 0.4401,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2002.0
   },
   {
-   "x": 0.5261,
-   "y": 0.4692,
+   "x": 0.5049,
+   "y": 0.4901,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 2005.0
   },
   {
-   "x": 0.5135,
-   "y": 0.4331,
+   "x": 0.4919,
+   "y": 0.4579,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2002.0
   },
   {
-   "x": 0.5686,
-   "y": 0.4099,
+   "x": 0.5449,
+   "y": 0.4363,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2002.0
   },
   {
-   "x": 0.5302,
-   "y": 0.4283,
+   "x": 0.508,
+   "y": 0.4534,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 1997.0
   },
   {
-   "x": 0.5354,
-   "y": 0.4281,
+   "x": 0.513,
+   "y": 0.4532,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2000.0
   },
   {
-   "x": 0.5742,
-   "y": 0.4125,
+   "x": 0.5504,
+   "y": 0.4386,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 1996.0
   },
   {
-   "x": 0.5311,
-   "y": 0.7921,
+   "x": 0.5096,
+   "y": 0.7881,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 1999.0
   },
   {
-   "x": 0.524,
-   "y": 0.4386,
+   "x": 0.5022,
+   "y": 0.4627,
    "group": "MOLUSCOS",
    "comuna": "CURACO DE VELEZ",
    "year": 1996.0
   },
   {
-   "x": 0.6366,
-   "y": 0.411,
+   "x": 0.6111,
+   "y": 0.4366,
    "group": "MOLUSCOS",
    "comuna": "DALCAHUE",
    "year": 2006.0
   },
   {
-   "x": 0.5389,
-   "y": 0.7951,
+   "x": 0.5171,
+   "y": 0.7909,
    "group": "MOLUSCOS",
    "comuna": "QUELLON",
    "year": 2015.0

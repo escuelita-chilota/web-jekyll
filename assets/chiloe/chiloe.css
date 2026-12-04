@@ -13,7 +13,8 @@
                                      (situado, Tropa y defensa, Guerra y Marina);
                                      its light step, river #a9c6d4, the schools
      madera   contour_index #b08a5a  alerce boards
-     jamon    rail #5c4a39           hams and pigs, smoked brown
+     jamon    #c77985                hams and pigs, ham pink; the one chart
+                                     colour from outside the map palette
      salmon   minga #a8442a          salmon farming, panel 5 only
      vegetal  wetland #6f9480        crops of land and sea (algae, potatoes,
                                      wheat); wetland_fill #bcd6c8 its light step
@@ -24,8 +25,12 @@
    (stacks in their drawing order): every one clears CVD and the
    normal-vision floor. Chroma is low by design and the light greys sit below
    3:1 on white, so every chart carries a legend and a data table. The five
-   hues are not pairwise distinct under protanopia (madera/vegetal and
-   jamon/salmon collapse); no chart puts those pairs together. */
+   hues are not pairwise distinct: under protanopia madera/vegetal and
+   jamon/vegetal collapse, and jamon sits close to madera even in full colour
+   (normal-vision ΔE 9). No chart puts madera and vegetal together; where
+   jamon meets madera (the tribute) or vegetal (the 1828 icons) the marks are
+   separate rows with their own shapes and labels. Against salmon, jamon is
+   ΔE 16, so ham and salmon read as two things. */
 :root {
   color-scheme: light;
   --page: #f5f2e9;          /* land */
@@ -40,7 +45,7 @@
   --estado: #426d84;        /* label_water */
   --estado-claro: #a9c6d4;  /* river */
   --madera: #b08a5a;        /* contour_index */
-  --jamon: #5c4a39;         /* rail */
+  --jamon: #c77985;         /* ham pink, not from mingamap */
   --salmon: #a8442a;        /* minga */
   --vegetal: #6f9480;       /* wetland */
   --vegetal-claro: #bcd6c8; /* wetland_fill */
@@ -149,6 +154,10 @@ details > div { max-height: 360px; overflow: auto; margin-top: 8px; }
   border-top: 2px solid var(--swatch);
 }
 .legend-row span.dashed::before { border-top-style: dashed; }
+.legend-row span.diamond::before {
+  background: transparent; border: 2px solid var(--swatch); border-radius: 0;
+  width: 7px; height: 7px; transform: rotate(45deg); margin-right: 8px;
+}
 
 .g-4 { grid-template-columns: repeat(4, 1fr); gap: 16px; }
 @media (max-width: 860px) { .g-4 { grid-template-columns: 1fr 1fr; } }
