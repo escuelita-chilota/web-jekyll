@@ -1,0 +1,171 @@
+/* Draft styling, in the palette of the Minga de Reparación map (mingamap,
+   config.toml [style.palette.color]): paper land, white sea, cool water, the
+   brown of the contour lines and the minga red. The map keeps saturated colour
+   off the sheet, so the chart marks take the darkest steps of that palette.
+   A single light theme on purpose: it is a sheet of paper. sketch.js reads
+   the chart colours from these variables, so this block is the only place
+   a colour is set.
+
+   Chart slots, in the order the validator passes for adjacent marks
+   (CVD and normal vision; chroma is low by design, so every chart carries a
+   legend or direct labels):
+     1 label_water #426d84  2 contour_index #b08a5a
+     3 minga #a8442a        4 wetland #6f9480 */
+:root {
+  color-scheme: light;
+  --page: #f5f2e9;          /* land */
+  --surface-1: #ffffff;     /* sea */
+  --text-primary: #1f262a;  /* label */
+  --text-secondary: #5b6b73;/* coast */
+  --text-muted: #717f86;    /* road_secondary */
+  --grid: #dfeaf0;          /* water */
+  --axis: #b6cdd8;          /* water_outline */
+  --band: #f5f2e9;          /* land: the stretch without data */
+  --border: #c0cace;        /* mainland_coast */
+  --series-1: #426d84;      /* label_water */
+  --series-2: #b08a5a;      /* contour_index */
+  --series-3: #a8442a;      /* minga */
+  --series-4: #6f9480;      /* wetland */
+  --other: #9aa6ac;         /* road_minor */
+  /* The 1829 register had two boxes, hombre and mujer. Its pyramid is drawn
+     in celeste and rosado, outside the map palette on purpose: the colours
+     are the joke. Pale, so the chart labels both sides in words. */
+  --padron-hombre: #6aaad8;
+  --padron-mujer: #ec7fa8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text-primary);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-block: 32px 64px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.grid > * { min-width: 0; }
+h1, h2 { text-wrap: balance; }
+
+.page-head h1 { font-size: 34px; line-height: 1.1; margin: 4px 0 8px; }
+.kicker, .era {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0;
+}
+.lede { color: var(--text-secondary); max-width: 68ch; margin: 0 0 16px; }
+
+.panel {
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 24px;
+}
+.panel h2 { font-size: 24px; line-height: 1.2; margin: 4px 0 6px; }
+
+.grid { display: grid; gap: 24px; align-items: start; }
+.g-2 { grid-template-columns: 1fr 1fr; }
+.g-2-1 { grid-template-columns: 2fr 1fr; }
+.g-3 { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 860px) {
+  .g-2, .g-2-1, .g-3 { grid-template-columns: 1fr; }
+}
+
+figure.chart { margin: 0 0 12px; min-width: 0; }
+figure.chart h3, .block-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--text-primary);
+}
+figure.chart svg { overflow: visible; }
+
+.stat { margin: 4px 0 16px; }
+.stat .big { font-size: 34px; font-weight: 600; line-height: 1.05; }
+.stat .unit { font-size: 15px; color: var(--text-secondary); }
+.stat p { margin: 2px 0 10px; color: var(--text-secondary); font-size: 13px; }
+
+table.data {
+  border-collapse: collapse;
+  font-size: 12.5px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+table.data th, table.data td {
+  text-align: left;
+  padding: 3px 8px 3px 0;
+  border-bottom: 1px solid var(--grid);
+  vertical-align: top;
+}
+table.data td.num, table.data th.num { text-align: right; }
+table.data th { color: var(--text-muted); font-weight: 500; }
+
+.src { font-size: 12px; color: var(--text-muted); margin: 8px 0 0; max-width: 100ch; }
+details { margin-top: 10px; font-size: 13px; }
+details summary { cursor: pointer; color: var(--text-secondary); }
+details > div { max-height: 360px; overflow: auto; margin-top: 8px; }
+
+.legend-row { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; color: var(--text-secondary); margin: 0 0 6px; }
+.legend-row span::before {
+  content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px;
+  margin-right: 6px; vertical-align: -1px; background: var(--swatch);
+}
+.legend-row span.hollow::before { background: transparent; border: 2px solid var(--swatch); border-radius: 50%; width: 8px; height: 8px; }
+.legend-row span.round::before { border-radius: 50%; }
+
+.g-4 { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+@media (max-width: 860px) { .g-4 { grid-template-columns: 1fr 1fr; } }
+
+.isotype { margin-bottom: 18px; }
+.isotype .row { margin: 0 0 10px; }
+.isotype .row-head { font-size: 13px; color: var(--text-primary); margin-bottom: 2px; }
+.isotype .row-head b { font-weight: 600; }
+.isotype .icons { font-size: 15px; line-height: 1.15; letter-spacing: 1px; word-break: break-all; }
+.isotype .key { font-size: 12px; color: var(--text-muted); margin: 0 0 6px; }
+
+.note { font-size: 13px; color: var(--text-secondary); margin: 4px 0 16px; }
+.facts { margin: 8px 0 0; padding-left: 18px; color: var(--text-secondary); font-size: 14px; max-width: 90ch; }
+.facts li { margin-bottom: 6px; }
+.facts b { color: var(--text-primary); }
+
+@media (max-width: 520px) {
+  .panel { padding: 16px; }
+  .page-head h1 { font-size: 28px; }
+  .g-4 { grid-template-columns: 1fr; }
+}
+
+/* The units switch (fanegas / almudes / toneladas), a segmented control like
+   the °C / °F of a weather page. */
+.units {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  margin: 0 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-1);
+}
+.units button {
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.2;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.units button:hover { color: var(--text-primary); }
+.units button[aria-pressed="true"] { background: var(--series-1); color: var(--surface-1); }
+.units button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
