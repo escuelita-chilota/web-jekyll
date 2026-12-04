@@ -9,8 +9,11 @@ const D = window.DATA;
 // so the values are there when it runs.
 const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const C = {
-  s1: token("--series-1"), s2: token("--series-2"), s3: token("--series-3"), s4: token("--series-4"),
-  other: token("--other"), muted: token("--text-muted"), grid: token("--grid"), band: token("--band"),
+  // One colour per thing counted, across all panels (see style.css).
+  estado: token("--estado"), estadoClaro: token("--estado-claro"), madera: token("--madera"),
+  jamon: token("--jamon"), salmon: token("--salmon"), vegetal: token("--vegetal"),
+  vegetalClaro: token("--vegetal-claro"), gente: token("--gente"),
+  greyMid: token("--grey-mid"), other: token("--other"), greyLight: token("--grey-light"), muted: token("--text-muted"), grid: token("--grid"), band: token("--band"),
   ink: token("--text-primary"), ink2: token("--text-secondary"), surface: token("--surface-1"),
   padronH: token("--padron-hombre"), padronM: token("--padron-mujer"),
 };
@@ -185,7 +188,8 @@ function drawCoverage() {
     x: { domain: [1550, 2030], tickFormat: yearFmt, label: null, grid: true },
     y: { domain: lanes.map((l) => l[0]), label: null },
     marks: [
-      Plot.tickX(pts, { x: "year", y: "lane", stroke: C.s1, strokeWidth: 2,
+      // Neutral ink: this strip says where numbers exist, not what they count.
+      Plot.tickX(pts, { x: "year", y: "lane", stroke: C.ink2, strokeWidth: 2,
         title: (d) => `${d.lane}: ${d.year}`, tip: true }),
     ],
   });
@@ -219,9 +223,14 @@ function drawP1() {
     marks: [
       Plot.ruleX([{ x: 1789, y1: d3.min(y1789), y2: d3.max(y1789) }],
         { x: "x", y1: "y1", y2: "y2", stroke: C.muted, strokeWidth: 1.5 }),
-      Plot.dot(reported, { x: "year", y: "boards", r: 5, stroke: C.s1, strokeWidth: 2,
+      // The gap as a ratio, which is what a log axis shows and what few
+      // readers take from it unaided. Placed at the geometric mid-point.
+      Plot.text([{ x: 1789, y: Math.sqrt(d3.min(y1789) * d3.max(y1789)) }], { x: "x", y: "y",
+        dx: 10, textAnchor: "start", fill: C.ink2, fontSize: 11.5, fontStyle: "italic",
+        text: () => `${fmt1(d3.max(y1789) / d3.min(y1789))} veces` }),
+      Plot.dot(reported, { x: "year", y: "boards", r: 5, stroke: C.madera, strokeWidth: 2,
         fill: C.surface, title: tip, tip: true }),
-      Plot.dot(recorded, { x: "year", y: "boards", r: 5, fill: C.s2, stroke: C.surface,
+      Plot.dot(recorded, { x: "year", y: "boards", r: 5, fill: C.madera, stroke: C.surface,
         strokeWidth: 2, title: tip, tip: true }),
       Plot.text(labelRight, { x: "year", y: "boards", fill: C.ink, fontSize: 11.5, text: labelText,
         dx: 10, textAnchor: "start" }),
@@ -230,8 +239,8 @@ function drawP1() {
     ],
   });
   put("p1-alerce", "Tablas de alerce que salían de Chiloé", node, legend([
-    { label: KIND.reported, color: C.s1, cls: "hollow" },
-    { label: KIND.recorded, color: C.s2, cls: "round" },
+    { label: KIND.reported, color: C.madera, cls: "hollow" },
+    { label: KIND.recorded, color: C.madera, cls: "round" },
   ]));
 
   // Hams: a full year's trade where the source gives one, and the partial
@@ -246,9 +255,9 @@ function drawP1() {
       domain: [0, d3.max(hamRows, (d) => d.hams) * 1.2] },
     marks: [
       Plot.ruleY([0], { stroke: C.other }),
-      Plot.dot(hamRows.filter((d) => !d.full), { x: "year", y: "hams", r: 4, stroke: C.s3, strokeWidth: 2,
+      Plot.dot(hamRows.filter((d) => !d.full), { x: "year", y: "hams", r: 4, stroke: C.jamon, strokeWidth: 2,
         fill: C.surface, title: hamTip, tip: true }),
-      Plot.dot(hamRows.filter((d) => d.full), { x: "year", y: "hams", r: 5, fill: C.s3, stroke: C.surface,
+      Plot.dot(hamRows.filter((d) => d.full), { x: "year", y: "hams", r: 5, fill: C.jamon, stroke: C.surface,
         strokeWidth: 2, title: hamTip, tip: true }),
       // Label the first, the largest and the last full year; the 1840s-60s
       // points sit too close to label each one.
@@ -260,8 +269,8 @@ function drawP1() {
     ],
   });
   put("p1-hams", "Jamones que salían de Chiloé", nodeH, legend([
-    { label: "Comercio de todo el año", color: C.s3, cls: "round" },
-    { label: "Conteo parcial (un barco, solo cabotaje)", color: C.s3, cls: "hollow" }]));
+    { label: "Comercio de todo el año", color: C.jamon, cls: "round" },
+    { label: "Conteo parcial (un barco, solo cabotaje)", color: C.jamon, cls: "hollow" }]));
 
   // The tribute, drawn as what it was paid in.
   const boards = exchange("tributo anual por indígena", "tablas de alerce").value;
@@ -275,13 +284,13 @@ function drawP1() {
     .text(`${boards} tablas de alerce`);
   d3.range(boards).forEach((i) => svg.append("rect")
     .attr("x", (i % cols) * (bw + 6)).attr("y", 24 + Math.floor(i / cols) * (bh + 6))
-    .attr("width", bw).attr("height", bh).attr("rx", 2).attr("fill", C.s2));
+    .attr("width", bw).attr("height", bh).attr("rx", 2).attr("fill", C.madera));
   const y2 = 24 + 4 * (bh + 6) + 22;
   svg.append("text").attr("x", 0).attr("y", y2).attr("fill", C.ink).attr("font-size", 13)
     .text(`o ${hams} jamones`);
   d3.range(hams).forEach((i) => svg.append("ellipse")
     .attr("cx", 9 + i * (bw + 6) * 1.0).attr("cy", y2 + 22).attr("rx", bw * 0.55).attr("ry", bw * 0.9)
-    .attr("fill", C.s3));
+    .attr("fill", C.jamon));
   put("p1-tribute",
     `Tributo anual de un indígena en la década de 1780: ${pesos} pesos, pagados así (un jamón valía ${jamonReales} reales; una tabla, 1)`,
     svg.node());
@@ -308,28 +317,52 @@ function drawP1() {
 
 /* ---------------------------------------------------------------- panel 2 */
 
+// The money from outside in the colour of the State, the tribute in the ink
+// of the people who paid it, the rest grey. Stack order = this order, the one
+// the validator passes for neighbours.
 const CAJA_GROUPS = [
-  ["Transferencias (situado y otras cajas)", C.s1],
-  ["Comercio (almojarifazgo y alcabalas)", C.s2],
-  ["Tributo indígena", C.s3],
-  ["Otros ingresos", C.other],
+  ["Transferencias (situado y otras cajas)", C.estado],
+  ["Comercio (almojarifazgo y alcabalas)", C.other],
+  ["Tributo indígena", C.gente],
+  ["Otros ingresos", C.greyLight],
 ];
 
 function drawP2() {
+  // Years inside the span with no account in the series: a blank there would
+  // read as no income, so they get a band of their own.
+  const cajaYears = new Set(D.caja.map((d) => d.year));
+  const [cajaFrom, cajaTo] = d3.extent(cajaYears);
+  const noAccount = d3.range(cajaFrom, cajaTo + 1).filter((y) => !cajaYears.has(y));
+  const runs = [];
+  for (const y of noAccount) {
+    const last = runs.at(-1);
+    if (last && last.to === y - 1) last.to = y;
+    else runs.push({ from: y, to: y });
+  }
+  // A run gets a label only where it is wide enough to hold one (about 64 px
+  // at this size); on a phone the legend alone explains the bands.
+  const cajaW = widthOf("p2-caja");
+  const pxPerYear = (cajaW - 70 - 20) / (cajaTo - cajaFrom + 2);
+  const NO_ACCOUNT = "Año sin cuenta en la serie";
   const node = Plot.plot({
-    width: widthOf("p2-caja"), height: 280, marginLeft: 70, style: STYLE,
-    x: { domain: [1781.5, 1818.5], tickFormat: yearFmt, label: null },
+    width: cajaW, height: 280, marginLeft: 70, marginRight: 20, style: STYLE,
+    x: { domain: [cajaFrom - 0.5, cajaTo + 1.5], tickFormat: yearFmt, label: null },
     y: { grid: true, tickFormat: fmt, label: "Ingresos del año (pesos de a ocho)" },
     color: { domain: CAJA_GROUPS.map((g) => g[0]), range: CAJA_GROUPS.map((g) => g[1]) },
     marks: [
+      Plot.rect(noAccount, { x1: (y) => y, x2: (y) => y + 1, fill: C.band, insetLeft: 1, insetRight: 1,
+        title: (y) => `${y}: ${NO_ACCOUNT.toLowerCase()}`, tip: true }),
+      Plot.text(runs.filter((r) => (r.to - r.from + 1) * pxPerYear >= 64), { x: (r) => (r.from + r.to + 1) / 2,
+        text: () => "sin cuenta", frameAnchor: "top", dy: 6, fill: C.ink2 }),
       Plot.rectY(D.caja, { x: "year", interval: 1, y: "pesos", fill: "group",
         order: CAJA_GROUPS.map((g) => g[0]), insetLeft: 1, insetRight: 1,
         title: (d) => `${d.year} · ${d.group}\n${fmt(d.pesos)} pesos`, tip: true }),
       Plot.ruleY([0], { stroke: C.other }),
     ],
   });
-  put("p2-caja", "Ingresos de la Caja Real de San Carlos de Chiloé, 1782–1817", node,
-    legend(CAJA_GROUPS.map(([label, color]) => ({ label, color }))));
+  put("p2-caja", `Ingresos de la Caja Real de San Carlos de Chiloé, ${cajaFrom}–${cajaTo}`, node,
+    legend([...CAJA_GROUPS.map(([label, color]) => ({ label, color })),
+      { label: NO_ACCOUNT, color: C.band, cls: "band" }]));
 
   // Where the colonial money went: one highlighted bar, the rest grey.
   const out = d3.sort(D.caja_out, (d) => -d.pesos);
@@ -339,7 +372,7 @@ function drawP2() {
     x: { axis: null }, y: { label: null, domain: out.map((d) => d.group) },
     marks: [
       Plot.barX(out, { y: "group", x: "pesos", insetTop: 6, insetBottom: 6, rx: 4,
-        fill: (d) => (d.group === "Tropa y defensa" ? C.s1 : C.other),
+        fill: (d) => (d.group === "Tropa y defensa" ? C.estado : C.other),
         title: (d) => `${d.group}: ${fmt(d.pesos)} pesos, 1782–1817`, tip: true }),
       Plot.text(out, { y: "group", x: "pesos", dx: 6, textAnchor: "start", fill: C.ink,
         text: (d) => pct(d.pesos / outTotal) }),
@@ -348,12 +381,20 @@ function drawP2() {
   put("p2-out", "En qué se gastaba, 1782–1817 (sin depósitos)", node2);
 
   // The Republic's budget for the province, four groups of ministries.
+  // The two ends of the story in the State's blue, dark for the troops (the
+  // thread from the situado) and light for the schools; worship and the
+  // catch-all in grey.
   const BUDGET = [
-    ["Guerra y Marina", C.s1],
-    ["Culto", C.s2],
-    ["Instrucción Pública", C.s3],
-    ["Interior, Hacienda y Justicia", C.other],
+    ["Guerra y Marina", C.estado],
+    ["Culto", C.greyMid],
+    ["Instrucción Pública", C.estadoClaro],
+    ["Interior, Hacienda y Justicia", C.greyLight],
   ];
+  // Stack order: a normalized stack aligns its bottom and its top edge, so the
+  // two ends of the story sit there (war at the bottom, schools at the top).
+  // The two greys go between, split so that no neighbours are close in tone
+  // (validated in this order).
+  const STACK = ["Guerra y Marina", "Interior, Hacienda y Justicia", "Culto", "Instrucción Pública"];
   const bud = D.budget_republic.map((d) => ({ ...d,
     group: ["Guerra y Marina", "Culto", "Instrucción Pública"].includes(d.section) ? d.section
       : "Interior, Hacienda y Justicia" }));
@@ -364,7 +405,7 @@ function drawP2() {
     color: { domain: BUDGET.map((b) => b[0]), range: BUDGET.map((b) => b[1]) },
     marks: [
       Plot.barY(bud, { x: "year", y: "pesos", fill: "group", offset: "normalize",
-        order: BUDGET.map((b) => b[0]),
+        order: STACK,
         title: (d) => `${d.year} · ${d.section}: ${fmt(d.pesos)} pesos`, tip: true }),
     ],
   });
@@ -389,19 +430,58 @@ function drawP2() {
 
 /* ---------------------------------------------------------------- panel 3 */
 
-// Isotype rows: one icon per `per` units, rounded. Emoji for the draft; the
-// poster will want drawn icons that print the same everywhere.
+// Isotype rows: one icon per `per` units, rounded. The icons are drawn here,
+// not emoji, so they print the same everywhere and take the colour of what
+// they count: crops and apple trees the green of crops, pigs the brown of the
+// hams; sheep and cattle have no colour of their own on the sheet, so grey.
+// Silhouettes on a 20 x 20 grid, filled with currentColor; holes are evenodd.
+const ICON_SHAPES = {
+  papa: '<path fill-rule="evenodd" d="M2.5 11.5C2.5 7 5.5 4 10 4s7.5 2.5 7.5 6.5S14.5 16 10 16 2.5 15 2.5 11.5z' +
+    'M7 8.5a1 1 0 1 0 .01 0zM12.5 11a1 1 0 1 0 .01 0zM9 13a.8.8 0 1 0 .01 0z"/>',
+  trigo: '<rect x="9.4" y="9" width="1.2" height="10.5" rx=".6"/>' +
+    '<ellipse cx="10" cy="2.6" rx="1.4" ry="2.2"/>' +
+    [4.8, 7.6, 10.4].map((y) => `<ellipse cx="8.2" cy="${y}" rx="1.5" ry="2.5" transform="rotate(-28 8.2 ${y})"/>` +
+      `<ellipse cx="11.8" cy="${y}" rx="1.5" ry="2.5" transform="rotate(28 11.8 ${y})"/>`).join(""),
+  cebada: '<rect x="9.4" y="9" width="1.2" height="10.5" rx=".6"/>' +
+    '<g stroke="currentColor" stroke-width=".7" stroke-linecap="round" fill="none">' +
+    '<path d="M10 2V.3M7.4 4.3 5.6 1M12.6 4.3 14.4 1M7.2 7.3 4.4 4.6M12.8 7.3l2.8-2.7"/></g>' +
+    '<ellipse cx="10" cy="3" rx="1.4" ry="2"/>' +
+    [5.2, 8.2, 11].map((y) => `<ellipse cx="8.3" cy="${y}" rx="1.4" ry="2.2" transform="rotate(-28 8.3 ${y})"/>` +
+      `<ellipse cx="11.7" cy="${y}" rx="1.4" ry="2.2" transform="rotate(28 11.7 ${y})"/>`).join(""),
+  manzano: '<path fill-rule="evenodd" d="M10 1.5a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13z' +
+    'M7.5 6a1.1 1.1 0 1 0 .01 0zM12.5 9a1.1 1.1 0 1 0 .01 0zM8.8 11.2a1 1 0 1 0 .01 0z"/>' +
+    '<rect x="9" y="13" width="2" height="6" rx=".6"/>',
+  oveja: '<circle cx="8" cy="9.5" r="3.4"/><circle cx="11.5" cy="8.6" r="3.6"/><circle cx="14.6" cy="10.4" r="3"/>' +
+    '<circle cx="10.6" cy="12" r="3.2"/><ellipse cx="4.2" cy="8.6" rx="2.2" ry="2.7"/>' +
+    '<rect x="7.4" y="13" width="1.3" height="5.5" rx=".6"/><rect x="13.2" y="13" width="1.3" height="5.5" rx=".6"/>',
+  cerdo: '<ellipse cx="11" cy="10.5" rx="7" ry="4.8"/><rect x="2" y="8.6" width="3" height="3.6" rx="1"/>' +
+    '<path d="M5.4 4.6 8.6 7 5 8.2z"/>' +
+    '<rect x="6.6" y="13.5" width="1.6" height="4.5" rx=".6"/><rect x="13.6" y="13.5" width="1.6" height="4.5" rx=".6"/>' +
+    '<path d="M17.8 9.4c1.4-.4 1.6-2 .5-2.3" stroke="currentColor" stroke-width=".9" fill="none" stroke-linecap="round"/>',
+  vacuno: '<rect x="5" y="6.8" width="12.5" height="7.2" rx="2.2"/><rect x="1.4" y="5" width="4.6" height="5.4" rx="1.6"/>' +
+    '<path d="M1.6 5.4.6 3M5.6 5.4l1-2.4" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>' +
+    '<rect x="6" y="13" width="1.4" height="5.5" rx=".6"/><rect x="8.6" y="13" width="1.4" height="5.5" rx=".6"/>' +
+    '<rect x="13.4" y="13" width="1.4" height="5.5" rx=".6"/><rect x="15.8" y="13" width="1.4" height="5.5" rx=".6"/>' +
+    '<path d="M17.4 8c1.2 1 1.4 3.4 1 5.4" stroke="currentColor" stroke-width=".8" fill="none" stroke-linecap="round"/>',
+};
+// One hidden sprite; each icon is a <use> of its symbol.
+document.body.insertAdjacentHTML("afterbegin",
+  '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' +
+  Object.entries(ICON_SHAPES).map(([id, body]) => `<symbol id="ic-${id}" viewBox="0 0 20 20">${body}</symbol>`).join("") +
+  "</svg>");
+const iconSvg = (id) => `<svg class="ic" viewBox="0 0 20 20"><use href="#ic-${id}"/></svg>`;
+
 const CROPS = [
-  { item: "papas", label: "Papas", icon: "🥔" },
-  { item: "trigo", label: "Trigo", icon: "🌾" },
-  { item: "cebada", label: "Cebada", icon: "🌾" },
+  { item: "papas", label: "Papas", icon: "papa", color: C.vegetal },
+  { item: "trigo", label: "Trigo", icon: "trigo", color: C.vegetal },
+  { item: "cebada", label: "Cebada", icon: "cebada", color: C.vegetal },
 ];
 const HERDS = [
-  { item: "ganado lanar", label: "Ovejas", icon: "🐑" },
-  { item: "ganado de cerdo", label: "Cerdos", icon: "🐖" },
-  { item: "ganado vacuno", label: "Vacunos", icon: "🐄" },
+  { item: "ganado lanar", label: "Ovejas", icon: "oveja", color: C.greyMid },
+  { item: "ganado de cerdo", label: "Cerdos", icon: "cerdo", color: C.jamon },
+  { item: "ganado vacuno", label: "Vacunos", icon: "vacuno", color: C.greyMid },
 ];
-const TREES = [{ item: "manzanos", label: "Manzanos", icon: "🍎" }];
+const TREES = [{ item: "manzanos", label: "Manzanos", icon: "manzano", color: C.vegetal }];
 
 function isotype(box, title, rows, spec, per, unit, aside = "") {
   const block = document.createElement("div");
@@ -422,7 +502,8 @@ function isotype(box, title, rows, spec, per, unit, aside = "") {
     // The asterisk is the footnote under panel 3: barley and pigs share a figure.
     const star = /same figure/.test(d.note ?? "") ? " *" : "";
     row.innerHTML = `<div class="row-head"><b>${s.label}${star}</b> · ${q}</div>` +
-      `<div class="icons" aria-hidden="true">${s.icon.repeat(Math.max(1, Math.round(d.quantity / per)))}</div>`;
+      `<div class="icons" aria-hidden="true" style="color: ${s.color}">` +
+      `${iconSvg(s.icon).repeat(Math.max(1, Math.round(d.quantity / per)))}</div>`;
     block.append(row);
   }
   box.append(block);
@@ -544,6 +625,17 @@ function drawP4() {
   const tip = (d) => `${d.year}: ${fmt(d.population)}\n${d.kind === "census" ? "Censo" : "Estimación"} · ${d.scope}` +
     (d.note ? `\n${d.note}` : "");
   const gapFrom = d3.max(early, (d) => d.year), gapTo = d3.min(late, (d) => d.year);
+  // A line between two points says they are one series. It is drawn solid
+  // only from census to census, dashed where either end is a historian's
+  // estimate, and not at all where the count switches from the indigenous
+  // population alone to everyone.
+  const indigenousOnly = (d) => d.scope.startsWith("indigenous");
+  const links = [early, late]
+    .flatMap((s) => d3.pairs(d3.sort(s, (d) => d.year)))
+    .filter(([a, b]) => indigenousOnly(a) === indigenousOnly(b))
+    .map(([a, b]) => ({ x1: a.year, y1: a.population, x2: b.year, y2: b.population,
+      solid: a.kind === "census" && b.kind === "census", indigenous: indigenousOnly(a) }));
+  const linkOpts = { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: C.gente, strokeWidth: 2 };
 
   const node = Plot.plot({
     width: widthOf("p4-pop"), height: 380, marginLeft: 70, marginRight: 20, style: STYLE,
@@ -554,15 +646,15 @@ function drawP4() {
         insetLeft: 6, insetRight: 6 }),
       Plot.text([{ x: (gapFrom + gapTo) / 2 }], { x: "x", y: 100000, fill: C.ink2, rotate: -90,
         text: () => `Censos ${gapFrom}–${gapTo}: por transcribir` }),
-      Plot.line(early, { x: "year", y: "population", stroke: C.s1, strokeWidth: 2 }),
-      Plot.line(late, { x: "year", y: "population", stroke: C.s1, strokeWidth: 2 }),
+      Plot.link(links.filter((l) => l.solid), linkOpts),
+      Plot.link(links.filter((l) => !l.solid), { ...linkOpts, strokeDasharray: "5,4" }),
       Plot.dot(P.filter(aside), { x: "year", y: "population", r: 4, fill: C.other, stroke: C.surface,
         strokeWidth: 2, title: tip, tip: true }),
       Plot.dot(main, { x: "year", y: "population", r: 5, strokeWidth: 2,
-        fill: (d) => (d.kind === "census" ? C.s1 : C.surface), stroke: C.s1, title: tip, tip: true }),
+        fill: (d) => (d.kind === "census" ? C.gente : C.surface), stroke: C.gente, title: tip, tip: true }),
       Plot.text(main.filter((d) => d.year === d3.min(main, (e) => e.year)), {
-        x: "year", y: "population", dy: -14, dx: -4, textAnchor: "start", fill: C.ink,
-        text: (d) => `${fmt(d.population)} (${d.year})` }),
+        x: "year", y: "population", dy: -8, dx: -4, textAnchor: "start", lineAnchor: "bottom", fill: C.ink,
+        text: (d) => `${fmt(d.population)} (${d.year})` + (indigenousOnly(d) ? "\nsolo población indígena" : "") }),
       Plot.text(main.filter((d) => [1684, 1784, 1920].includes(d.year)), {
         x: "year", y: "population", dy: -14, fill: C.ink, text: (d) => `${fmt(d.population)} (${d.year})` }),
       Plot.text(main.filter((d) => d.year === d3.max(main, (e) => e.year)), {
@@ -571,9 +663,11 @@ function drawP4() {
     ],
   });
   put("p4-pop", "Habitantes de Chiloé", node, legend([
-    { label: "Censo", color: C.s1, cls: "round" },
-    { label: "Estimación de historiadores", color: C.s1, cls: "hollow" },
-    { label: "Otro territorio o dudoso", color: C.other, cls: "round" }]));
+    { label: "Censo", color: C.gente, cls: "round" },
+    { label: "Estimación de historiadores", color: C.gente, cls: "hollow" },
+    { label: "Otro territorio o dudoso", color: C.other, cls: "round" },
+    { label: "De censo a censo", color: C.gente, cls: "line" },
+    { label: "Tramo con una estimación", color: C.gente, cls: "dashed" }]));
 
   const E = D.emigration.filter((d) => d.chilotes != null).map((d) => ({
     ...d, label: `${d.year} · ${d.place}` }));
@@ -581,7 +675,7 @@ function drawP4() {
     width: widthOf("p4-emig"), height: 40 * E.length + 40, marginLeft: 10, marginRight: 60, style: STYLE,
     x: { axis: null }, y: { axis: null, domain: E.map((d) => d.label) },
     marks: [
-      Plot.barX(E, { y: "label", x: "chilotes", fill: C.s1, insetTop: 18, insetBottom: 4, rx: 4,
+      Plot.barX(E, { y: "label", x: "chilotes", fill: C.gente, insetTop: 18, insetBottom: 4, rx: 4,
         title: (d) => `${d.label}: ${fmt(d.chilotes)} chilotes` + (d.place_total ? ` de ${fmt(d.place_total)} habitantes` : ""),
         tip: true }),
       Plot.text(E, { y: "label", x: 0, text: "label", dy: -10, textAnchor: "start", fill: C.ink2 }),
@@ -603,11 +697,13 @@ function drawP4() {
 /* ---------------------------------------------------------------- panel 5 */
 
 const GROUPS = [
-  // Stack order = slot order, the one the validator passes for neighbours.
-  ["MOLUSCOS", "Moluscos (choritos y otros)", C.s1],
-  ["ABALONES o EQUINODERMOS", "Abalones y equinodermos", C.s2],
-  ["SALMONES", "Salmones", C.s3],
-  ["ALGAS", "Algas", C.s4],
+  // Salmon is the subject of the panel and keeps the one red on the sheet;
+  // algae take the green of crops; the shellfish are grey, dark and light.
+  // Stack order = this order, the one the validator passes for neighbours.
+  ["MOLUSCOS", "Moluscos (choritos y otros)", C.greyMid],
+  ["SALMONES", "Salmones", C.salmon],
+  ["ABALONES o EQUINODERMOS", "Abalones y equinodermos", C.greyLight],
+  ["ALGAS", "Algas", C.vegetal],
 ];
 const GROUP_NAME = Object.fromEntries(GROUPS.map(([k, v]) => [k, v]));
 const COMUNA_NAME = {
@@ -625,27 +721,36 @@ function drawP5() {
   const perYear = d3.flatRollup(rows, (v) => ({ n: d3.sum(v, (d) => d.n), ha: d3.sum(v, (d) => d.ha) }),
     (d) => d.year_granted, (d) => d.group).map(([year, group, v]) => ({ year, group, ...v }));
   const color = { domain: GROUPS.map((g) => g[1]), range: GROUPS.map((g) => g[2]) };
-  const groupLegend = legend(GROUPS.map(([, label, c]) => ({ label, color: c })));
   // ISA was first found in 2007 (Román et al. 2015); the open crisis came at
   // the end of 2008 (Polis 2012). Grants fell in 2007 for mussels too, which
   // ISA does not infect, so the drop is not the virus alone.
   const events = [{ year: 2007, text: "aparece el virus ISA" }, { year: 2016, text: "bloom de algas" }];
 
+  // One row per species group on a shared scale, so each wave has its own
+  // baseline and its timing can be read; in a stack only the bottom layer
+  // could. Rows go by the mean year of grant, oldest wave first.
+  const meanYear = d3.rollup(rows, (v) => d3.sum(v, (d) => d.n * d.year_granted) / d3.sum(v, (d) => d.n),
+    (d) => d.group);
+  const waves = d3.sort(GROUPS.map((g) => g[1]).filter((g) => meanYear.has(g)), (g) => meanYear.get(g));
   const node = Plot.plot({
-    width: widthOf("p5-years"), height: 280, marginLeft: 60, style: STYLE,
+    width: widthOf("p5-years"), height: 76 * waves.length + 40, marginLeft: 60, style: STYLE,
     x: { domain: [1979.5, 2026.5], tickFormat: yearFmt, label: null },
-    y: { grid: true, label: "Concesiones otorgadas en el año (vigentes hoy)" },
+    y: { grid: true, ticks: 2, label: "Concesiones otorgadas en el año (vigentes hoy)" },
+    fy: { domain: waves, axis: null, padding: 0.18 },
     color,
     marks: [
-      Plot.rectY(perYear, { x: "year", interval: 1, y: "n", fill: "group",
-        order: GROUPS.map((g) => g[1]), insetLeft: 1, insetRight: 1,
-        title: (d) => `${d.year} · ${d.group}: ${d.n} concesiones, ${fmt(d.ha)} ha`, tip: true }),
       Plot.ruleX(events, { x: "year", stroke: C.muted }),
-      Plot.text(events, { x: "year", text: "text", frameAnchor: "top", dx: 6, textAnchor: "start", fill: C.ink2 }),
+      Plot.rectY(perYear, { x: "year", interval: 1, y: "n", fill: "group", fy: "group",
+        insetLeft: 1, insetRight: 1,
+        title: (d) => `${d.year} · ${d.group}: ${d.n} concesiones, ${fmt(d.ha)} ha`, tip: true }),
+      Plot.text(events.map((e) => ({ ...e, fy: waves[0] })), { x: "year", fy: "fy", text: "text",
+        frameAnchor: "top", dx: 6, dy: 4, textAnchor: "start", fill: C.ink2 }),
+      Plot.text(waves, { fy: (g) => g, text: (g) => g, frameAnchor: "top-left", dx: 6, dy: 4,
+        fill: C.ink, fontWeight: 600 }),
       Plot.ruleY([0], { stroke: C.other }),
     ],
   });
-  put("p5-years", "Concesiones de acuicultura otorgadas por año, diez comunas de Chiloé", node, groupLegend);
+  put("p5-years", "Concesiones de acuicultura otorgadas por año, diez comunas de Chiloé", node);
 
   const byComuna = d3.flatRollup(rows, (v) => d3.sum(v, (d) => d.n), (d) => d.comuna, (d) => d.group)
     .map(([comuna, group, n]) => ({ comuna, group, n }));
@@ -667,47 +772,59 @@ function drawP5() {
     y: { domain: NORTH_TO_SOUTH, label: null },
     x: { domain: [0, d3.max(pop, (d) => d.pop_2024) * 1.05], grid: true, tickFormat: fmt, label: "Habitantes" },
     marks: [
-      Plot.ruleY(pop, { y: "comuna", x1: "residentes_2017", x2: "pop_2024", stroke: C.s1, strokeWidth: 2 }),
-      Plot.dot(pop, { y: "comuna", x: "residentes_2017", r: 4, stroke: C.s1, strokeWidth: 2, fill: C.surface }),
-      Plot.dot(pop, { y: "comuna", x: "pop_2024", r: 5, fill: C.s1, stroke: C.surface, strokeWidth: 2,
+      Plot.ruleY(pop, { y: "comuna", x1: "residentes_2017", x2: "pop_2024", stroke: C.gente, strokeWidth: 2 }),
+      Plot.dot(pop, { y: "comuna", x: "residentes_2017", r: 4, stroke: C.gente, strokeWidth: 2, fill: C.surface }),
+      Plot.dot(pop, { y: "comuna", x: "pop_2024", r: 5, fill: C.gente, stroke: C.surface, strokeWidth: 2,
         title: (d) => `${d.comuna}: ${fmt(d.pop_2024)} en 2024, ${fmt(d.residentes_2017)} residentes en 2017`, tip: true }),
       Plot.text(pop, { y: "comuna", x: (d) => Math.max(d.pop_2024, d.residentes_2017), dx: 10, textAnchor: "start",
         fill: C.ink, text: (d) => `${d.change_pct > 0 ? "+" : ""}${es.format(".1f")(d.change_pct)} %` }),
     ],
   });
   put("p5-pop", "Habitantes por comuna, 2017 → 2024", node3, legend([
-    { label: "2017 (residentes habituales)", color: C.s1, cls: "hollow" },
-    { label: "2024", color: C.s1, cls: "round" }]));
+    { label: "2017 (residentes habituales)", color: C.gente, cls: "hollow" },
+    { label: "2024", color: C.gente, cls: "round" }]));
 
   // The same two industries measured four ways. Export value is national:
   // salmon is farmed from Los Lagos to Magallanes, mussels almost only here.
   const sc = Object.fromEntries(D.concession_scale.map((d) => [d.T_GRUPOESPECIE, d]));
   const ex = Object.fromEntries(D.exports_2024.map((d) => [d.group, d]));
-  const PAIR = [["Salmones", C.s3, sc.SALMONES, ex["salmónidos"]], ["Moluscos", C.s1, sc.MOLUSCOS, ex["mitílidos"]]];
   const measures = [
-    { title: "Concesiones vigentes", v: (s) => s.concessions, f: fmt },
-    { title: "Hectáreas concesionadas", v: (s) => s.hectares, f: fmt },
-    { title: "Dueños distintos", v: (s) => s.holders, f: fmt },
-    { title: "Exportaciones 2024, millones de US$ (todo Chile)", v: (s, e) => e.value_kusd_2024 / 1000, f: fmt },
+    { label: "Concesiones vigentes", v: (s) => s.concessions },
+    { label: "Hectáreas concesionadas", v: (s) => s.hectares },
+    { label: "Dueños distintos", v: (s) => s.holders },
+    { label: "Exportaciones de Chile 2024 (MUS$)", v: (s, e) => e.value_kusd_2024 / 1000 },
   ];
+  // Four measures in four units, brought to one: the salmon share of salmon
+  // plus molluscs. On a common 0-100 % axis with the half marked, the flip
+  // is seen rather than remembered across four separate scales.
+  const shares = d3.sort(measures.map((m) => {
+    const salmon = m.v(sc.SALMONES, ex["salmónidos"]), other = m.v(sc.MOLUSCOS, ex["mitílidos"]);
+    return { ...m, salmon, other, share: salmon / (salmon + other) };
+  }), (d) => d.share);
+  const shareTip = (d) => `${d.label}\nSalmones: ${fmt(d.salmon)}\nMoluscos: ${fmt(d.other)}`;
+  const bandOpts = { y: "label", insetTop: 20, insetBottom: 4, title: shareTip, tip: true };
+  const nodeShare = Plot.plot({
+    width: widthOf("p5-scale"), height: 48 * shares.length + 40, marginLeft: 10, marginRight: 50, style: STYLE,
+    x: { domain: [0, 1], ticks: [0, 0.5, 1], tickFormat: pct, label: null },
+    y: { axis: null, domain: shares.map((d) => d.label) },
+    marks: [
+      Plot.barX(shares, { ...bandOpts, x1: 0, x2: "share", fill: C.salmon }),
+      Plot.barX(shares, { ...bandOpts, x1: "share", x2: 1, fill: C.greyMid }),
+      // The half, drawn across the bars only so it does not strike the labels.
+      Plot.tickX(shares, { x: () => 0.5, y: "label", insetTop: 18, insetBottom: 2, stroke: C.ink, strokeWidth: 1.5,
+        strokeDasharray: "3,3" }),
+      Plot.text(shares, { y: "label", x: 0, dy: -11, textAnchor: "start", fill: C.ink2,
+        fontSize: widthOf("p5-scale") < 420 ? 11 : 12,
+        text: (d) => `${d.label}: ${fmt(d.salmon)} de ${fmt(d.salmon + d.other)}` }),
+      Plot.text(shares, { y: "label", x: 1, dx: 8, dy: 8, textAnchor: "start", fill: C.ink, fontWeight: 600,
+        text: (d) => pct(d.share) }),
+    ],
+  });
+  put("p5-scale", "Salmones frente a moluscos, medidos de cuatro maneras", nodeShare, legend([
+    { label: "Parte de los salmones", color: C.salmon },
+    { label: "Parte de los moluscos (choritos y otros)", color: C.greyMid },
+    { label: "La mitad", color: C.ink, cls: "dashed" }]));
   const scaleBox = $("p5-scale");
-  scaleBox.replaceChildren();
-  for (const [i, m] of measures.entries()) {
-    const fig = document.createElement("figure");
-    fig.className = "chart";
-    fig.id = `p5-scale-${i}`;
-    scaleBox.append(fig);
-    const rows = PAIR.map(([label, color, s, e]) => ({ label, color, value: m.v(s, e) }));
-    const node = Plot.plot({
-      width: widthOf(fig.id), height: 90, marginLeft: 70, marginRight: 50, style: STYLE,
-      x: { axis: null, domain: [0, d3.max(rows, (d) => d.value)] }, y: { label: null, domain: rows.map((d) => d.label) },
-      marks: [
-        Plot.barX(rows, { y: "label", x: "value", fill: (d) => d.color, insetTop: 5, insetBottom: 5, rx: 4 }),
-        Plot.text(rows, { y: "label", x: "value", dx: 6, textAnchor: "start", fill: C.ink, text: (d) => m.f(d.value) }),
-      ],
-    });
-    put(fig.id, m.title, node);
-  }
   const pend = d3.sort(D.concession_scale, (d) => -d.pending);
   let note = $("p5-pending");
   if (!note) {
@@ -748,7 +865,7 @@ function drawKept() {
   const node = Plot.plot({
     width: widthOf("p6-kept"), height: 34 * kept.length + 20, marginLeft: 130, marginRight: 80, style: STYLE,
     x: { axis: null }, y: { label: null, domain: kept.map(keptLabel) },
-    color: { domain: ["Cosechado", SHIPPED], range: [C.s1, C.s3] },
+    color: { domain: ["Cosechado", SHIPPED], range: [C.vegetalClaro, C.vegetal] },
     marks: [
       Plot.barX(kept, { y: keptLabel, x: "v", fill: "what", insetTop: 6, insetBottom: 6, rx: 4,
         title: (d) => `${d.crop}, ${d.what.toLowerCase()} en 1828: ${show(d)} ${unit}`, tip: true }),
@@ -756,7 +873,7 @@ function drawKept() {
     ],
   });
   const head = document.createElement("div");
-  head.append(unitSwitch(), legend([{ label: "Cosechado", color: C.s1 }, { label: SHIPPED, color: C.s3 }]));
+  head.append(unitSwitch(), legend([{ label: "Cosechado", color: C.vegetalClaro }, { label: SHIPPED, color: C.vegetal }]));
   put("p6-kept", `1828: lo que se cosechó y lo que salió por el puerto (${unit})`, node, head);
 }
 UNIT_VIEWS.push(drawKept);
@@ -778,18 +895,18 @@ function drawP6() {
     x: { grid: true, tickFormat: fmt, label: "Cerdos", domain: [0, d3.max(P, (d) => d.pigs) * 1.1] },
     y: { domain: years, label: null },
     marks: [
-      Plot.ruleY(links, { y: "year", x1: "x1", x2: "x2", stroke: C.s1, strokeWidth: 2 }),
+      Plot.ruleY(links, { y: "year", x1: "x1", x2: "x2", stroke: C.jamon, strokeWidth: 2 }),
       Plot.dot(other.map((d) => ({ ...d, year: String(d.year) })), { y: "year", x: "pigs", r: 5, fill: C.other,
         stroke: C.surface, strokeWidth: 2, title: tip, tip: true }),
-      Plot.dot(declared.map((d) => ({ ...d, year: String(d.year) })), { y: "year", x: "pigs", r: 6, fill: C.s1,
+      Plot.dot(declared.map((d) => ({ ...d, year: String(d.year) })), { y: "year", x: "pigs", r: 6, fill: C.jamon,
         stroke: C.surface, strokeWidth: 2, title: tip, tip: true }),
       Plot.dot(real.map((d) => ({ ...d, year: String(d.year) })), { y: "year", x: "pigs", r: 6, fill: C.surface,
-        stroke: C.s1, strokeWidth: 2, title: tip, tip: true }),
+        stroke: C.jamon, strokeWidth: 2, title: tip, tip: true }),
     ],
   });
   put("p6-pigs", "Cerdos: los que se declaraban y los que había", node2, legend([
-    { label: "Declarados al Estado", color: C.s1, cls: "round" },
-    { label: "Los que había, según quien contaba", color: C.s1, cls: "hollow" },
+    { label: "Declarados al Estado", color: C.jamon, cls: "round" },
+    { label: "Los que había, según quien contaba", color: C.jamon, cls: "hollow" },
     { label: "Estimación provincial de 1828", color: C.other, cls: "round" }]));
 
   // Facts that are single numbers, each computed from the bundle.

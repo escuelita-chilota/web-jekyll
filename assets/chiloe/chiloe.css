@@ -6,11 +6,26 @@
    the chart colours from these variables, so this block is the only place
    a colour is set.
 
-   Chart slots, in the order the validator passes for adjacent marks
-   (CVD and normal vision; chroma is low by design, so every chart carries a
-   legend or direct labels):
-     1 label_water #426d84  2 contour_index #b08a5a
-     3 minga #a8442a        4 wetland #6f9480 */
+   Chart colours follow the thing counted, not the chart: on a poster every
+   panel is seen at once and the eye links equal colours, so each hue means
+   one thing on the whole sheet. What is not the subject of its chart is grey.
+     estado   label_water #426d84    money from outside and the troops it paid
+                                     (situado, Tropa y defensa, Guerra y Marina);
+                                     its light step, river #a9c6d4, the schools
+     madera   contour_index #b08a5a  alerce boards
+     jamon    rail #5c4a39           hams and pigs, smoked brown
+     salmon   minga #a8442a          salmon farming, panel 5 only
+     vegetal  wetland #6f9480        crops of land and sea (algae, potatoes,
+                                     wheat); wetland_fill #bcd6c8 its light step
+     gente    place #2b3338          people: population, emigrants, the
+                                     indigenous tribute; a neutral ink, no hue
+     grey     road_secondary #717f86, road_minor #9aa6ac, mainland_coast #c0cace
+   Checked with the dataviz validator chart by chart, on the pairs that touch
+   (stacks in their drawing order): every one clears CVD and the
+   normal-vision floor. Chroma is low by design and the light greys sit below
+   3:1 on white, so every chart carries a legend and a data table. The five
+   hues are not pairwise distinct under protanopia (madera/vegetal and
+   jamon/salmon collapse); no chart puts those pairs together. */
 :root {
   color-scheme: light;
   --page: #f5f2e9;          /* land */
@@ -22,11 +37,17 @@
   --axis: #b6cdd8;          /* water_outline */
   --band: #f5f2e9;          /* land: the stretch without data */
   --border: #c0cace;        /* mainland_coast */
-  --series-1: #426d84;      /* label_water */
-  --series-2: #b08a5a;      /* contour_index */
-  --series-3: #a8442a;      /* minga */
-  --series-4: #6f9480;      /* wetland */
+  --estado: #426d84;        /* label_water */
+  --estado-claro: #a9c6d4;  /* river */
+  --madera: #b08a5a;        /* contour_index */
+  --jamon: #5c4a39;         /* rail */
+  --salmon: #a8442a;        /* minga */
+  --vegetal: #6f9480;       /* wetland */
+  --vegetal-claro: #bcd6c8; /* wetland_fill */
+  --gente: #2b3338;         /* place */
+  --grey-mid: #717f86;      /* road_secondary */
   --other: #9aa6ac;         /* road_minor */
+  --grey-light: #c0cace;    /* mainland_coast */
   /* The 1829 register had two boxes, hombre and mujer. Its pyramid is drawn
      in celeste and rosado, outside the map palette on purpose: the colours
      are the joke. Pale, so the chart labels both sides in words. */
@@ -122,6 +143,12 @@ details > div { max-height: 360px; overflow: auto; margin-top: 8px; }
 }
 .legend-row span.hollow::before { background: transparent; border: 2px solid var(--swatch); border-radius: 50%; width: 8px; height: 8px; }
 .legend-row span.round::before { border-radius: 50%; }
+.legend-row span.band::before { box-shadow: inset 0 0 0 1px var(--other); }
+.legend-row span.line::before, .legend-row span.dashed::before {
+  background: none; border-radius: 0; width: 18px; height: 0; vertical-align: 4px;
+  border-top: 2px solid var(--swatch);
+}
+.legend-row span.dashed::before { border-top-style: dashed; }
 
 .g-4 { grid-template-columns: repeat(4, 1fr); gap: 16px; }
 @media (max-width: 860px) { .g-4 { grid-template-columns: 1fr 1fr; } }
@@ -130,7 +157,8 @@ details > div { max-height: 360px; overflow: auto; margin-top: 8px; }
 .isotype .row { margin: 0 0 10px; }
 .isotype .row-head { font-size: 13px; color: var(--text-primary); margin-bottom: 2px; }
 .isotype .row-head b { font-weight: 600; }
-.isotype .icons { font-size: 15px; line-height: 1.15; letter-spacing: 1px; word-break: break-all; }
+.isotype .icons { display: flex; flex-wrap: wrap; gap: 2px; }
+.isotype .ic { width: 16px; height: 16px; fill: currentColor; flex: none; }
 .isotype .key { font-size: 12px; color: var(--text-muted); margin: 0 0 6px; }
 
 .note { font-size: 13px; color: var(--text-secondary); margin: 4px 0 16px; }
@@ -167,5 +195,5 @@ details > div { max-height: 360px; overflow: auto; margin-top: 8px; }
   cursor: pointer;
 }
 .units button:hover { color: var(--text-primary); }
-.units button[aria-pressed="true"] { background: var(--series-1); color: var(--surface-1); }
-.units button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.units button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+.units button:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
