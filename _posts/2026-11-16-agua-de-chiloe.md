@@ -33,7 +33,7 @@ estanques de los vecinos.
 
 ## Me quedé pegada en la cartografía
 
-Esto empezó con el [mapa de la Minga de Reparación](https://www.instagram.com/la.ecochilota/reel/DfF7HV2xJHH/). Haciendo las capas me
+Esto empezó con el [mapa de la Minga de Reparación](https://www.instagram.com/la.ecochilota/reel/DfF7HV2xJHH/){: data-umami-event="minga-map-link"}. Haciendo las capas me
 quedé pegada en las aguas interiores, en esa pregunta de manual —*¿conoces el
 ciclo del agua en Chiloé?*— y en darme cuenta de que yo, que estaba dibujando
 el mapa, poco lo entendía. Sabía nombrar ríos, y más o menos para dónde corría
@@ -129,6 +129,10 @@ de un embalse ni de un acuífero profundo y generoso. Viene de cuencas chicas
 —la mediana son 2,5 km²— cubiertas de bosque, que hacen de esponja y de
 filtro. Sáquenle el bosque y no queda sistema.
 
+Y ese bosque se lleva sacando hace siglos: en la Colonia, Chiloé pagaba sus
+tributos y sus deudas en tablas de alerce. Esa cuenta la saqué después, en la
+[historia económica de Chiloé](/historia-economica-chiloe/#p1){: data-umami-event="economy-post-link"}.
+
 Y hay otra esponja que el satélite no ve: la turbera. La saqué del Inventario
 Nacional de Humedales del Ministerio del Medio Ambiente, y en la lámina va con
 puntitos, en el borde del bosque, porque muchas veces está debajo de él. **De
@@ -186,7 +190,7 @@ grilla, no la superficie de una servidumbre.
 
 Las dos están para descargar acá:
 
-| [![Lámina 1 — El agua de Chiloé, cuenca por cuenca](/assets/img/figuras_agua/lamina1_mini.jpg)](/assets/downloads/lamina1_cuencas.pdf) | [![Lámina 2 — El agua que bebemos](/assets/img/figuras_agua/lamina2_mini.jpg)](/assets/downloads/lamina2_captaciones.pdf) |
+| [![Lámina 1 — El agua de Chiloé, cuenca por cuenca](/assets/img/figuras_agua/lamina1_mini.jpg)](/assets/downloads/lamina1_cuencas.pdf){: data-umami-event="sheet-download" data-umami-event-sheet="lamina-1"} | [![Lámina 2 — El agua que bebemos](/assets/img/figuras_agua/lamina2_mini.jpg)](/assets/downloads/lamina2_captaciones.pdf){: data-umami-event="sheet-download" data-umami-event-sheet="lamina-2"} |
 
 Son PDF en tamaño A1. Si tienes acceso a un plotter, imprímelas y **mándanos fotitos**, que
 nos haría muy felices verlas colgadas en una sede. Si no tienes plotter: mucha

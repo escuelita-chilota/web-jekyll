@@ -226,6 +226,25 @@ details > div { max-height: 360px; overflow: auto; margin-top: 8px; }
 .pick select { font: inherit; padding: 3px 6px; border: 1px solid var(--border); border-radius: 6px;
   background: var(--surface-1); color: var(--text-primary); }
 
+/* Links to other pages of the site (the water post, the blog). Ink, not a
+   chart hue: every hue on the sheet means one thing counted. */
+.see-also a, .page-foot a {
+  color: var(--text-primary);
+  text-decoration-color: var(--text-muted);
+  text-underline-offset: 2px;
+}
+.see-also a:hover, .page-foot a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.page-foot {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-secondary);
+  max-width: 80ch;
+}
+.page-foot p { margin: 0 0 6px; }
+.page-foot b { color: var(--text-primary); }
+
 /* The header timeline: each row links to its panel. */
 #coverage a.lane { cursor: pointer; }
 #coverage a.lane:hover text, #coverage a.lane:focus text { text-decoration: underline; }

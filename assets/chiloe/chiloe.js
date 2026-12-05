@@ -7,6 +7,15 @@ const D = window.DATA;
 // it: sketch/ here, /assets/chiloe/ on the blog. Read while the script runs.
 const SCRIPT_URL = document.currentScript?.src || location.href;
 
+// Umami custom events. The blog loads the tracker (cookieless, aggregate
+// counts only); the sketch does not, and there this is a no-op. Event data
+// carries only what was picked, never anything about the reader. Links to
+// other pages are tracked from the HTML instead (data-umami-event), because
+// the tracker holds the navigation until the event is sent.
+function track(name, data) {
+  try { window.umami?.track(name, data); } catch { /* analytics never breaks the page */ }
+}
+
 // Colours come from the CSS tokens (style.css), so the palette lives in one
 // place. The stylesheet is in <head> and this script at the end of <body>,
 // so the values are there when it runs.
@@ -69,7 +78,11 @@ function baseLegend(items, base, onPick) {
     s.setAttribute("role", "button");
     s.tabIndex = 0;
     s.setAttribute("aria-pressed", String(items[i].label === base));
-    const go = () => onPick(items[i].label);
+    const go = () => {
+      // Read the chart before onPick redraws it and drops this legend.
+      track("legend-base", { chart: div.closest("[id]")?.id, base: items[i].label });
+      onPick(items[i].label);
+    };
     s.addEventListener("click", go);
     s.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); }
@@ -203,6 +216,7 @@ function unitSwitch() {
       unit = u;
       try { localStorage.setItem(UNIT_KEY, u); } catch { /* per-viewer nicety only */ }
       const home = group.parentElement?.closest("[id]")?.id;
+      track("unit-switch", { unit: u, chart: home });
       for (const redraw of UNIT_VIEWS) redraw();
       if (home) document.querySelector(`#${home} .units button[aria-pressed="true"]`)?.focus();
     });
@@ -244,7 +258,8 @@ function drawCoverage() {
     .call((g) => g.selectAll("line,path").attr("stroke", C.other));
   for (const l of lanes) {
     const y = top + (l.n - 1) * rowH, mid = y + (narrow ? 28 : rowH / 2);
-    const a = svg.append("a").attr("href", `#${l.id}`).attr("class", "lane");
+    const a = svg.append("a").attr("href", `#${l.id}`).attr("class", "lane")
+      .on("click", () => track("timeline-jump", { panel: l.id }));
     a.append("rect").attr("x", 0).attr("y", y).attr("width", W).attr("height", rowH).attr("fill", "transparent");
     const [y0, y1] = d3.extent(l.ys);
     a.append("rect").attr("x", x(y0) - 3).attr("y", mid - 8).attr("width", Math.max(6, x(y1) - x(y0) + 6))
@@ -1096,6 +1111,7 @@ function comunaPicker() {
   }
   sel.addEventListener("change", () => {
     PICK.comuna = sel.value || null;
+    track("comuna-pick", { comuna: sel.value || "todas" });
     drawP5();
     document.querySelector("#p5-pick select")?.focus();
   });
@@ -1380,3 +1396,35 @@ function render() {
 render();
 let pending;
 window.addEventListener("resize", () => { clearTimeout(pending); pending = setTimeout(render, 150); });
+
+/* ---------------------------------------------------------------- analytics */
+
+// Set up once, not in render(): the <details> and the panel headings are in
+// the HTML and survive every redraw.
+
+// "Ver datos" opened, per panel.
+for (const d of document.querySelectorAll(".panel details")) {
+  d.addEventListener("toggle", () => {
+    if (d.open) track("data-table-open", { panel: d.closest(".panel")?.id });
+  });
+}
+
+// How far readers get: each panel once per visit, when its heading stays on
+// screen for a moment. The heading, not the panel: a panel taller than the
+// screen never shows a large fraction of itself. The wait keeps out the
+// headings a timeline click scrolls past on its way to a later panel.
+const DWELL_MS = 1500;
+if ("IntersectionObserver" in window) {
+  const timers = new Map();
+  const seen = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      clearTimeout(timers.get(e.target));
+      if (e.intersectionRatio < 0.9) continue;
+      timers.set(e.target, setTimeout(() => {
+        seen.unobserve(e.target);
+        track("panel-reached", { panel: e.target.closest(".panel")?.id });
+      }, DWELL_MS));
+    }
+  }, { threshold: 0.9 });
+  for (const h of document.querySelectorAll(".panel h2")) seen.observe(h);
+}
