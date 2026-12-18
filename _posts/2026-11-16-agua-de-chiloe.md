@@ -192,8 +192,10 @@ Las dos están para descargar acá:
 
 | [![Lámina 1 — El agua de Chiloé, cuenca por cuenca](/assets/img/figuras_agua/lamina1_mini.jpg)](/assets/downloads/lamina1_cuencas.pdf){: data-umami-event="sheet-download" data-umami-event-sheet="lamina-1"} | [![Lámina 2 — El agua que bebemos](/assets/img/figuras_agua/lamina2_mini.jpg)](/assets/downloads/lamina2_captaciones.pdf){: data-umami-event="sheet-download" data-umami-event-sheet="lamina-2"} |
 
-Son PDF en tamaño A1. Si tienes acceso a un plotter, imprímelas y **mándanos fotitos**, que
-nos haría muy felices verlas colgadas en una sede. Si no tienes plotter: mucha
+Son PDF en tamaño A1, con fondo blanco para no gastar tinta; si las quieres
+crema, como las figuras de acá, imprímelas en papel marfil. Si tienes acceso a
+un plotter, imprímelas y **mándanos fotitos**, que nos haría muy felices verlas
+colgadas en una sede. Si no tienes plotter: mucha
 paciencia, lo siento. Me enamoré del formato y no me arrepiento. Mientras
 tanto, el PDF aguanta todo el zoom que quieras en el teléfono.
 
