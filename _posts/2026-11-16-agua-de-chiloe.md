@@ -245,7 +245,7 @@ expedientes del SEIA. Cada lámina lleva su propia lista de fuentes impresa al
 pie, con licencia y todo.
 
 Si encuentras un error —un nombre mal escrito, un río que no va para allá, una
-cota que no es— dímelo. Es exactamente para eso que están hechas así.
+cota que no es— [dímelo]({{ site.contact_url }}){: data-umami-event="report-error-link"}. Es exactamente para eso que están hechas así.
 
 <small><em>Actualizado el 18 de noviembre de 2026: la lámina 2 ahora dibuja la
 turbera del Inventario Nacional de Humedales, y la lámina 1 corrige tres

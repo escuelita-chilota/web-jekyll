@@ -8,7 +8,8 @@ plugins:
 title: Escuelita Chilota
 description: > # this means to ignore newlines until "email:"
    Educando un estudiante a la vez; cada uno a su nivel. Abordamos con modestia objetivos ambiciosos.
-email: a-mail@mail.mail
+# where readers report errors; linked from the footer and the posts
+contact_url: "https://github.com/escuelita-chilota/web-jekyll/issues/new"
 #blog logo
 logo: "/assets/img/logo_square.png"
 float_logo: true # true, false (default)
@@ -49,7 +50,7 @@ social:
 
   - icon:	linkedin
     url:	https://www.linkedin.com/company/escuelitachilota/
-    desc:	LinedIn
+    desc:	LinkedIn
     share_url:
     share_title:
     share_link:

@@ -1,7 +1,7 @@
 ---
 ---
 <!DOCTYPE html>
-<html>
+<html lang="es">
   {% include head.html %}
   <body itemscope itemtype="http://schema.org/Article">
     {% include header.html %}
@@ -12,7 +12,7 @@
           <div class="post-image-image" style="background-image: url({% if page.image %}{{ page.image | prepend: site.baseurl }}{% endif %})">
             Article Image
           </div>
-          <div class="post-image-image2" style="background-image: url({% if page.image2 %}{{ page.image2 | prepend: site.baseurl }}{% endif %})">
+          <div class="post-image-image2" style="background-image: url({{ page.image2 | default: page.image | prepend: site.baseurl }})">
             Article Image
           </div>
           <div class="post-meta">
@@ -20,9 +20,7 @@
             <div class="cf post-meta-text">
               <div class="author-image" style="background-image: url({{ site.author_image | prepend: site.baseurl }})">Blog Logo</div>
               <h4 class="author-name" itemprop="author" itemscope itemtype="http://schema.org/Person">{% if page.author %}{{ page.author }}{% else %}{{ site.author }}{% endif %}</h4>
-              on
-              <time datetime="{{ page.date | date: "%F %R" }}">{{ page.date | date_to_string }}</time>
-              <!-- , tagged on {{#foreach tags}}<span class="post-tag-{{slug}}">{{#if @first}}{{else}}, {{/if}}<a href="/tag/{{slug}}">{{name}}</a></span>{{/foreach}} -->
+              · <time datetime="{{ page.date | date_to_xmlschema }}">{% include date_es.html date=page.date %}</time>
             </div>
             <div style="text-align:center">
               <a href="#topofpage" class="topofpage"><i class="fa fa-angle-down"></i></a>
@@ -36,9 +34,7 @@
             <div class="cf post-meta-text">
               <div class="author-image" style="background-image: url({{ site.author_image | prepend: site.baseurl }})">Blog Logo</div>
               <h4 class="author-name" itemprop="author" itemscope itemtype="http://schema.org/Person">{{ page.author }}</h4>
-              on
-              <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date_to_string }}</time>
-              <!-- , tagged on {{#foreach tags}}<span class="post-tag-{{slug}}">{{#if @first}}{{else}}, {{/if}}<a href="/tag/{{slug}}">{{name}}</a></span>{{/foreach}} -->
+              · <time datetime="{{ page.date | date_to_xmlschema }}">{% include date_es.html date=page.date %}</time>
             </div>
           </div>
         </div>
@@ -48,7 +44,7 @@
         {% endif %}
         <section class="post-content">
           <div class="post-reading">
-            <span class="post-reading-time"></span> read
+            <span class="post-reading-time"></span> de lectura
           </div>
           <a name="topofpage"></a>
           {{content}}
@@ -67,23 +63,21 @@
         </footer>
         <div class="bottom-teaser cf">
           <div class="isLeft">
-            <h5 class="index-headline featured"><span>Written by</span></h5>
+            <h5 class="index-headline featured"><span>Escrito por</span></h5>
             <section class="author">
               <div class="author-image" style="background-image: url({{site.author_image | prepend: site.baseurl}})">Blog Logo</div>
               <h4>{% if page.author %}{{ page.author }}{% else %}{{ site.author }}{% endif %}</h4>
-              <p class="bio">{{author.bio}}</p>
               <hr>
-              <p class="published">Published <time datetime="{{ page.date | date: "%F %R" }}">{{ page.date | date_to_string }}</time></p>
+              <p class="published">Publicado el <time datetime="{{ page.date | date_to_xmlschema }}">{% include date_es.html date=page.date %}</time></p>
             </section>
           </div>
-          {{/post}}
           <div class="isRight">
-            <h5 class="index-headline featured"><span>Supported by</span></h5>
+            <h5 class="index-headline featured"><span>Copiar es un acto de amor</span></h5>
             <footer class="site-footer">
-              <section class="poweredby">Proudly published with <a href="http://jekyllrb.com"> Jekyll</a></section>
-              <a class="subscribe" href="{{ "/feed.xml" | prepend: site.baseurl }}"> <span class="tooltip"> <i class="fa fa-rss"></i> You should subscribe to my feed.</span></a>
+              <section class="poweredby"><a href="{{ site.contact_url }}" data-umami-event="report-error-link">¿Encontraste un error? Avísame</a></section>
+              <a class="subscribe" href="{{ "/feed.xml" | prepend: site.baseurl }}"> <span class="tooltip"> <i class="fa fa-rss"></i> Recibe lo nuevo por RSS</span></a>
               <div class="inner">
-                <section class="copyright">Vera Sativa {{ site.time | date: '%Y' }}. ♡ Copying is an act of love. Please copy and share.</section>
+                <section class="copyright">Vera Sativa {{ site.time | date: '%Y' }}. ♡ Cópianos por favor.</section>
               </div>
             </footer>
           </div>
