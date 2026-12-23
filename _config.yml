@@ -8,8 +8,6 @@ plugins:
 title: Escuelita Chilota
 # the line under the name on the home page, and the subtitle of the feed
 description: "Investigaciones con mapas y datos, desde Chiloé"
-# where readers report errors; linked from the footer and the posts
-contact_url: "https://github.com/escuelita-chilota/web-jekyll/issues/new"
 logo: "/assets/img/logo_square.png"
 kramdown:
   html_to_native: true
@@ -18,6 +16,8 @@ kramdown:
 include:
   - .well-known
 author: 'Vera Sativa'
+# who she is and how to write to her; linked from the footer and the posts
+author_url: "https://verasativa.com/about/"
 og_default_img: "/assets/img/logo_full.png"
 timezone: America/Santiago
 paginate:	10
@@ -42,21 +42,6 @@ social:
     share_url:
     share_title:
     share_link:
-
-  - icon:    book
-    url:    https://verasativa.com/data-science-cheat-book/
-    desc:    Cheat Book
-    share_url:
-    share_title:
-    share_link:
-
-  - icon:    podcast
-    url:     https://verasativa.com/STEM.queer/
-    desc:    Podcast
-    share_url:
-    share_title:
-    share_link:
-
 
 testimonials:
   - name: Camila F. Vera Villa

@@ -255,4 +255,4 @@ expedientes del SEIA. Cada lámina lleva su propia lista de fuentes impresa al
 pie, con licencia y todo.
 
 Si encuentras un error —un nombre mal escrito, un río que no va para allá, una
-cota que no es— [dímelo]({{ site.contact_url }}){: data-umami-event="report-error-link"}. Es exactamente para eso que están hechas así.
+cota que no es— [dímelo]({{ site.author_url }}){: data-umami-event="report-error-link"}. Es exactamente para eso que están hechas así.

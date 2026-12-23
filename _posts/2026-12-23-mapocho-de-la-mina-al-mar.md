@@ -183,4 +183,4 @@ DGA. Los humedales son del Inventario Nacional de Humedales, y las hortalizas,
 del Censo Agropecuario 2021. La lista completa, con licencias, va impresa al pie
 de la lámina.
 
-Si encuentras un error, una cifra mal puesta o un canal que no va ahí, [dímelo]({{ site.contact_url }}){: data-umami-event="report-error-link"}.
+Si encuentras un error, una cifra mal puesta o un canal que no va ahí, [dímelo]({{ site.author_url }}){: data-umami-event="report-error-link"}.
