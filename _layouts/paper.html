@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  {% include meta.html %}
+  <link rel="stylesheet" href="{{ "/css/paper.css" | prepend: site.baseurl }}" />
+</head>
+<body{% if page.url == "/" %} class="home"{% endif %}>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="brand">
+        <img src="{{ site.logo | prepend: site.baseurl }}" alt="" width="56" height="56" />
+        {% if page.url == "/" %}
+        <div>
+          <h1 class="brand-name">{{ page.title }}</h1>
+          <p class="brand-line">{{ page.tagline }}</p>
+        </div>
+        {% else %}
+        <a class="brand-name" href="{{ "/" | prepend: site.baseurl }}">{{ site.title }}</a>
+        {% endif %}
+      </div>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="{{ "/#atlas" | prepend: site.baseurl }}">Investigaciones</a>
+        <a href="{{ "/escuelita/" | prepend: site.baseurl }}"{% if page.url == "/escuelita/" %} aria-current="page"{% endif %}>La escuelita</a>
+        <a href="{{ "/feed.xml" | prepend: site.baseurl }}" data-umami-event="feed-link">RSS</a>
+      </nav>
+    </header>
+    <main id="contenido">
+{{ content }}
+    </main>
+    <footer class="colophon">
+      <p>Vera Sativa, {{ site.time | date: '%Y' }} · <a href="{{ site.contact_url }}" data-umami-event="report-error-link">¿Encontraste un error? Avísame</a></p>
+      <p class="love">Copiar es un acto de amor. Cópianos por favor.</p>
+    </footer>
+  </div>
+  {% include analytics.html %}
+</body>
+</html>

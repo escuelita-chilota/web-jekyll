@@ -2,6 +2,7 @@
 layout: post
 title: "El Mapocho, de la mina al mar"
 date: 2026-12-23 17:30 -0300
+lead_image: "/assets/img/figuras_mapocho/lamina_mapocho_mini.jpg"
 share_image: "/assets/img/figuras_mapocho/compartir_santiago.jpg"
 share_image_alt: "Mapa de Santiago con el Mapocho cruzándolo: en rojo, el camino del derrame desde Los Bronces"
 author: "Vera Sativa"

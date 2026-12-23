@@ -3,6 +3,8 @@ layout: post
 title:  "¿Cómo se refleja Chile a través de las redes sociales? Primer acercamiento a la filtración masiva de datos de Facebook"
 date:   2021-04-08 22:04 -0400+
 image: "/assets/img/posts/facebook/shishigang.jpeg"
+card_image: "/assets/img/posts/facebook/gender_relationship.png"
+card_whole: true
 author: "Vera Sativa e Ignacia Taré"
 ---
 En diciembre de 2019, más de 267 millones de usuarios de Facebook vieron vulnerados sus datos: en la filtración estaban teléfonos, emails, nombres completos, y más. La información que esos usuarios configuraron en su perfiles, tanto público como privado, de esta red social se vio expuesta, primero a la venta en la darknet, y recientemente descargable en la internet general. 

@@ -1,0 +1,41 @@
+---
+layout: paper
+---
+{% comment %}
+The latest post goes large and the rest become the atlas, numbered from the
+oldest, so a number never changes when a new one is published.
+Images, all optional, in the front matter of a post:
+  lead_image   what the post shows while it is the latest
+  card_image   what it shows in the atlas; card_whole: true to fit it uncut
+Without them: share_image, then image.
+{% endcomment %}
+{% assign lead = site.posts.first %}
+{% assign lead_image = lead.lead_image | default: lead.share_image | default: lead.image %}
+<article class="lead">
+  <div>
+    <p class="meta"><b>N.º {{ site.posts.size }}</b> · Lo último · <time datetime="{{ lead.date | date_to_xmlschema }}">{% include date_es.html date=lead.date %}</time></p>
+    <h2><a href="{{ lead.url | prepend: site.baseurl }}">{{ lead.title }}</a></h2>
+    <p class="summary">{{ lead.description | default: lead.excerpt | strip_html }}</p>
+    <p class="read-on"><a href="{{ lead.url | prepend: site.baseurl }}" data-umami-event="home-lead-link">Leer la investigación</a></p>
+  </div>
+  {% if lead_image %}
+  <a class="lead-plate" href="{{ lead.url | prepend: site.baseurl }}" tabindex="-1" aria-hidden="true"><img src="{{ lead_image | prepend: site.baseurl }}" alt="" fetchpriority="high" /></a>
+  {% endif %}
+</article>
+
+<section class="atlas" id="atlas" aria-labelledby="atlas-title">
+  <h2 class="section-title" id="atlas-title">Investigaciones anteriores</h2>
+  <ol class="plates" reversed>
+    {% for post in site.posts offset: 1 %}
+    {% assign card_image = post.card_image | default: post.share_image | default: post.image %}
+    <li class="plate">
+      {% if card_image %}<div class="plate-image{% if post.card_whole %} whole{% endif %}"><img src="{{ card_image | prepend: site.baseurl }}" alt="" loading="lazy" /></div>{% endif %}
+      <p class="meta"><b>N.º {{ site.posts.size | minus: forloop.index }}</b> · <time datetime="{{ post.date | date_to_xmlschema }}">{% include date_es.html date=post.date %}</time></p>
+      <h3><a href="{{ post.url | prepend: site.baseurl }}" data-umami-event="home-atlas-link">{{ post.title | strip }}</a></h3>
+      <p>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 32 }}</p>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{{ content }}
