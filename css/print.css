@@ -21,3 +21,15 @@ page-break-after:never
 .subscribe icon-feed{
   display:none;
 }
+/* main.css is for the screen only: without this an image prints at its full
+   width, is cut at the margin and makes the browser shrink the text */
+img{
+  max-width:100%;
+  max-height:90vh;
+  width:auto;
+  height:auto;
+  page-break-inside:avoid
+}
+h1, h2, h3{
+  page-break-after:avoid
+}
