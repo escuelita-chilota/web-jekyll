@@ -6,23 +6,18 @@ plugins:
   - jekyll-redirect-from
 # Site settings
 title: Escuelita Chilota
-description: > # this means to ignore newlines until "email:"
-   Educando un estudiante a la vez; cada uno a su nivel. Abordamos con modestia objetivos ambiciosos.
+# the line under the name on the home page, and the subtitle of the feed
+description: "Investigaciones con mapas y datos, desde Chiloé"
 # where readers report errors; linked from the footer and the posts
 contact_url: "https://github.com/escuelita-chilota/web-jekyll/issues/new"
-#blog logo
 logo: "/assets/img/logo_square.png"
-float_logo: true # true, false (default)
 kramdown:
   html_to_native: true
-# blog cover
-cover: "/assets/img/marea.jpg"
 #remote_theme: "mmistakes/minimal-mistakes@4.24.0"
 # name: 'Dirk Fabisch'
 include:
   - .well-known
 author: 'Vera Sativa'
-author_image: "/assets/img/logo_full.png"
 og_default_img: "/assets/img/logo_full.png"
 timezone: America/Santiago
 paginate:	10
@@ -30,13 +25,6 @@ paginate_path: "/blog/page:num/"
 
 url: "https://escuelitachilota.cl" # the base hostname & protocol for your site
 baseurl: ""
-#used to display twitter cards
-#twitter_handle: '@dirkfabisch'
-#fill in disqus shortname to use disqus
-#disqus: disqus-shortname
-
-#google_analytics: UA-XXXXX-X
-
 # social icons and sharing options
 social:
 

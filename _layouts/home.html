@@ -27,13 +27,8 @@ Without them: share_image, then image.
   <h2 class="section-title" id="atlas-title">Investigaciones anteriores</h2>
   <ol class="plates" reversed>
     {% for post in site.posts offset: 1 %}
-    {% assign card_image = post.card_image | default: post.share_image | default: post.image %}
-    <li class="plate">
-      {% if card_image %}<div class="plate-image{% if post.card_whole %} whole{% endif %}"><img src="{{ card_image | prepend: site.baseurl }}" alt="" loading="lazy" /></div>{% endif %}
-      <p class="meta"><b>N.º {{ site.posts.size | minus: forloop.index }}</b> · <time datetime="{{ post.date | date_to_xmlschema }}">{% include date_es.html date=post.date %}</time></p>
-      <h3><a href="{{ post.url | prepend: site.baseurl }}" data-umami-event="home-atlas-link">{{ post.title | strip }}</a></h3>
-      <p>{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncatewords: 32 }}</p>
-    </li>
+    {% assign number = site.posts.size | minus: forloop.index %}
+    {% include plate.html post=post number=number event="home-atlas-link" heading=3 %}
     {% endfor %}
   </ol>
 </section>

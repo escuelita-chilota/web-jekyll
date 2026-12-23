@@ -22,6 +22,8 @@
   <link rel="stylesheet" type="text/css" href="{{ page.stylesheet | prepend: site.baseurl }}" />
 </head>
 <body>
+  <!-- The way back to the site, in the measures of the page below it. -->
+  <nav style="max-width: 1180px; margin: 0 auto; padding: 16px 16px 0; font-size: 15px"><a href="{{ "/" | prepend: site.baseurl }}" style="color: inherit" data-umami-event="home-link">Escuelita Chilota</a></nav>
   {{ content }}
   {% for script in page.scripts %}<script src="{{ script | prepend: site.baseurl }}"></script>
   {% endfor %}

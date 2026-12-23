@@ -3,9 +3,11 @@ layout: post
 title: "El Mapocho, de la mina al mar"
 date: 2026-12-23 17:30 -0300
 lead_image: "/assets/img/figuras_mapocho/lamina_mapocho_mini.jpg"
+card_image: "/assets/img/figuras_mapocho/detalle_camino.png"
 share_image: "/assets/img/figuras_mapocho/compartir_santiago.jpg"
 share_image_alt: "Mapa de Santiago con el Mapocho cruzándolo: en rojo, el camino del derrame desde Los Bronces"
 author: "Vera Sativa"
+data_as_of: "reportes de la empresa hasta el 22 de diciembre de 2026"
 description: "Seguí el agua desde la mina Los Bronces hasta el mar y le puse encima lo que se midió en ella después de los derrames: dónde, qué día y quién. En los últimos 93 kilómetros no hay ni una medición con lugar cierto."
 excerpt: "Seguí el agua desde la mina Los Bronces hasta el mar y le puse encima lo que se midió en ella después de los derrames: dónde, qué día y quién. En los últimos 93 kilómetros no hay ni una medición con lugar cierto."
 ---

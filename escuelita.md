@@ -10,6 +10,8 @@ description: "Qué es la escuelita chilota: una acción directa educativa, con p
 **La escuelita está en barbecho.** Hoy no hay clases ni postulaciones abiertas. Esto es lo que la escuelita es cuando la tierra se vuelve a sembrar.
 </div>
 
+*Educando un estudiante a la vez; cada uno a su nivel. Abordamos con modestia objetivos ambiciosos.*
+
 La escuelita chilota es una [acción directa](https://www.lahaine.org/global/herramienta/accion_directa.htm) educativa, que se está construyendo desde las ciencias aplicadas (eléctrica, ciencias de datos, visión artificial, etc) con ganas de arrimarse al problema y generar parentesco en el [chthuluceno](https://wiki.p2pfoundation.net/Chthulucene).
 
 Como acción directa, la escuelita es una crítica aplicada a [las universidades e institucionalidad moderna educativa](https://www.cepchile.cl/cep/site/docs/20160304/20160304101449/rev139_jjbrunner.pdf), con los siguientes diferenciadores:

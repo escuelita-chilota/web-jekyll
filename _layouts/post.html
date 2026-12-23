@@ -1,114 +1,65 @@
 ---
+layout: paper
 ---
-<!DOCTYPE html>
-<html lang="es">
-  {% include head.html %}
-  <body itemscope itemtype="http://schema.org/Article">
-    {% include header.html %}
-    <main class="content" role="main">
-      <article class="post">
-        {% if page.image %}
-        <div class="article-image">
-          <div class="post-image-image" style="background-image: url({% if page.image %}{{ page.image | prepend: site.baseurl }}{% endif %})">
-            Article Image
-          </div>
-          <div class="post-image-image2" style="background-image: url({{ page.image2 | default: page.image | prepend: site.baseurl }})">
-            Article Image
-          </div>
-          <div class="post-meta">
-            <h1 class="post-title">{{ page.title }}</h1>
-            <div class="cf post-meta-text">
-              <div class="author-image" style="background-image: url({{ site.author_image | prepend: site.baseurl }})">Blog Logo</div>
-              <h4 class="author-name" itemprop="author" itemscope itemtype="http://schema.org/Person">{% if page.author %}{{ page.author }}{% else %}{{ site.author }}{% endif %}</h4>
-              · <time datetime="{{ page.date | date_to_xmlschema }}">{% include date_es.html date=page.date %}</time>
-            </div>
-            <div style="text-align:center">
-              <a href="#topofpage" class="topofpage"><i class="fa fa-angle-down"></i></a>
-            </div>
-          </div>
-        </div>
-        {% else %}
-        <div class="noarticleimage">
-          <div class="post-meta">
-            <h1 class="post-title">{{ page.title }}</h1>
-            <div class="cf post-meta-text">
-              <div class="author-image" style="background-image: url({{ site.author_image | prepend: site.baseurl }})">Blog Logo</div>
-              <h4 class="author-name" itemprop="author" itemscope itemtype="http://schema.org/Person">{{ page.author }}</h4>
-              · <time datetime="{{ page.date | date_to_xmlschema }}">{% include date_es.html date=page.date %}</time>
-            </div>
-          </div>
-        </div>
-        <br>
-        <br>
-        <br>
-        {% endif %}
-        <section class="post-content">
-          <div class="post-reading">
-            <span class="post-reading-time"></span> de lectura
-          </div>
-          <a name="topofpage"></a>
-          {{content}}
-        </section>
-        <footer class="post-footer">
-          <section class="share">
-            {% for social in site.social %}
-              {% if social.share_url != null %}
-                <a class="icon-{{ social.icon }}" href="{{ social.share_url }}{% if social.share_title %}{{ social.share_title }}{{page.title | cgi_escape}}{% endif %}{{ social.share_link }}{{site.url}}{{site.baseurl}}{{page.id}}"
-                  onclick="window.open(this.href, '{{ social.icon }}-share', 'width=550,height=255');return false;">
-                <i class="fa fa-{{ social.icon }}"></i><span class="hidden">{{ social.icon }}</span>
-                </a>
-              {% endif %}
-            {% endfor %}
-          </section>
-        </footer>
-        <div class="bottom-teaser cf">
-          <div class="isLeft">
-            <h5 class="index-headline featured"><span>Escrito por</span></h5>
-            <section class="author">
-              <div class="author-image" style="background-image: url({{site.author_image | prepend: site.baseurl}})">Blog Logo</div>
-              <h4>{% if page.author %}{{ page.author }}{% else %}{{ site.author }}{% endif %}</h4>
-              <hr>
-              <p class="published">Publicado el <time datetime="{{ page.date | date_to_xmlschema }}">{% include date_es.html date=page.date %}</time></p>
-            </section>
-          </div>
-          <div class="isRight">
-            <h5 class="index-headline featured"><span>Copiar es un acto de amor</span></h5>
-            <footer class="site-footer">
-              <section class="poweredby"><a href="{{ site.contact_url }}" data-umami-event="report-error-link">¿Encontraste un error? Avísame</a></section>
-              <a class="subscribe" href="{{ "/feed.xml" | prepend: site.baseurl }}"> <span class="tooltip"> <i class="fa fa-rss"></i> Recibe lo nuevo por RSS</span></a>
-              <div class="inner">
-                <section class="copyright">Vera Sativa {{ site.time | date: '%Y' }}. ♡ Cópianos por favor.</section>
-              </div>
-            </footer>
-          </div>
-        </div>
-        {%if site.disqus %}
-        <div id="disqus_thread"></div>
-        <script type="text/javascript">
-            /* * * CONFIGURATION VARIABLES: EDIT BEFORE PASTING INTO YOUR WEBPAGE * * */
-            var disqus_shortname = '{{site.disqus}}'; // required: replace example with your forum shortname
-
-            /* * * DON'T EDIT BELOW THIS LINE * * */
-            (function() {
-                var dsq = document.createElement('script'); dsq.type = 'text/javascript'; dsq.async = true;
-                dsq.src = '//' + disqus_shortname + '.disqus.com/embed.js';
-                (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
-            })();
-        </script>
-        <noscript>Please enable JavaScript to view the <a href="http://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
-        {% endif %}
-      </article>
-    </main>
-    <div class="bottom-closer">
-      <div class="background-closer-image" {%if site.cover %} style="background-image: url({{ site.cover | prepend: site.baseurl }})"{% endif %}>
-        Image
-      </div>
-      <div class="inner">
-        <h1 class="blog-title">{{ site.title }}</h1>
-        <h2 class="blog-description">{{ site.description }}</h2>
-        <a href={{ "/blog" | prepend: site.baseurl }} class="btn">Volver al blog</a>
-      </div>
+{% comment %}
+Optional front matter, besides the images that home.html explains:
+  image         the cover, beside the title; image_alt describes it and
+                image_credit, in Markdown, says whose it is
+  data_as_of    up to when the data goes, in words
+  updates       what changed after publishing, newest first: a list of date and text
+In the text, an image alone in its paragraph becomes a figure wider than the
+column, with its alt text as the caption (assets/js/figures.js). Put
+{: .column} under it to keep it as wide as the text, for the tall ones.
+{% endcomment %}
+{% assign number = site.posts.size %}
+{% for post in site.posts %}{% if post.url == page.url %}{% assign number = site.posts.size | minus: forloop.index0 %}{% endif %}{% endfor %}
+{% assign minutes = content | strip_html | number_of_words | divided_by: 270.0 | round | at_least: 1 %}
+<article class="post">
+  <header class="post-head{% if page.image %} with-cover{% endif %}">
+    <div>
+      <p class="meta"><b>N.º {{ number }}</b> · <time datetime="{{ page.date | date_to_xmlschema }}">{% include date_es.html date=page.date %}</time></p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="summary">{{ page.description }}</p>{% endif %}
+      <p class="meta">
+        {{ page.author | default: site.author }} · {{ minutes }} min de lectura
+        {% if page.data_as_of %}<br />Datos: {{ page.data_as_of }}{% endif %}
+        {% if page.updates %}<br /><a href="#cambios">Actualizado el {% include date_es.html date=page.updates.first.date %}</a>{% endif %}
+      </p>
     </div>
-    {% include javascripts.html %}
-  </body>
-</html>
+    {% if page.image %}
+    <figure>
+      <img src="{{ page.image | prepend: site.baseurl }}" alt="{{ page.image_alt | escape }}" />
+      {% if page.image_credit %}<figcaption>{{ page.image_credit | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>{% endif %}
+    </figure>
+    {% endif %}
+  </header>
+  <div class="post-body">
+{{ content }}
+    {% if page.updates %}
+    <section class="updates" id="cambios">
+      <h2>Qué ha cambiado</h2>
+      <dl>
+        {% for update in page.updates %}
+        <dt><time datetime="{{ update.date | date: "%F" }}">{% include date_es.html date=update.date %}</time></dt>
+        <dd>{{ update.text | markdownify }}</dd>
+        {% endfor %}
+      </dl>
+    </section>
+    {% endif %}
+  </div>
+</article>
+
+<section class="atlas read-next" aria-labelledby="next-title">
+  <h2 class="section-title" id="next-title">Sigue leyendo</h2>
+  <ul class="plates">
+    {% assign shown = 0 %}
+    {% for post in site.posts %}
+    {% if post.url != page.url and shown < 3 %}
+    {% assign shown = shown | plus: 1 %}
+    {% assign number = site.posts.size | minus: forloop.index0 %}
+    {% include plate.html post=post number=number event="post-next-link" heading=3 %}
+    {% endif %}
+    {% endfor %}
+  </ul>
+</section>
+<script src="{{ "/assets/js/figures.js" | prepend: site.baseurl }}"></script>

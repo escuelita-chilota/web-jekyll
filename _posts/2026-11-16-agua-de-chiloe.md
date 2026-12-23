@@ -4,9 +4,17 @@ title: "De la cuenca a la llave: el agua de Chiloé"
 date: 2026-11-16 12:00 -0300
 author: "Vera Sativa"
 image: "/assets/img/figuras_agua/foto_huillin.jpg"
-image2: "/assets/img/figuras_agua/foto_huillin_vertical.jpg"
+image_alt: "Un huillín asomado en el río Negro"
+image_credit: "Foto: [Carla Willin](https://www.instagram.com/carlawillin/)"
 description: "Partí dibujando las cuencas, que son los corredores biológicos de la isla, y terminé dibujando lo frágil que es el agua que llega a nuestras casas."
 excerpt: "Partí dibujando las cuencas, que son los corredores biológicos de la isla, y terminé dibujando lo frágil que es el agua que llega a nuestras casas."
+updates:
+  - date: 2026-11-18
+    text: >-
+      La lámina 2 ahora dibuja la turbera del Inventario Nacional de Humedales,
+      y la lámina 1 corrige tres cauces que OpenStreetMap dejaba cortados: el
+      Medina sale al Pacífico, el Pío Pío sale al estero Queilén por el Mechai
+      y el Natri llega al mar interior.
 ---
 {% comment %}
 Figures and sheet details are built by `make figures` in ../aguamapa; copy
@@ -161,6 +169,7 @@ captación.**
 En la lámina eso es la franja roja que le come el escalón a la silueta:
 
 ![Detalle de las laderas con obras encima](/assets/img/figuras_agua/detalle_obras.png)
+{: .column}
 
 Nalhuitad, en Chonchi, tiene obras sobre el 28 % de su cuenca. Nercón Alto
 sobre el 24 %. Obras Hidráulicas sobre el 23 %. Las tres tienen encima la
@@ -246,8 +255,3 @@ pie, con licencia y todo.
 
 Si encuentras un error —un nombre mal escrito, un río que no va para allá, una
 cota que no es— [dímelo]({{ site.contact_url }}){: data-umami-event="report-error-link"}. Es exactamente para eso que están hechas así.
-
-<small><em>Actualizado el 18 de noviembre de 2026: la lámina 2 ahora dibuja la
-turbera del Inventario Nacional de Humedales, y la lámina 1 corrige tres
-cauces que OpenStreetMap dejaba cortados: el Medina sale al Pacífico, el Pío
-Pío sale al estero Queilén por el Mechai y el Natri llega al mar interior.</em></small>

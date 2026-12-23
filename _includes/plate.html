@@ -1,0 +1,14 @@
+{% comment %}
+One post of the atlas, as a list item. Parameters:
+  post, number   the post and its number, counted from the oldest
+  event          the name of the Umami event of its link
+  heading        the heading level, 2 or 3
+{% endcomment %}
+{% assign plate_post = include.post %}
+{% assign plate_image = plate_post.card_image | default: plate_post.share_image | default: plate_post.image %}
+<li class="plate">
+  {% if plate_image %}<div class="plate-image{% if plate_post.card_whole %} whole{% endif %}"><img src="{{ plate_image | prepend: site.baseurl }}" alt="" loading="lazy" /></div>{% endif %}
+  <p class="meta"><b>N.º {{ include.number }}</b> · <time datetime="{{ plate_post.date | date_to_xmlschema }}">{% include date_es.html date=plate_post.date %}</time></p>
+  <h{{ include.heading }}><a href="{{ plate_post.url | prepend: site.baseurl }}" data-umami-event="{{ include.event }}">{{ plate_post.title | strip }}</a></h{{ include.heading }}>
+  <p>{{ plate_post.description | default: plate_post.excerpt | strip_html | strip_newlines | truncatewords: 32 }}</p>
+</li>
