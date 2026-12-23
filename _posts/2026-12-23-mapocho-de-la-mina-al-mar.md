@@ -2,6 +2,8 @@
 layout: post
 title: "El Mapocho, de la mina al mar"
 date: 2026-12-23 17:30 -0300
+share_image: "/assets/img/figuras_mapocho/compartir.jpg"
+share_image_alt: "El Mapocho en perfil, de Los Bronces al mar: en rojo hasta donde se midió, y cortado en los últimos 93 kilómetros"
 author: "Vera Sativa"
 description: "Seguí el agua desde la mina Los Bronces hasta el mar y le puse encima lo que se midió en ella después de los derrames: dónde, qué día y quién. En los últimos 93 kilómetros no hay ni una medición con lugar cierto."
 excerpt: "Seguí el agua desde la mina Los Bronces hasta el mar y le puse encima lo que se midió en ella después de los derrames: dónde, qué día y quién. En los últimos 93 kilómetros no hay ni una medición con lugar cierto."
