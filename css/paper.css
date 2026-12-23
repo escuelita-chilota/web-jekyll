@@ -125,9 +125,12 @@ a:hover { text-decoration-thickness: 2px; }
   padding-block: var(--gap);
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 12px var(--gap);
+  gap: 24px var(--gap);
+  align-items: center;
 }
-.fallow h2 { font-size: clamp(28px, 3.4vw, 40px); }
+.fallow img { width: 100%; border: 1px solid var(--rule); }
+.fallow h2 { font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 16px; }
+.fallow p { font-size: 21px; }
 .fallow p:last-child { margin: 0; }
 
 /* A post */
@@ -199,6 +202,7 @@ a:hover { text-decoration-thickness: 2px; }
 .page-text h4 { font-size: 19px; margin: 1.2em 0 0.3em; }
 .page-text ul, .page-text ol { padding-left: 1.3em; margin: 0 0 1em; }
 .page-text .cover { width: 100%; margin-bottom: 28px; border: 1px solid var(--rule); }
+.page-text p > img { margin-block: 12px; border: 1px solid var(--rule); }
 .page-text table { border-collapse: collapse; width: 100%; margin: 0 0 1.4em; }
 .page-text td { border-block: 1px solid var(--rule); padding: 8px 12px 8px 0; vertical-align: top; }
 .notice { border: 1px solid var(--minga); padding: 18px 20px; margin: 0 0 28px; }

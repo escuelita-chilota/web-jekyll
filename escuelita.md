@@ -2,8 +2,8 @@
 layout: page
 title: La escuelita
 permalink: /escuelita/
-image: "/assets/img/IMG_8940.JPG"
-image_alt: "Un relieve en miniatura, rosado, sobre una baranda de madera frente al agua"
+image: "/assets/img/escuelita/casco.jpg"
+image_alt: "Un casco embarrado, con el sticker de la Escuelita Chilota, frente al mar interior"
 description: "Qué es la escuelita chilota: una acción directa educativa, con proyectos sobre currículum y grupos muy pequeños. Hoy está en barbecho."
 ---
 <div class="notice" markdown="1">
@@ -19,6 +19,8 @@ Como acción directa, la escuelita es una crítica aplicada a [las universidades
 **Proyectos sobre curriculum:**
 
 En la escuelita chilota cada estudiante aprende realizando sus propios proyectos o investigación, y el contenido más allá de su naturaleza teórica o práctica, se va revisando en la medida que el proyecto de cada estudiante lo vaya requiriendo.
+
+![Un relieve en miniatura, rosado, sobre una baranda de madera frente al agua](/assets/img/IMG_8940.JPG)
 
 **Cumplimiento de tareas sobre admisión inicial:**
 

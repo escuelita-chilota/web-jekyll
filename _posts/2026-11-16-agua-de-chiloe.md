@@ -3,9 +3,10 @@ layout: post
 title: "De la cuenca a la llave: el agua de Chiloé"
 date: 2026-11-16 12:00 -0300
 author: "Vera Sativa"
-image: "/assets/img/figuras_agua/foto_huillin.jpg"
-image_alt: "Un huillín asomado en el río Negro"
-image_credit: "Foto: [Carla Willin](https://www.instagram.com/carlawillin/)"
+image: "/assets/img/figuras_agua/foto_rio_bosque.jpg"
+image_alt: "Un río entre el bosque, con troncos caídos y rocas cubiertas de musgo"
+share_image: "/assets/img/figuras_agua/foto_huillin.jpg"
+share_image_alt: "Un huillín asomado en el río Negro"
 description: "Partí dibujando las cuencas, que son los corredores biológicos de la isla, y terminé dibujando lo frágil que es el agua que llega a nuestras casas."
 excerpt: "Partí dibujando las cuencas, que son los corredores biológicos de la isla, y terminé dibujando lo frágil que es el agua que llega a nuestras casas."
 updates:
