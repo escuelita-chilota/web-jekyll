@@ -17,8 +17,8 @@ updates:
       toma de San Enrique el 24, y las dos órdenes que detienen la mina. El texto
       decía que no había ninguna medición del segundo derrame más abajo de San
       Enrique: en los canales ahora la hay, en el río todavía no.
-description: "Seguí el agua desde la mina Los Bronces hasta el mar y le puse encima lo que se midió en ella después de los derrames: dónde, qué día y quién. En los últimos 93 kilómetros no hay publicada ni una medición con lugar cierto."
-excerpt: "Seguí el agua desde la mina Los Bronces hasta el mar y le puse encima lo que se midió en ella después de los derrames: dónde, qué día y quién. En los últimos 93 kilómetros no hay publicada ni una medición con lugar cierto."
+description: "Seguí el agua desde la mina Los Bronces hasta el mar, con lo que se midió en ella tras los derrames: dónde, qué día y quién. En los últimos 93 km no hay publicada ni una medición con lugar cierto."
+excerpt: "Seguí el agua desde la mina Los Bronces hasta el mar, con lo que se midió en ella tras los derrames: dónde, qué día y quién. En los últimos 93 km no hay publicada ni una medición con lugar cierto."
 ---
 {% comment %}
 The figures are windows of the sheet, cut by `make figures` in ../aguamapa-mapocho.
