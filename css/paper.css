@@ -149,6 +149,11 @@ a:hover { text-decoration-thickness: 2px; }
 .post-head figure { margin: 0; }
 .post-head img { width: 100%; border: 1px solid var(--rule); }
 
+/* A post made of charts (infografia.html) takes the whole sheet. */
+.post-head.wide { max-width: none; }
+.post-head.wide .summary { max-width: 940px; }
+.post-wide { padding-bottom: var(--gap); }
+
 /* The text runs in a column and the figures get out of it, to both sides. */
 .post-body {
   --column: 660px;

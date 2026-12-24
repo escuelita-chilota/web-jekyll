@@ -5,9 +5,10 @@ layout: "infografia"
 title: "Historia económica de Chiloé"
 description: "De las tablas de alerce a las concesiones salmoneras: seis paneles con lo que se puede contar de la economía de Chiloé, y con lo que nunca se contó."
 permalink: "/historia-economica-chiloe/"
-stylesheet: "/assets/chiloe/chiloe.css?v=d546e6d5"
-image: "/assets/chiloe/og-moraleda-1796.jpg"
-image_alt: "La Isla Grande de Chiloé en la Carta esférica de José de Moraleda, 1796 (Memoria Chilena, Biblioteca Nacional de Chile)"
+stylesheet: "/assets/chiloe/chiloe.css?v=100eb179"
+data_as_of: "al 4 de diciembre de 2026"
+share_image: "/assets/chiloe/og-moraleda-1796.jpg"
+share_image_alt: "La Isla Grande de Chiloé en la Carta esférica de José de Moraleda, 1796 (Memoria Chilena, Biblioteca Nacional de Chile)"
 date: "2026-12-04 10:00 -0300"
 author: "Vera Sativa"
 excerpt: "De las tablas de alerce a las concesiones salmoneras: seis paneles con lo que se puede contar de la economía de Chiloé, y con lo que nunca se contó."
@@ -15,13 +16,11 @@ scripts:
   - /assets/js/libs/d3-7.9.0.min.js?v=f2094bbf
   - /assets/js/libs/plot-0.6.16.umd.min.js?v=ee8e9912
   - /assets/chiloe/data.js?v=7601fa44
-  - /assets/chiloe/chiloe.js?v=2d53a4e2
+  - /assets/chiloe/chiloe.js?v=d10dc9c0
 ---
-<main class="viz-root">
+<div class="viz-root">
 
-<header class="page-head">
-  <p class="kicker">Seis paneles · datos al 4 de diciembre de 2026</p>
-  <h1>Historia económica de Chiloé</h1>
+<div class="intro">
   <div class="scp">
     <p><b>Lo que se cuenta.</b> La historia económica de Chiloé se escribe con cifras: tablas de
       alerce embarcadas, tributos, situados, padrones, concesiones de salmón.</p>
@@ -33,10 +32,10 @@ scripts:
       un clic lleva a cada panel.</p>
   </div>
   <figure id="coverage" class="chart"></figure>
-</header>
+</div>
 
 <section class="panel" id="p1">
-  <p class="era">1 · Colonia · 1641–1870</p>
+  <p class="era"><b>1</b> · Colonia · 1641–1870</p>
   <h2>La moneda era una tabla</h2>
   <p class="lede">Chiloé pagaba en tablas de alerce: los tributos, las deudas y lo que llegaba de Lima.
     Lo que contaban gobernadores y viajeros siempre supera a lo que anotaba la aduana.</p>
@@ -60,7 +59,7 @@ scripts:
 </section>
 
 <section class="panel" id="p2">
-  <p class="era">2 · Colonia y República · 1782–1885</p>
+  <p class="era"><b>2</b> · Colonia y República · 1782–1885</p>
   <h2>Soldados, curas y maestros</h2>
   <p class="lede">El situado de Lima no era para los chilotes: pagaba la guarnición, y los oficiales se lo
     revendían a la tropa en sus pulperías. El tributo indígena viajaba en sentido contrario. Con la
@@ -78,7 +77,7 @@ scripts:
 </section>
 
 <section class="panel" id="p3">
-  <p class="era">3 · República temprana · 1828–1829</p>
+  <p class="era"><b>3</b> · República temprana · 1828–1829</p>
   <h2>1828: inventario de una provincia recién anexada</h2>
   <p class="lede">El primer recuento republicano: lo que salió por el puerto de San Carlos, lo que se
     cosechó y quiénes vivían en las islas.</p>
@@ -125,7 +124,7 @@ scripts:
 </section>
 
 <section class="panel" id="p4">
-  <p class="era">4 · Cinco siglos · 1567–2024</p>
+  <p class="era"><b>4</b> · Cinco siglos · 1567–2024</p>
   <h2>Caer, volver, irse</h2>
   <p class="lede">La población indígena se desplomó en el siglo XVII y la provincia tardó dos siglos en
     recuperarse. En el XX, miles se fueron a la Patagonia y las islas no crecieron en medio siglo.</p>
@@ -140,7 +139,7 @@ scripts:
 </section>
 
 <section class="panel" id="p5">
-  <p class="era">5 · Salmonicultura · 1980–hoy</p>
+  <p class="era"><b>5</b> · Salmonicultura · 1980–hoy</p>
   <h2>La revolución salmonera</h2>
   <p class="lede">Las concesiones de salmón llegaron primero; las de choritos las superaron en los 2000.
     Contadas una por una, los choritos parecen la industria grande. Medidas en plata,
@@ -165,7 +164,7 @@ scripts:
 </section>
 
 <section class="panel" id="p6">
-  <p class="era">6 · Lo que no entraba en las cuentas · 1783–2023</p>
+  <p class="era"><b>6</b> · Lo que no entraba en las cuentas · 1783–2023</p>
   <h2>La economía que el Estado no veía</h2>
   <p class="lede">Todo lo anterior es lo que alguien con poder quiso contar: tributos, tablas embarcadas,
     concesiones. Lo que se comía, se trocaba, se tejía y se escondía casi no dejó cifras. Las pocas
@@ -189,7 +188,6 @@ scripts:
     <a href="/2026/11/16/agua-de-chiloe.html" data-umami-event="water-post-link"
     data-umami-event-from="footer">De la cuenca a la llave: el agua de Chiloé</a>, con dos láminas para
     imprimir. Esta historia económica está pintada con los colores de ese mapa.</p>
-  <p><a href="/blog/" data-umami-event="blog-link">Más en Escuelita Chilota</a></p>
 </footer>
 
-</main>
+</div>

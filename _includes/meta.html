@@ -7,6 +7,8 @@
   <title>{{ meta_title }}</title>
   <meta name="description" content="{{ meta_description | escape }}" />
 
+  {% if page.robots %}<meta name="robots" content="{{ page.robots }}" />{% endif %}
+
   <meta property="og:site_name" content="{{ site.title }}" />
   <meta property="og:title" content="{{ meta_title | escape }}" />
   <meta property="og:description" content="{{ meta_description | escape }}" />

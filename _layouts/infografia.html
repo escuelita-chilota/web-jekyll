@@ -1,32 +1,16 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{{ page.title }}</title>
-  <meta name="description" content="{{ page.description }}" />
-  <meta name="robots" content="{{ page.robots | default: 'index, follow' }}" />
-  <meta property="og:site_name" content="{{ site.title }}" />
-  <meta property="og:title" content="{{ page.title }}" />
-  <meta property="og:description" content="{{ page.description }}" />
-  <meta property="og:image" content="{{ page.image | default: site.og_default_img | prepend: site.baseurl | prepend: site.url }}" />
-  <meta property="og:image:alt" content="{{ page.image_alt | default: page.title }}" />
-  <meta property="og:url" content="{{ page.url | prepend: site.baseurl | prepend: site.url }}" />
-  <meta property="og:type" content="article" />
-  <link rel="canonical" href="{{ page.url | prepend: site.baseurl | prepend: site.url }}"/>
-  <link rel="shortcut icon" href="{{ "/assets/img/favicon.png" | prepend: site.baseurl }}" type="image/png"/>
-  <!-- A full-width page that brings its own stylesheet and scripts, for
-       infographics that do not fit the post column. Self-contained: no
-       external stylesheets, fonts or scripts, except analytics. Chart libraries are served from
-       /assets/js/libs/, never from a CDN. -->
-  <link rel="stylesheet" type="text/css" href="{{ page.stylesheet | prepend: site.baseurl }}" />
-</head>
-<body>
-  <!-- The way back to the site, in the measures of the page below it. -->
-  <nav style="max-width: 1180px; margin: 0 auto; padding: 16px 16px 0; font-size: 15px"><a href="{{ "/" | prepend: site.baseurl }}" style="color: inherit" data-umami-event="home-link">Escuelita Chilota</a></nav>
-  {{ content }}
-  {% for script in page.scripts %}<script src="{{ script | prepend: site.baseurl }}"></script>
-  {% endfor %}
-  {% include analytics.html %}
-</body>
-</html>
+---
+layout: post
+---
+{% comment %}
+A post made of charts, too wide for the column of text: it has the head and the
+foot of any other post, and in between it takes the whole width of the sheet.
+It brings its own stylesheet and scripts, in the front matter:
+  stylesheet  loaded after paper.css (see paper.html), so its rules must keep to
+              its own classes
+  scripts     a list, loaded in order after the content
+Nothing comes from another host: chart libraries are served from
+/assets/js/libs/, never from a CDN.
+{% endcomment %}
+{{ content }}
+{% for script in page.scripts %}<script src="{{ script | prepend: site.baseurl }}"></script>
+{% endfor %}

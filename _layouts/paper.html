@@ -3,6 +3,7 @@
 <head>
   {% include meta.html %}
   <link rel="stylesheet" href="{{ "/css/paper.css" | prepend: site.baseurl }}" />
+  {% if page.stylesheet %}<link rel="stylesheet" href="{{ page.stylesheet | prepend: site.baseurl }}" />{% endif %}
 </head>
 <body{% if page.url == "/" %} class="home"{% endif %}>
   <a class="skip" href="#contenido">Saltar al contenido</a>

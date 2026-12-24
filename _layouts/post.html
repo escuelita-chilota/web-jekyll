@@ -10,12 +10,14 @@ Optional front matter, besides the images that home.html explains:
 In the text, an image alone in its paragraph becomes a figure wider than the
 column, with its alt text as the caption (assets/js/figures.js). Put
 {: .column} under it to keep it as wide as the text, for the tall ones.
+infografia.html builds on this layout and trades the column for the whole sheet.
 {% endcomment %}
 {% assign number = site.posts.size %}
 {% for post in site.posts %}{% if post.url == page.url %}{% assign number = site.posts.size | minus: forloop.index0 %}{% endif %}{% endfor %}
 {% assign minutes = content | strip_html | number_of_words | divided_by: 270.0 | round | at_least: 1 %}
+{% assign wide = false %}{% if page.layout == "infografia" %}{% assign wide = true %}{% endif %}
 <article class="post">
-  <header class="post-head{% if page.image %} with-cover{% endif %}">
+  <header class="post-head{% if page.image %} with-cover{% endif %}{% if wide %} wide{% endif %}">
     <div>
       <p class="meta"><b>N.º {{ number }}</b> · <time datetime="{{ page.date | date_to_xmlschema }}">{% include date_es.html date=page.date %}</time></p>
       <h1>{{ page.title }}</h1>
@@ -33,7 +35,7 @@ column, with its alt text as the caption (assets/js/figures.js). Put
     </figure>
     {% endif %}
   </header>
-  <div class="post-body">
+  <div class="{% if wide %}post-wide{% else %}post-body{% endif %}">
 {{ content }}
     {% if page.updates %}
     <section class="updates" id="cambios">

@@ -17,9 +17,10 @@ function track(name, data) {
 }
 
 // Colours come from the CSS tokens (style.css), so the palette lives in one
-// place. The stylesheet is in <head> and this script at the end of <body>,
-// so the values are there when it runs.
-const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+// place. The stylesheet is in <head> and this script after .viz-root, so the
+// values are there when it runs.
+const ROOT_STYLE = getComputedStyle(document.querySelector(".viz-root"));
+const token = (name) => ROOT_STYLE.getPropertyValue(name).trim();
 const C = {
   // One colour per thing counted, across all panels (see style.css).
   estado: token("--estado"), estadoClaro: token("--estado-claro"), madera: token("--madera"),
@@ -36,9 +37,12 @@ const fmt1 = es.format(",.1f");
 const pct = es.format(".0%");
 const yearFmt = d3.format("d");
 
+// The typeface is the page's: the site sets it, and the charts inherit it. The
+// sizes in this file are for its serif, which runs small and narrow: 14 px of
+// it reads, and takes up, about what 12 px of a sans does.
 const STYLE = {
-  fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif',
-  fontSize: "12px",
+  fontFamily: "inherit",
+  fontSize: "14px",
   color: C.ink2,
   background: "transparent",
   overflow: "visible",
@@ -46,6 +50,10 @@ const STYLE = {
 
 const $ = (id) => document.getElementById(id);
 const widthOf = (id) => Math.max(260, Math.floor($(id).clientWidth));
+// On a phone the charts keep the size of their type, so they carry fewer and
+// shorter labels. HALO keeps a label readable where it crosses a line.
+const isNarrow = (id) => widthOf(id) < 480;
+const HALO = { stroke: C.surface, strokeWidth: 3 };
 
 // A figure's title states what the chart shows (the finding, worked out from
 // the data); pass [finding, description] to keep the plain description under it.
@@ -249,11 +257,12 @@ function drawCoverage() {
   // title is in the row's tooltip).
   const fit = (s, px) => (s.length * 6.4 <= px ? s : s.slice(0, Math.max(8, Math.floor(px / 6.4) - 1)) + "…");
   const x = d3.scaleLinear().domain([1550, 2030]).range([labelW + 6, W - 8]);
-  const H = top + rowH * lanes.length + 24;
+  const H = top + rowH * lanes.length + 28;
   const svg = d3.create("svg").attr("width", W).attr("height", H).attr("role", "navigation")
     .attr("aria-label", "Línea de tiempo de los seis paneles");
-  svg.append("g").attr("transform", `translate(0,${H - 22})`)
+  svg.append("g").attr("transform", `translate(0,${H - 26})`)
     .call(d3.axisBottom(x).ticks(narrow ? 5 : 10, "d").tickSizeOuter(0))
+    .attr("font-family", null).attr("font-size", 14)  // d3 sets 10 px sans
     .call((g) => g.selectAll("text").attr("fill", C.ink2))
     .call((g) => g.selectAll("line,path").attr("stroke", C.other));
   for (const l of lanes) {
@@ -268,7 +277,7 @@ function drawCoverage() {
       .attr("x1", (v) => x(v)).attr("x2", (v) => x(v)).attr("y1", mid - 7).attr("y2", mid + 7)
       .attr("stroke", l.colour).attr("stroke-width", 2);
     a.append("text").attr("x", narrow ? 0 : labelW).attr("y", narrow ? y + 12 : mid + 4)
-      .attr("text-anchor", narrow ? "start" : "end").attr("font-size", 12.5).attr("fill", C.ink)
+      .attr("text-anchor", narrow ? "start" : "end").attr("font-size", 15).attr("fill", C.ink)
       .text(fit(`${l.n} · ${l.title}`, narrow ? W : labelW - 4));
     a.append("title").text(`Ir al panel ${l.n}: ${l.title} (cifras de ${y0} a ${y1})`);
   }
@@ -318,8 +327,10 @@ function drawP1() {
   const recorded = rows.filter((d) => d.kind === "recorded");
   const y1789 = rows.filter((d) => d.year === 1789).map((d) => d.boards);
   const lastYear = d3.max(rows, (d) => d.year);
+  const [saidMoraleda, inTheBooks] = isNarrow("p1-alerce") ? ["(Moraleda)", "(la Caja)"]
+    : ["según Moraleda", "en los libros de la Caja"];
   const labelText = (d) => d.year === 1789
-    ? (d.kind === "reported" ? `${fmt(d.boards)} según Moraleda` : `${fmt(d.boards)} en los libros de la Caja`)
+    ? `${fmt(d.boards)} ${d.kind === "reported" ? saidMoraleda : inTheBooks}`
     : `${fmt(d.boards)} (${d.year})`;
   // Plot takes dx and textAnchor as constants, so right- and left-hand labels
   // are two marks.
@@ -329,7 +340,7 @@ function drawP1() {
     `Fuente: ${d.cited_source.replace("report of", "informe de")}`].filter(Boolean).join("\n");
 
   const node = Plot.plot({
-    width: widthOf("p1-alerce"), height: 360, marginLeft: 70, marginRight: 30, style: STYLE,
+    width: widthOf("p1-alerce"), height: 360, marginLeft: 70, marginRight: isNarrow("p1-alerce") ? 50 : 30, style: STYLE,
     x: { domain: [1625, 1885], tickFormat: yearFmt, label: null },
     y: { type: "log", domain: [4000, 1.6e6], ticks: [1e4, 1e5, 1e6],
       tickFormat: fmt, grid: true, label: "Tablas de alerce exportadas en el año (escala log.)" },
@@ -339,15 +350,15 @@ function drawP1() {
       // The gap as a ratio, which is what a log axis shows and what few
       // readers take from it unaided. Placed at the geometric mid-point.
       Plot.text([{ x: 1789, y: Math.sqrt(d3.min(y1789) * d3.max(y1789)) }], { x: "x", y: "y",
-        dx: 10, textAnchor: "start", fill: C.ink2, fontSize: 11.5, fontStyle: "italic",
+        dx: 10, textAnchor: "start", fill: C.ink2, fontSize: 13.5, fontStyle: "italic",
         text: () => `${fmt1(d3.max(y1789) / d3.min(y1789))} veces` }),
       Plot.dot(reported, { x: "year", y: "boards", r: 5, stroke: C.madera, strokeWidth: 2,
         fill: C.surface, title: tip, tip: true }),
       Plot.dot(recorded, { x: "year", y: "boards", r: 5, fill: C.madera, stroke: C.surface,
         strokeWidth: 2, title: tip, tip: true }),
-      Plot.text(labelRight, { x: "year", y: "boards", fill: C.ink, fontSize: 11.5, text: labelText,
+      Plot.text(labelRight, { x: "year", y: "boards", fill: C.ink, fontSize: 13.5, text: labelText,
         dx: 10, textAnchor: "start" }),
-      Plot.text(labelLeft, { x: "year", y: "boards", fill: C.ink, fontSize: 11.5, text: labelText,
+      Plot.text(labelLeft, { x: "year", y: "boards", fill: C.ink, fontSize: 13.5, text: labelText,
         dx: -10, textAnchor: "end" }),
     ],
   });
@@ -396,13 +407,13 @@ function drawP1() {
   const w = widthOf("p1-tribute");
   const cols = 10, bw = Math.min(14, (w - 20) / cols - 6), bh = bw * 2.6;
   const svg = d3.create("svg").attr("width", w).attr("height", 4 * (bh + 6) + 92);
-  svg.append("text").attr("x", 0).attr("y", 14).attr("fill", C.ink).attr("font-size", 13)
+  svg.append("text").attr("x", 0).attr("y", 14).attr("fill", C.ink).attr("font-size", 15)
     .text(`${boards} tablas de alerce`);
   d3.range(boards).forEach((i) => svg.append("rect")
     .attr("x", (i % cols) * (bw + 6)).attr("y", 24 + Math.floor(i / cols) * (bh + 6))
     .attr("width", bw).attr("height", bh).attr("rx", 2).attr("fill", C.madera));
   const y2 = 24 + 4 * (bh + 6) + 22;
-  svg.append("text").attr("x", 0).attr("y", y2).attr("fill", C.ink).attr("font-size", 13)
+  svg.append("text").attr("x", 0).attr("y", y2).attr("fill", C.ink).attr("font-size", 15)
     .text(`o ${hams} jamones`);
   d3.range(hams).forEach((i) => svg.append("ellipse")
     .attr("cx", 9 + i * (bw + 6) * 1.0).attr("cy", y2 + 22).attr("rx", bw * 0.55).attr("ry", bw * 0.9)
@@ -461,7 +472,7 @@ function drawP2() {
   const pxPerYear = (cajaW - 70 - 20) / (cajaTo - cajaFrom + 2);
   const NO_ACCOUNT = "Año sin cuenta en la serie";
   const node = Plot.plot({
-    width: cajaW, height: 280, marginLeft: 70, marginRight: 20, style: STYLE,
+    width: cajaW, height: 288, marginTop: 28, marginLeft: 70, marginRight: 20, style: STYLE,
     x: { domain: [cajaFrom - 0.5, cajaTo + 1.5], tickFormat: yearFmt, label: null },
     y: { grid: true, tickFormat: fmt, label: "Ingresos del año (pesos de a ocho)" },
     color: { domain: CAJA_GROUPS.map((g) => g[0]), range: CAJA_GROUPS.map((g) => g[1]) },
@@ -495,14 +506,14 @@ function drawP2() {
   {
     const W = widthOf("p2-out"), narrow = W < 520;
     // On a phone the labels go inside, next to their bar, with short names.
-    const labelW = narrow ? 0 : 150, nodeW = 12, gap = 8, H = 300;
+    const labelW = narrow ? 0 : 170, nodeW = 12, gap = 8, H = 300;
     const k = (H - gap * (Math.max(ins.length, outs.length) - 1)) / Math.max(inTotal, outTotal);
     const xL = labelW, xR = W - labelW - nodeW, xC = (W - nodeW) / 2;
     const stack = (rows) => { let y = 0; return rows.map((d) => { const h = d.pesos * k, r = { ...d, y0: y, y1: y + h };
       y += h + gap; return r; }); };
     const L = stack(ins), R = stack(outs);
     const cH = Math.max(inTotal, outTotal) * k, cY = (H - cH) / 2;
-    const svg = d3.create("svg").attr("width", W).attr("height", H + 10).attr("role", "img")
+    const svg = d3.create("svg").attr("width", W).attr("height", H + 20).attr("role", "img")
       .attr("aria-label", "Flujo de la Caja Real: de dónde venía la plata y en qué se gastaba");
     const ribbon = (xa, ya0, ya1, xb, yb0, yb1) => {
       const m = (xa + xb) / 2;
@@ -528,7 +539,7 @@ function drawP2() {
       .attr("x", (d) => d.x).attr("y", (d) => d.y0).attr("width", nodeW)
       .attr("height", (d) => Math.max(1, d.y1 - d.y0)).attr("fill", (d) => d.colour);
     svg.append("rect").attr("x", xC).attr("y", cY).attr("width", nodeW).attr("height", cH).attr("fill", C.ink);
-    const lab = svg.append("g").attr("font-size", narrow ? 10.5 : 11.5).attr("fill", C.ink)
+    const lab = svg.append("g").attr("font-size", narrow ? 12.5 : 13.5).attr("fill", C.ink)
       .attr("stroke", C.surface).attr("stroke-width", narrow ? 3 : 0).attr("paint-order", "stroke");
     const SHORT = { "Enviado a Lima o España": "A Lima o España", "Situado sin desglose": "Situado s/ desglose",
       "Tropa y defensa": "Tropa" };
@@ -537,7 +548,7 @@ function drawP2() {
       .attr("text-anchor", narrow ? "start" : "end").text(`${short(d.group)} ${pct(d.pesos / inTotal)}`);
     for (const d of R) lab.append("text").attr("x", narrow ? xR - 4 : xR + nodeW + 6).attr("y", (d.y0 + d.y1) / 2 + 4)
       .attr("text-anchor", narrow ? "end" : "start").text(`${short(d.group)} ${pct(d.pesos / outTotal)}`);
-    lab.append("text").attr("x", xC + nodeW / 2).attr("y", H + 8).attr("text-anchor", "middle")
+    lab.append("text").attr("x", xC + nodeW / 2).attr("y", H + 12).attr("text-anchor", "middle")
       .attr("font-weight", 600).text("Caja");
     const tropa = outs.find((d) => d.group === "Tropa y defensa");
     const outside = ins.find((d) => d.group.startsWith("Transferencias"));
@@ -569,8 +580,9 @@ function drawP2() {
     group: ["Guerra y Marina", "Culto", "Instrucción Pública"].includes(d.section) ? d.section
       : "Interior, Hacienda y Justicia" }));
   const node3 = Plot.plot({
-    width: widthOf("p2-budget"), height: 240, marginLeft: 50, style: STYLE,
-    x: { type: "band", tickFormat: yearFmt, label: null, padding: 0.15 },
+    width: widthOf("p2-budget"), height: 250, marginTop: 30, marginLeft: 50, style: STYLE,
+    x: { type: "band", label: null, padding: 0.15,
+      tickFormat: (y, i) => (isNarrow("p2-budget") && i % 2 ? "" : yearFmt(y)) },
     y: { tickFormat: pct, grid: true, label: "Parte del presupuesto para Chiloé" },
     color: { domain: BUDGET.map((b) => b[0]), range: BUDGET.map((b) => b[1]) },
     marks: [
@@ -719,7 +731,7 @@ function drawPartidos() {
   }
   // Labels on top of every circle, with a paper-coloured halo so they read
   // over the chart's own lettering.
-  const t = svg.append("g").attr("font-size", 11.5).attr("fill", C.ink)
+  const t = svg.append("g").attr("font-size", 13.5).attr("fill", C.ink)
     .attr("stroke", C.surface).attr("stroke-width", 3).attr("paint-order", "stroke");
   // Each label tries the right of its circle, then the left, then below and
   // above, and takes the first box that touches no other circle or label.
@@ -820,7 +832,7 @@ function drawP3() {
     { sex: "Mujeres", x1: 0, x2: d.women_y, y1: d.age_from, y2: d.to, n: d.women, d }]);
   const reach = d3.max(ages, (d) => Math.max(d.men_y, d.women_y));
   const node = Plot.plot({
-    width: widthOf("p3-ages"), height: 320, marginLeft: 40, marginTop: 26, style: STYLE,
+    width: widthOf("p3-ages"), height: 332, marginBottom: 42, marginLeft: 40, marginTop: 26, style: STYLE,
     x: { domain: [-reach, reach], tickFormat: (v) => fmt(Math.abs(v)), label: "personas por año de edad",
       grid: true },
     y: { domain: [0, OPEN_TO], label: null, ticks: [0, 7, 15, 25, 35, 50, 70] },
@@ -916,13 +928,19 @@ function drawP4() {
       indigenous: indigenousOnly(a) }));
   const linkOpts = { x1: "x1", y1: "y1", x2: "x2", y2: "y2", stroke: C.gente, strokeWidth: 2 };
 
+  const popLabel = (years, opts) => Plot.text(main.filter((d) => years.includes(d.year)), {
+    ...HALO, x: "year", y: "population", fill: C.ink, text: (d) => `${fmt(d.population)} (${d.year})`, ...opts });
   const node = Plot.plot({
-    width: widthOf("p4-pop"), height: 380, marginLeft: 70, marginRight: 20, style: STYLE,
+    width: widthOf("p4-pop"), height: 390, marginTop: 30, marginLeft: 70, marginRight: 20, style: STYLE,
     x: { domain: [1550, 2035], tickFormat: yearFmt, label: null },
     y: { domain: [0, 200000], grid: true, tickFormat: fmt, label: "Habitantes" },
     marks: [
       Plot.link(links.filter((l) => l.solid), linkOpts),
       Plot.link(links.filter((l) => !l.solid), { ...linkOpts, strokeDasharray: "5,4" }),
+      // Over the lines and under the points, so a halo never hides a figure.
+      popLabel([1684], { dy: -20 }),
+      popLabel(isNarrow("p4-pop") ? [1920] : [1784, 1920], { dy: -14 }),
+      popLabel(isNarrow("p4-pop") ? [] : [1970], { dx: 4, dy: 16, textAnchor: "start" }),
       Plot.dot(asideRows, { x: "year", y: "population", r: 4, fill: C.other, stroke: C.surface,
         strokeWidth: 2, title: tip, tip: true }),
       Plot.dot(main.filter((d) => !projected(d)), { x: "year", y: "population", r: 5, strokeWidth: 2,
@@ -932,11 +950,10 @@ function drawP4() {
       Plot.text(main.filter((d) => d.year === d3.min(main, (e) => e.year)), {
         x: "year", y: "population", dy: -8, dx: -4, textAnchor: "start", lineAnchor: "bottom", fill: C.ink,
         text: (d) => `${fmt(d.population)} (${d.year})` + (indigenousOnly(d) ? "\nsolo población indígena" : "") }),
-      Plot.text(main.filter((d) => [1684, 1784, 1920, 1970].includes(d.year)), {
-        x: "year", y: "population", dy: -14, fill: C.ink, text: (d) => `${fmt(d.population)} (${d.year})` }),
       // The one grey point far off the line: say what it is.
       Plot.text(asideRows.filter((d) => d.year === 1930), {
         x: "year", y: "population", dx: -8, textAnchor: "end", fill: C.ink2,
+        ...(isNarrow("p4-pop") && { lineAnchor: "bottom", dy: 2 }),
         text: (d) => `${fmt(d.population)} (${d.year}): la provincia\nincluía Puerto Montt` }),
       Plot.text(main.filter((d) => d.year === d3.max(main, (e) => e.year)), {
         x: "year", y: "population", dx: -10, textAnchor: "end", fill: C.ink,
@@ -982,7 +999,7 @@ function drawP4() {
     // The coast as a faint spine, to say "south" without drawing a map.
     svg.append("line").attr("x1", cx).attr("x2", cx).attr("y1", top).attr("y2", H - 20)
       .attr("stroke", C.grid).attr("stroke-width", 6).attr("stroke-linecap", "round");
-    const t = svg.append("g").attr("font-size", 12).attr("fill", C.ink);
+    const t = svg.append("g").attr("font-size", 14).attr("fill", C.ink);
     svg.append("circle").attr("cx", cx).attr("cy", top).attr("r", 7).attr("fill", C.gente);
     t.append("text").attr("x", cx + 14).attr("y", top + 4).attr("font-weight", 600).text("Chiloé");
     dests.forEach((d, i) => {
@@ -996,7 +1013,7 @@ function drawP4() {
       t.append("text").attr("x", x).attr("y", y - 6).attr("font-weight", 600).text(`${d.name}, ${d.year}`);
       t.append("text").attr("x", x).attr("y", y + 10).text(`${fmt(d.n)} chilotes`);
       if (d.rows.length > 1) d.rows.forEach((r, j) => t.append("text").attr("x", x).attr("y", y + 26 + j * 14)
-        .attr("fill", C.ink2).attr("font-size", 11).text(`${fmt(r.chilotes)} en ${r.place.replace(/ \(.*\)$/, "")}`)
+        .attr("fill", C.ink2).attr("font-size", 13).text(`${fmt(r.chilotes)} en ${r.place.replace(/ \(.*\)$/, "")}`)
         .append("title").text(`${fmt(r.chilotes)} en ${r.place}`));
     });
     const most = d3.greatest(dests, (d) => d.n);
@@ -1130,7 +1147,10 @@ function drawP5() {
   // ISA was first found in 2007 (Román et al. 2015); the open crisis came at
   // the end of 2008 (Polis 2012). Grants fell in 2007 for mussels too, which
   // ISA does not infect, so the drop is not the virus alone.
-  const events = [{ year: 2007, text: "aparece el virus ISA" }, { year: 2016, text: "bloom de algas" }];
+  // Nine years apart: under about 740 px the full labels run into each other.
+  const events = widthOf("p5-years") < 740
+    ? [{ year: 2007, text: "virus ISA" }, { year: 2016, text: "\nbloom" }]  // one line each
+    : [{ year: 2007, text: "aparece el virus ISA" }, { year: 2016, text: "bloom de algas" }];
 
   // One row per species group on a shared scale, so each wave has its own
   // baseline and its timing can be read; in a stack only the bottom layer
@@ -1159,8 +1179,9 @@ function drawP5() {
         insetLeft: 1, insetRight: 1, stroke: C.ink, strokeWidth: 1,
         title: (d) => `${d.year} · ${d.group} en ${PICK.comuna}: ${d.n} concesiones`, tip: true }),
       Plot.text(events.map((e) => ({ ...e, fy: waves[0] })), { x: "year", fy: "fy", text: "text",
-        frameAnchor: "top", dx: 6, dy: 4, textAnchor: "start", fill: C.ink2 }),
-      Plot.text(waves, { fy: (g) => g, text: (g) => g, frameAnchor: "top-left", dx: 6, dy: 4,
+        ...HALO, frameAnchor: "top", dx: 6, dy: 4, textAnchor: "start", fill: C.ink2 }),
+      Plot.text(waves, { ...HALO, fy: (g) => g,
+        text: (g) => (isNarrow("p5-years") ? g.replace(/ \(.*\)$/, "") : g), frameAnchor: "top-left", dx: 6, dy: 4,
         fill: C.ink, fontWeight: 600 }),
       Plot.ruleY([0], { stroke: C.other }),
     ],
@@ -1171,7 +1192,7 @@ function drawP5() {
   const byComuna = d3.flatRollup(rows, (v) => d3.sum(v, (d) => d.n), (d) => d.comuna, (d) => d.group)
     .map(([comuna, group, n]) => ({ comuna, group, n }));
   const node2 = Plot.plot({
-    width: widthOf("p5-comunas"), height: 320, marginLeft: 110, style: STYLE,
+    width: widthOf("p5-comunas"), height: 332, marginBottom: 42, marginLeft: 110, style: STYLE,
     y: { domain: NORTH_TO_SOUTH, label: null }, x: { grid: true, label: "Concesiones vigentes" },
     color,
     marks: [
@@ -1192,7 +1213,7 @@ function drawP5() {
 
   const pop = D.comunas.map((d) => ({ ...d, comuna: d.comuna }));
   const node3 = Plot.plot({
-    width: widthOf("p5-pop"), height: 320, marginLeft: 110, marginRight: 60, style: STYLE,
+    width: widthOf("p5-pop"), height: 332, marginBottom: 42, marginLeft: 110, marginRight: 60, style: STYLE,
     y: { domain: NORTH_TO_SOUTH, label: null },
     x: { domain: [0, d3.max(pop, (d) => d.pop_2024) * 1.05], grid: true, tickFormat: fmt, label: "Habitantes" },
     marks: [
@@ -1243,7 +1264,7 @@ function drawP5() {
       Plot.tickX(shares, { x: () => 0.5, y: "label", insetTop: 18, insetBottom: 2, stroke: C.ink, strokeWidth: 1.5,
         strokeDasharray: "3,3" }),
       Plot.text(shares, { y: "label", x: 0, dy: -11, textAnchor: "start", fill: C.ink2,
-        fontSize: widthOf("p5-scale") < 420 ? 11 : 12,
+        fontSize: widthOf("p5-scale") < 420 ? 13 : 14,
         text: (d) => `${d.label}: ${fmt(d.salmon)} de ${fmt(d.salmon + d.other)}` }),
       Plot.text(shares, { y: "label", x: 1, dx: 8, dy: 8, textAnchor: "start", fill: C.ink, fontWeight: 600,
         text: (d) => pct(d.share) }),
@@ -1326,7 +1347,7 @@ function drawP6() {
     x2: real.find((r) => r.year === d.year)?.pigs })).filter((d) => d.x2);
   const tip = (d) => [`${d.year}: ${fmt(d.pigs)} cerdos`, es_("pigKind", d.kind)].filter(Boolean).join("\n");
   const node2 = Plot.plot({
-    width: widthOf("p6-pigs"), height: 200, marginLeft: 50, marginRight: 30, style: STYLE,
+    width: widthOf("p6-pigs"), height: 212, marginBottom: 42, marginLeft: 50, marginRight: 30, style: STYLE,
     x: { grid: true, tickFormat: fmt, label: "Cerdos", domain: [0, d3.max(P, (d) => d.pigs) * 1.1] },
     y: { domain: years, label: null },
     marks: [
