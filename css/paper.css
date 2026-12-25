@@ -175,7 +175,11 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .post-body h2 { font-size: 32px; margin: 1.3em 0 0.5em; }
 .post-body h3 { font-size: 24px; margin: 1.2em 0 0.4em; }
-.post-body p { hyphens: auto; }
+/* Running text set justified, the way the sheets are: the line is filled by
+   widening the spaces between words, never by breaking a word with a hyphen.
+   Only paragraphs straight in the text, so the panels of an infographic
+   keep their own alignment. */
+.post-body > p, .page-text > p { text-align: justify; text-justify: inter-word; hyphens: none; }
 .post-body figure { margin: 12px 0 32px; }
 .post-body figure img { width: 100%; }
 .post figcaption { font-size: 17px; font-style: italic; line-height: 1.4; color: var(--ink-soft); margin-top: 10px; }

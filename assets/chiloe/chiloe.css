@@ -67,7 +67,6 @@
 html { scroll-behavior: smooth; }  /* the timeline jumps to the panels */
 
 .viz-root *, .viz-root ::before { box-sizing: border-box; }
-.viz-root p { hyphens: none; }
 
 /* The way in: situation, problem and what we do, side by side on a wide page,
    and the timeline. On the bare paper, like the text of a post. */
